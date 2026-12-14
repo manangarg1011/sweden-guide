@@ -421,4 +421,27 @@ export default function HomePage() {
         <section id="about" className="bg-white border-t border-slate-100 py-16">
           <div className="max-w-6xl mx-auto px-5 flex flex-col md:flex-row gap-8 justify-between">
             <div>
-              <h2 className="text-2xl font-bold">Built for a confident start.
+              <h2 className="text-2xl font-bold">Built for a confident start.</h2>
+              <p className="text-slate-600 mt-3 max-w-2xl">
+                Our goal is to make information about moving to and living in Sweden easier to find and understand. Each guide links to official Swedish sources and shows when it was reviewed.
+              </p>
+            </div>
+            <div className="flex items-start gap-3 text-sm text-slate-600 md:max-w-64">
+              <ShieldCheck className="text-blue-700 flex-shrink-0" />
+              <p>Information is general guidance, not legal or immigration advice.</p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="bg-[#102b4c] text-white">
+        <div className="max-w-6xl mx-auto px-5 py-8 flex flex-col sm:flex-row justify-between gap-3 text-sm">
+          <span className="font-semibold">🇸🇪 Your Sweden Guide</span>
+          <span className="text-blue-200">
+            Work in progress · Static guides rolling out now · Accounts &amp; Q&amp;A coming in future releases
+          </span>
+        </div>
+      </footer>
+    </div>
+  );
+}
