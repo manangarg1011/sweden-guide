@@ -5,7 +5,6 @@ import Link from 'next/link';
 import {
   ArrowRight,
   Search,
-  MapPin,
   Home,
   BriefcaseBusiness,
   HeartPulse,
@@ -95,6 +94,27 @@ const guides = [
   },
 ];
 
+function BrandLogo() {
+  return (
+    <span className="inline-flex items-center gap-3">
+      <img
+        src="/nowyouknow-logo.png"
+        alt="Nowyouknow"
+        className="h-9 sm:h-10 w-auto object-contain shrink-0"
+      />
+      <span className="hidden lg:inline-block h-6 w-px bg-slate-200" aria-hidden="true" />
+      <span className="hidden lg:block leading-tight text-left">
+        <span className="block text-[11px] font-bold uppercase tracking-wider text-slate-500">
+          Nowyouknow
+        </span>
+        <span className="block text-xs font-medium text-slate-600">
+          Your Sweden Guide
+        </span>
+      </span>
+    </span>
+  );
+}
+
 export default function HomePage() {
   const [query, setQuery] = useState('');
   const [menuOpen, setMenuOpen] = useState(false);
@@ -105,7 +125,7 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-[#f8fafc] text-slate-900 font-sans">
-      {/* Subtle Work-in-Progress Announcement Bar */}
+      {/* Work-in-Progress Announcement Bar */}
       <div className="bg-[#0b376c] text-blue-100 text-xs py-2.5 px-5 border-b border-white/10">
         <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
           <span className="inline-flex items-center gap-2">
@@ -123,12 +143,9 @@ export default function HomePage() {
 
       {/* Header */}
       <header className="bg-white border-b border-slate-100 sticky top-0 z-20">
-        <div className="max-w-6xl mx-auto px-5 h-20 flex items-center justify-between">
-          <a href="#top" className="flex items-center gap-3 font-bold text-xl tracking-tight">
-            <span className="w-10 h-10 rounded-xl bg-[#1558a6] text-white grid place-items-center">
-              <MapPin size={23} />
-            </span>
-            Your Sweden Guide
+        <div className="max-w-6xl mx-auto px-5 h-20 flex items-center justify-between gap-4">
+          <a href="#top" className="flex items-center shrink-0 focus:outline-none">
+            <BrandLogo />
           </a>
 
           <nav className="hidden md:flex gap-8 text-sm font-medium text-slate-600">
@@ -140,7 +157,7 @@ export default function HomePage() {
 
           <Link
             href="/topics/before-you-move"
-            className="hidden md:inline-flex items-center gap-2 bg-[#1558a6] text-white rounded-full px-5 py-2.5 text-sm font-semibold hover:bg-blue-800 transition"
+            className="hidden md:inline-flex items-center gap-2 bg-[#1558a6] text-white rounded-full px-5 py-2.5 text-sm font-semibold hover:bg-blue-800 transition shrink-0"
           >
             Before you move <ArrowRight size={16} />
           </Link>
@@ -246,7 +263,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Topics Grid with Status Badges */}
+        {/* Topics Grid */}
         <section id="topics" className="max-w-6xl mx-auto px-5 py-20">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div>
