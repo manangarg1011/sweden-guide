@@ -185,7 +185,7 @@ const firstHandPlatforms: PlatformLink[] = [
   {
     name: 'Boplats Väst',
     url: 'https://boplats.se/',
-    tag: 'Gothenburg region · SEK 200/yr',
+    tag: 'Gothenburg region · Annual fee',
     note: 'Municipal housing agency for Gothenburg and nearby areas; register early to start accumulating queue days.',
   },
   {
@@ -313,7 +313,7 @@ const glossaryTerms: [string, string][] = [
 ];
 
 export default function HousingPage() {
-  const [selectedTrack, setSelectedTrack] = useState<Track>('second-hand');
+  const [selectedTrack, setSelectedTrack] = useState<Track>('first-hand');
   const [selectedHousehold, setSelectedHousehold] = useState<HouseholdScenario>('worker');
 
   const active = tracks[selectedTrack];
@@ -339,7 +339,9 @@ export default function HousingPage() {
               <p className="text-blue-700 font-semibold text-xs uppercase tracking-widest mb-1">
                 Housing models
               </p>
-              <h2 className="text-2xl font-bold">1. Compare how housing works in Sweden</h2>
+              <h2 className="text-2xl font-bold text-slate-900">
+                1. Compare how housing works in Sweden
+              </h2>
             </div>
             <div className="inline-flex flex-wrap rounded-xl bg-slate-100 p-1 self-start">
               {(
@@ -424,11 +426,13 @@ export default function HousingPage() {
 
         {/* 2. Where to Search: Queues & Rental Platforms */}
         <section className="bg-white rounded-3xl border border-slate-200 p-7 md:p-10 shadow-sm space-y-8">
-          <div className="border-b border-slate-100 pb-5">
+          <div className="pb-6 border-b border-slate-100">
             <p className="text-blue-700 font-semibold text-xs uppercase tracking-widest mb-1">
               Queues &amp; Platforms
             </p>
-            <h2 className="text-2xl font-bold">2. Where to find rental apartments in Sweden</h2>
+            <h2 className="text-2xl font-bold text-slate-900">
+              2. Where to find rental apartments in Sweden
+            </h2>
             <p className="text-sm text-slate-600 mt-1.5 max-w-3xl">
               There is no single national rental portal in Sweden. Register across multiple queues and platforms early—1 year in a daily queue typically equals ~365 queue points.
             </p>
@@ -502,7 +506,9 @@ export default function HousingPage() {
               <p className="text-blue-700 font-semibold text-xs uppercase tracking-widest mb-1">
                 Tailored guidance
               </p>
-              <h2 className="text-2xl font-bold">3. Renting as a student, worker, couple or family</h2>
+              <h2 className="text-2xl font-bold text-slate-900">
+                3. Renting as a student, worker, couple or family
+              </h2>
             </div>
             <div className="inline-flex flex-wrap rounded-xl bg-slate-100 p-1 self-start">
               {(
@@ -569,19 +575,30 @@ export default function HousingPage() {
         </section>
 
         {/* 4. Housing Timeline */}
-        <StageTimeline heading="4. Typical housing timeline" phases={timelinePhases} />
+        <StageTimeline
+          eyebrow="Step-by-step plan"
+          heading="4. Typical housing timeline"
+          subtitle="What to prioritize before you arrive, during your first month of viewings, and right after signing."
+          phases={timelinePhases}
+        />
 
         {/* 5. Scam Protection & Key Terms */}
         <section className="grid lg:grid-cols-2 gap-8 items-start">
-          <div className="bg-white rounded-3xl border border-amber-200 p-7 shadow-sm space-y-4">
-            <div className="flex items-center gap-2 text-amber-800 font-bold text-base">
-              <AlertTriangle size={19} className="text-amber-600 shrink-0" />
-              <span>5. Watch out for common rental scams</span>
+          <div className="bg-white rounded-3xl border border-amber-200 p-7 md:p-10 shadow-sm space-y-6">
+            <div className="pb-6 border-b border-slate-100">
+              <p className="text-amber-700 font-semibold text-xs uppercase tracking-widest mb-1">
+                Stay safe
+              </p>
+              <h2 className="text-2xl font-bold text-slate-900 flex items-center gap-2.5">
+                <AlertTriangle size={22} className="text-amber-600 shrink-0" />
+                <span>5. Watch out for common rental scams</span>
+              </h2>
             </div>
+
             <p className="text-sm text-slate-600 leading-relaxed">
               Newcomers in a hurry are frequent targets. Request ID, verify ownership or sublet permission, and never pay in advance before viewing and signing a contract.
             </p>
-            <ul className="space-y-2.5 text-sm text-slate-700">
+            <ul className="space-y-3 text-sm text-slate-700">
               {scamRedFlags.map((flag) => (
                 <li key={flag} className="flex items-start gap-2.5">
                   <ShieldCheck size={17} className="text-amber-700 shrink-0 mt-0.5" />
@@ -609,14 +626,20 @@ export default function HousingPage() {
             </div>
           </div>
 
-          <div className="bg-white rounded-3xl border border-slate-200 p-7 shadow-sm space-y-4">
-            <div className="flex items-center gap-2 text-slate-900 font-bold text-base">
-              <BookOpen size={19} className="text-blue-700 shrink-0" />
-              <span>Quick Swedish housing glossary</span>
+          <div className="bg-white rounded-3xl border border-slate-200 p-7 md:p-10 shadow-sm space-y-6">
+            <div className="pb-6 border-b border-slate-100">
+              <p className="text-blue-700 font-semibold text-xs uppercase tracking-widest mb-1">
+                Vocabulary
+              </p>
+              <h2 className="text-2xl font-bold text-slate-900 flex items-center gap-2.5">
+                <BookOpen size={22} className="text-blue-700 shrink-0" />
+                <span>Quick Swedish housing glossary</span>
+              </h2>
             </div>
-            <dl className="grid sm:grid-cols-2 gap-x-5 gap-y-3 text-xs">
+
+            <dl className="grid sm:grid-cols-2 gap-x-5 gap-y-3.5 text-xs">
               {glossaryTerms.map(([term, meaning]) => (
-                <div key={term} className="border-b border-slate-100 pb-2">
+                <div key={term} className="border-b border-slate-100 pb-2.5">
                   <dt className="font-bold text-slate-800">{term}</dt>
                   <dd className="text-slate-600 mt-0.5">{meaning}</dd>
                 </div>
@@ -627,17 +650,29 @@ export default function HousingPage() {
 
         {/* 6. Interactive Housing Checklist + Side Cards */}
         <section className="grid lg:grid-cols-5 gap-8 items-start">
-          <div className="lg:col-span-3">
+          <div className="lg:col-span-3 bg-white rounded-3xl border border-slate-200 p-7 md:p-10 shadow-sm space-y-6">
+            <div className="pb-6 border-b border-slate-100">
+              <p className="text-blue-700 font-semibold text-xs uppercase tracking-widest mb-1">
+                Action plan
+              </p>
+              <h2 className="text-2xl font-bold text-slate-900">
+                6. Housing &amp; move-in checklist
+              </h2>
+              <p className="text-sm text-slate-600 mt-1.5">
+                Track key steps before signing a lease or settling in.
+              </p>
+            </div>
+
             <ProgressChecklist
-              heading="6. Housing & move-in checklist"
-              subtitle="Track key steps before signing a lease or settling in."
+              heading=""
+              subtitle=""
               items={housingChecklist}
               defaultCheckedIds={['queues']}
             />
           </div>
 
           <div className="lg:col-span-2 space-y-6">
-            <div className="bg-[#102b4c] text-white rounded-3xl p-7 space-y-4">
+            <div className="bg-[#102b4c] text-white rounded-3xl p-7 md:p-9 space-y-4">
               <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#f7ce55]">
                 <Sparkles size={15} /> Good to know
               </div>
@@ -668,7 +703,7 @@ export default function HousingPage() {
               </p>
             </div>
 
-            <div className="bg-white rounded-3xl border border-slate-200 p-7 space-y-4">
+            <div className="bg-white rounded-3xl border border-slate-200 p-7 md:p-9 space-y-4">
               <div className="flex items-center gap-2 font-bold text-slate-900">
                 <Home size={18} className="text-blue-700" /> Preparing your move?
               </div>
