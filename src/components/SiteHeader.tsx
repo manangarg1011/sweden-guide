@@ -11,21 +11,13 @@ interface SiteHeaderProps {
 
 function BrandLogo() {
     return (
-      <span className="inline-flex items-center gap-3 sm:gap-4 py-1">
+      <span className="inline-flex items-center">
         <img
           src="/nowyouknow-logo.png"
-          alt="Nowyouknow Logo"
-          className="h-16 sm:h-24 md:h-28 w-auto object-contain shrink-0 transition-transform duration-200 hover:scale-[1.02]"
+          alt="Nowyouknow — Sweden Simplified"
+          style={{ height: '36px', width: 'auto' }}
+          className="object-contain shrink-0"
         />
-        <span
-          className="hidden sm:inline-block h-8 sm:h-10 md:h-12 w-px bg-slate-200 shrink-0"
-          aria-hidden="true"
-        />
-        <span className="hidden sm:block leading-none text-left">
-          <span className="block text-sm sm:text-base md:text-lg font-semibold tracking-tight text-slate-700">
-            Your Sweden Guide
-          </span>
-        </span>
       </span>
     );
   }
