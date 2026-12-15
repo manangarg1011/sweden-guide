@@ -96,18 +96,18 @@ const guides = [
 
 function BrandLogo() {
   return (
-    <span className="inline-flex items-center gap-3">
+    <span className="inline-flex items-center gap-3 sm:gap-4 py-1">
       <img
         src="/nowyouknow-logo.png"
-        alt="Nowyouknow"
-        className="h-9 sm:h-10 w-auto object-contain shrink-0"
+        alt="Nowyouknow Logo"
+        className="h-12 sm:h-16 md:h-20 w-auto object-contain shrink-0 transition-transform duration-200 hover:scale-[1.02]"
       />
-      <span className="hidden lg:inline-block h-6 w-px bg-slate-200" aria-hidden="true" />
-      <span className="hidden lg:block leading-tight text-left">
-        <span className="block text-[11px] font-bold uppercase tracking-wider text-slate-500">
-          Nowyouknow
-        </span>
-        <span className="block text-xs font-medium text-slate-600">
+      <span
+        className="hidden sm:inline-block h-7 sm:h-9 md:h-10 w-px bg-slate-200 shrink-0"
+        aria-hidden="true"
+      />
+      <span className="hidden sm:block leading-none text-left">
+        <span className="block text-sm sm:text-base md:text-lg font-semibold tracking-tight text-slate-700">
           Your Sweden Guide
         </span>
       </span>
@@ -142,54 +142,55 @@ export default function HomePage() {
       </div>
 
       {/* Header */}
-      <header className="bg-white border-b border-slate-100 sticky top-0 z-20">
-        <div className="max-w-6xl mx-auto px-5 h-20 flex items-center justify-between gap-4">
-          <a href="#top" className="flex items-center shrink-0 focus:outline-none">
+      <header className="bg-white border-b border-slate-100 sticky top-0 z-20 shadow-sm">
+        <div className="max-w-6xl mx-auto px-5 h-22 sm:h-24 flex items-center justify-between gap-4">
+          <Link href="#top" className="flex items-center shrink-0 focus:outline-none">
             <BrandLogo />
-          </a>
+          </Link>
 
-          <nav className="hidden md:flex gap-8 text-sm font-medium text-slate-600">
-            <a href="#topics" className="hover:text-blue-700">Topics</a>
-            <a href="#journey" className="hover:text-blue-700">Getting started</a>
-            <a href="#guides" className="hover:text-blue-700">Guides</a>
-            <a href="#about" className="hover:text-blue-700">About</a>
+          <nav className="hidden md:flex gap-8 text-sm font-semibold text-slate-600">
+            <a href="#topics" className="hover:text-blue-700 transition">Topics</a>
+            <a href="#journey" className="hover:text-blue-700 transition">Getting started</a>
+            <a href="#guides" className="hover:text-blue-700 transition">Guides</a>
+            <a href="#about" className="hover:text-blue-700 transition">About</a>
           </nav>
 
           <Link
             href="/topics/before-you-move"
-            className="hidden md:inline-flex items-center gap-2 bg-[#1558a6] text-white rounded-full px-5 py-2.5 text-sm font-semibold hover:bg-blue-800 transition shrink-0"
+            className="hidden md:inline-flex items-center gap-2 bg-[#1558a6] text-white rounded-full px-6 py-3 text-sm font-bold hover:bg-blue-800 transition shadow-sm shrink-0"
           >
             Before you move <ArrowRight size={16} />
           </Link>
 
           <button
             type="button"
-            className="md:hidden p-2"
+            className="md:hidden p-2 text-slate-700 hover:text-blue-700"
             aria-label="Toggle menu"
             onClick={() => setMenuOpen(!menuOpen)}
           >
-            {menuOpen ? <X /> : <Menu />}
+            {menuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
-
+        
+        {/* Mobile Menu */}
         {menuOpen && (
-          <nav className="md:hidden px-6 pb-5 flex flex-col gap-4 text-sm font-medium border-t border-slate-100 pt-4">
+          <nav className="md:hidden px-6 pb-6 flex flex-col gap-4 text-sm font-semibold border-t border-slate-100 pt-4 bg-white shadow-lg animate-fade-in">
             {[
               ['Topics', '#topics'],
               ['Getting started', '#journey'],
               ['Guides', '#guides'],
               ['About', '#about'],
             ].map(([t, h]) => (
-              <a key={h} href={h} onClick={() => setMenuOpen(false)}>
+              <a key={h} href={h} onClick={() => setMenuOpen(false)} className="py-2 hover:text-blue-700">
                 {t}
               </a>
             ))}
             <Link
               href="/topics/before-you-move"
               onClick={() => setMenuOpen(false)}
-              className="text-blue-700 font-semibold"
+              className="text-blue-700 font-bold py-2 border-t border-slate-100 mt-2 flex items-center gap-1"
             >
-              Before you move (Available now) →
+              Before you move (Available now) <ArrowRight size={16} />
             </Link>
           </nav>
         )}
