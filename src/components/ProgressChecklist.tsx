@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Check, RotateCcw } from 'lucide-react';
 
 export interface ChecklistItem {
@@ -12,6 +12,7 @@ export interface ChecklistItem {
 export interface ProgressChecklistProps {
   items: ChecklistItem[];
   storageKey?: string;
+  defaultCheckedIds?: string[];
   eyebrow?: string;
   heading?: string;
   subtitle?: string;
@@ -20,33 +21,44 @@ export interface ProgressChecklistProps {
 export default function ProgressChecklist({
   items,
   storageKey,
+  defaultCheckedIds = [],
   eyebrow = 'Checklist',
   heading = 'Readiness checklist',
   subtitle,
 }: ProgressChecklistProps) {
   const [checkedIds, setCheckedIds] = useState<string[]>([]);
   const [hydrated, setHydrated] = useState(false);
+  const initializedRef = useRef(false);
 
   useEffect(() => {
-    if (!storageKey || typeof window === 'undefined') {
+    if (initializedRef.current) return;
+    initializedRef.current = true;
+
+    if (typeof window === 'undefined') {
       setHydrated(true);
       return;
     }
 
     try {
-      const raw = window.localStorage.getItem(storageKey);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed)) {
-          setCheckedIds(parsed.filter((v): v is string => typeof v === 'string'));
+      if (storageKey) {
+        const raw = window.localStorage.getItem(storageKey);
+        if (raw !== null) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            setCheckedIds(parsed.filter((v): v is string => typeof v === 'string'));
+          }
+        } else if (defaultCheckedIds.length > 0) {
+          setCheckedIds(defaultCheckedIds);
         }
+      } else if (defaultCheckedIds.length > 0) {
+        setCheckedIds(defaultCheckedIds);
       }
     } catch {
       // Ignore storage read errors in restricted or private contexts
     } finally {
       setHydrated(true);
     }
-  }, [storageKey]);
+  }, [storageKey, defaultCheckedIds]);
 
   useEffect(() => {
     if (!hydrated || !storageKey || typeof window === 'undefined') return;
