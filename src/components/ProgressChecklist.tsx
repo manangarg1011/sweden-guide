@@ -1,28 +1,62 @@
 'use client';
 
-import { useState } from 'react';
-import { CheckCircle2, Circle } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Check, RotateCcw } from 'lucide-react';
 
 export interface ChecklistItem {
   id: string;
   label: string;
-  note: string;
+  note?: string;
 }
 
-interface ProgressChecklistProps {
-  heading: string;
-  subtitle: string;
+export interface ProgressChecklistProps {
   items: ChecklistItem[];
-  defaultCheckedIds?: string[];
+  storageKey?: string;
+  eyebrow?: string;
+  heading?: string;
+  subtitle?: string;
 }
 
 export default function ProgressChecklist({
-  heading,
-  subtitle,
   items,
-  defaultCheckedIds = [],
+  storageKey,
+  eyebrow = 'Checklist',
+  heading = 'Readiness checklist',
+  subtitle,
 }: ProgressChecklistProps) {
-  const [checkedIds, setCheckedIds] = useState<string[]>(defaultCheckedIds);
+  const [checkedIds, setCheckedIds] = useState<string[]>([]);
+  const [hydrated, setHydrated] = useState(false);
+
+  useEffect(() => {
+    if (!storageKey || typeof window === 'undefined') {
+      setHydrated(true);
+      return;
+    }
+
+    try {
+      const raw = window.localStorage.getItem(storageKey);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          setCheckedIds(parsed.filter((v): v is string => typeof v === 'string'));
+        }
+      }
+    } catch {
+      // Ignore storage read errors in restricted or private contexts
+    } finally {
+      setHydrated(true);
+    }
+  }, [storageKey]);
+
+  useEffect(() => {
+    if (!hydrated || !storageKey || typeof window === 'undefined') return;
+
+    try {
+      window.localStorage.setItem(storageKey, JSON.stringify(checkedIds));
+    } catch {
+      // Ignore storage write errors (e.g., quota exceeded)
+    }
+  }, [checkedIds, hydrated, storageKey]);
 
   const toggleItem = (id: string) => {
     setCheckedIds((prev) =>
@@ -30,57 +64,94 @@ export default function ProgressChecklist({
     );
   };
 
-  const progressPercent =
-    items.length === 0 ? 0 : Math.round((checkedIds.length / items.length) * 100);
+  const resetAll = () => {
+    setCheckedIds([]);
+  };
+
+  const completedCount = items.filter((item) => checkedIds.includes(item.id)).length;
+  const totalCount = items.length;
+  const percentage = totalCount > 0 ? Math.round((completedCount / totalCount) * 100) : 0;
 
   return (
-    <div className="bg-white rounded-3xl border border-slate-200 p-7 md:p-8">
-      <div className="flex items-center justify-between gap-4 mb-6">
+    <section className="bg-white rounded-3xl border border-slate-200 p-7 md:p-10 shadow-sm space-y-6">
+      <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 pb-6 border-b border-slate-100">
         <div>
-          <h2 className="text-2xl font-bold">{heading}</h2>
-          <p className="text-sm text-slate-600 mt-1">{subtitle}</p>
+          <p className="text-blue-700 font-semibold text-xs uppercase tracking-widest mb-1">
+            {eyebrow}
+          </p>
+          <h2 className="text-2xl font-bold text-slate-900">{heading}</h2>
+          {subtitle && <p className="text-sm text-slate-600 mt-1.5 max-w-2xl">{subtitle}</p>}
         </div>
-        <span className="text-sm font-bold text-blue-700 bg-blue-50 px-3.5 py-1.5 rounded-full">
-          {progressPercent}% ready
-        </span>
+
+        <div className="flex items-center gap-3 self-start sm:self-auto">
+          <span className="text-xs font-semibold text-slate-700 bg-[#edf4fb] border border-blue-100 px-3 py-1.5 rounded-full">
+            {completedCount} of {totalCount} completed ({percentage}%)
+          </span>
+          {completedCount > 0 && (
+            <button
+              type="button"
+              onClick={resetAll}
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900 px-2.5 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 transition"
+            >
+              <RotateCcw size={13} />
+              Reset
+            </button>
+          )}
+        </div>
       </div>
 
-      <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden mb-6">
+      {/* Progress bar */}
+      <div className="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
         <div
-          className="h-full bg-[#1558a6] transition-all duration-300"
-          style={{ width: `${progressPercent}%` }}
+          className="h-full bg-blue-700 transition-all duration-300"
+          style={{ width: `${percentage}%` }}
         />
       </div>
 
-      <div className="divide-y divide-slate-100">
+      <ul className="space-y-3">
         {items.map((item) => {
-          const checked = checkedIds.includes(item.id);
+          const isChecked = checkedIds.includes(item.id);
           return (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => toggleItem(item.id)}
-              className="w-full text-left py-4 flex items-start gap-3.5 hover:bg-slate-50/80 px-2 rounded-xl transition"
-            >
-              {checked ? (
-                <CheckCircle2 size={20} className="text-blue-700 flex-shrink-0 mt-0.5" />
-              ) : (
-                <Circle size={20} className="text-slate-300 flex-shrink-0 mt-0.5" />
-              )}
-              <div>
-                <div
-                  className={`font-semibold text-sm ${
-                    checked ? 'line-through text-slate-400' : 'text-slate-900'
+            <li key={item.id}>
+              <button
+                type="button"
+                role="checkbox"
+                aria-checked={isChecked}
+                onClick={() => toggleItem(item.id)}
+                className={`w-full text-left rounded-2xl border p-4 transition flex items-start gap-3.5 ${
+                  isChecked
+                    ? 'border-blue-200 bg-blue-50/40'
+                    : 'border-slate-200 bg-white hover:border-blue-300 hover:bg-slate-50/60'
+                }`}
+              >
+                <span
+                  className={`mt-0.5 w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition ${
+                    isChecked
+                      ? 'bg-blue-700 border-blue-700 text-white'
+                      : 'border-slate-300 bg-white text-transparent'
                   }`}
                 >
-                  {item.label}
-                </div>
-                <p className="text-xs text-slate-500 mt-1">{item.note}</p>
-              </div>
-            </button>
+                  <Check size={13} strokeWidth={2.75} />
+                </span>
+                <span className="min-w-0 flex-1 space-y-1">
+                  <span
+                    className={`block text-sm font-semibold ${
+                      isChecked ? 'text-slate-500 line-through' : 'text-slate-900'
+                    }`}
+                  >
+                    {item.label}
+                  </span>
+                  {item.note && (
+                    <span className="block text-xs text-slate-600 leading-relaxed">
+                      {item.note}
+                    </span>
+                  )}
+                </span>
+              </button>
+            </li>
           );
         })}
-      </div>
-    </div>
+      </ul>
+    </section>
   );
 }
