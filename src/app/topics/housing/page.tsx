@@ -1,11 +1,8 @@
 'use client';
 
-import { useState } from 'react';
-import Link from 'next/link';
+import { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
-  ArrowRight,
-  BookOpen,
   Briefcase,
   Building2,
   ExternalLink,
@@ -13,12 +10,12 @@ import {
   GraduationCap,
   HeartHandshake,
   Home,
-  Image as ImageIcon,
   KeyRound,
   Landmark,
+  Search,
   ShieldCheck,
-  Sparkles,
   Users,
+  X,
 } from 'lucide-react';
 import SiteHeader from '@/components/SiteHeader';
 import TopicHero from '@/components/TopicHero';
@@ -34,6 +31,14 @@ interface PlatformLink {
   url: string;
   tag: string;
   note: string;
+  imageSrc?: string;
+  imageAlt?: string;
+}
+
+interface EnlargedImage {
+  src: string;
+  alt: string;
+  caption: string;
 }
 
 const tracks: Record<
@@ -47,6 +52,9 @@ const tracks: Record<
     watchOut: string;
     authorityLabel: string;
     authorityUrl: string;
+    imageSrc: string;
+    imageAlt: string;
+    imageCaption: string;
   }
 > = {
   'first-hand': {
@@ -59,11 +67,16 @@ const tracks: Record<
       'Check how each landlord selects tenants (queue points, application date, income, or random selection) and whether points reset after signing.',
       'Review rent inclusions (heating, water, electricity, internet), notice periods, and move-in condition notes before signing.',
     ],
-    platformsHint: 'Key platforms: HomeQ, Boplats Väst, Bostadsförmedlingen Stockholm, and municipal/private landlords.',
+    platformsHint:
+      'Key platforms: HomeQ, Boplats Väst, Bostadsförmedlingen Stockholm, and municipal/private landlords.',
     watchOut:
       'Queue times vary sharply by city and district; combine housing queues with second-hand or private options while building points.',
     authorityLabel: 'HomeQ — How applying works',
-    authorityUrl: 'https://help.homeq.se/en/articles/92983-how-do-i-apply-for-apartments-and-how-does-the-process-work',
+    authorityUrl:
+      'https://help.homeq.se/en/articles/92983-how-do-i-apply-for-apartments-and-how-does-the-process-work',
+    imageSrc: '/images/housing/first-hand.jpg',
+    imageAlt: 'Bright unfurnished apartment room in Sweden with wooden floors and large windows',
+    imageCaption: 'First-hand apartment example',
   },
   'second-hand': {
     badge: 'Second-hand sublease (Andrahandsuthyrning)',
@@ -75,11 +88,15 @@ const tracks: Record<
       'Put start/end dates, rent breakdown, furnishings/inventory, notice period, and deposit refund rules in writing.',
       'Verify the property and landlord before sending any money—never transfer a deposit before viewing and confirming ownership/permission.',
     ],
-    platformsHint: 'Common channels: Qasa, Samtrygg, BostadsPortal, HousingAnywhere, and verified landlord listings.',
+    platformsHint:
+      'Common channels: Qasa, Samtrygg, BostadsPortal, HousingAnywhere, and verified landlord listings.',
     watchOut:
       'Rules on rent limits, notice periods, and tenure security differ between rental flats, bostadsrätter, and private homes (including July 2026 private rental updates).',
     authorityLabel: 'Hyresgästföreningen — Tenant advice',
     authorityUrl: 'https://www.hyresgastforeningen.se/',
+    imageSrc: '/images/housing/second-hand.jpg',
+    imageAlt: 'Furnished living and dining space in a second-hand apartment',
+    imageCaption: 'Second-hand sublease living room',
   },
   'room-student': {
     badge: 'Lodger (Inneboende) & Student housing (Studentbostad)',
@@ -91,11 +108,15 @@ const tracks: Record<
       'Studentbostad: register with university student housing providers (such as SGS Studentbostäder or Chalmers Studentbostäder in Gothenburg) and check study-credit rules.',
       'Temporary stays (aparthotels, hostels, serviced apartments, or short-term contracts) give you a base for viewings upon arrival.',
     ],
-    platformsHint: 'Check SGS Studentbostäder, Chalmers Studentbostäder, university housing pages, and Qasa.',
+    platformsHint:
+      'Check SGS Studentbostäder, Chalmers Studentbostäder, university housing pages, and Qasa.',
     watchOut:
       'Student accommodation usually requires an active study load, and studios or student rooms often have strict occupancy limits.',
     authorityLabel: 'University of Gothenburg — Student housing',
     authorityUrl: 'https://www.gu.se/en/welcome-services/academic-housing/student-housing',
+    imageSrc: '/images/housing/inneboende.jpg',
+    imageAlt: 'Compact private bedroom with desk and bed suitable for inneboende or student living',
+    imageCaption: 'Inneboende private room setup',
   },
   'bostadsratt-house': {
     badge: 'Bostadsrätt & Houses (Villa / Radhus)',
@@ -107,13 +128,135 @@ const tracks: Record<
       'For houses, budget beyond base rent or mortgage for heating, electricity consumption, water/sewage, waste collection, snow clearing, and garden care.',
       'Arrange home insurance (hemförsäkring, plus bostadsrättstillägg where applicable) before move-in.',
     ],
-    platformsHint: 'Review association documents, municipal utility rules, and official rental/housing law guidance.',
+    platformsHint:
+      'Review association documents, municipal utility rules, and official rental/housing law guidance.',
     watchOut:
       'A rented or purchased house can seem cheaper upfront yet carry higher seasonal running costs; confirm subletting or BRF rules before committing.',
     authorityLabel: 'Hyresnämnden — Rent Tribunal & housing rules',
     authorityUrl: 'https://www.domstol.se/amnen/hyra-bostadsratt-och-arrende/',
+    imageSrc: '/images/housing/studio.jpg',
+    imageAlt: 'Compact studio room with bed and kitchenette area',
+    imageCaption: 'Compact apartment / studio layout',
   },
 };
+
+const qasaTerms2026: { label: string; detail: string }[] = [
+  {
+    label: 'Service fee',
+    detail:
+      'Free for landlords; tenants pay a service fee starting from 5.95% of the monthly rent (locked for the agreement period).',
+  },
+  {
+    label: 'Verification & credit checks',
+    detail:
+      'Qasa verifies landlord identity (e.g., via BankID) and runs credit checks on tenants who have a Swedish personnummer.',
+  },
+  {
+    label: 'Deposits',
+    detail:
+      "Normally none required, though Qasa may require one month's rent after a credit check (paid to Qasa at least 10 days before move-in).",
+  },
+  {
+    label: 'Insurance & guarantees',
+    detail:
+      'Includes a rent guarantee (up to 6 consecutive months / 60,000 SEK) and rental insurance via Hedvig for contracts signed from 1 July 2026 (up to 1,000,000 SEK coverage, 2,500 SEK deductible). Tenants with agreements starting from 1 October 2026 also receive 30 days of Hedvig home insurance.',
+  },
+  {
+    label: 'Search tips',
+    detail:
+      'Most ads are in Swedish—use browser translation tools and watch for uthyres (for rent), tillsvidare (until further notice), korttid (short-term), möblerad (furnished), omöblerad (unfurnished), and whether prices are quoted per month (mån / månad) or per week (vecka). Always follow standard anti-scam rules: never pay outside a verified platform before viewing the property and signing a written agreement.',
+  },
+];
+
+const houseRentalDetails: string[] = [
+  'Whole-home vs. partial rentals: Renting a villa or radhus usually means taking over the entire house and yard, though some owners rent out a separate guest unit, basement/floor, or room (inneboende).',
+  'Extra responsibilities on a house: Unlike a standard apartment where the landlord or association handles exterior upkeep, house tenants are often asked to handle routine yard care, snow shoveling on walkways/driveways, trash bin placement, and checking heating/water systems—confirm exact maintenance duties in writing before signing.',
+];
+
+const privatuthyrningslagenRules: { title: string; points: string[] }[] = [
+  {
+    title: 'Up to two homes',
+    points: [
+      'A private landlord can rent out up to two owned properties under the Private Rental Act (previously only one). If they rent out more than two, all rentals fall under the standard Tenancy Law.',
+    ],
+  },
+  {
+    title: 'Rent setting',
+    points: [
+      'Based on freedom of contract (market rent) as a fixed amount. Heating, hot water, and electricity can be agreed upon based on actual consumption, and contracts longer than one year can include index adjustments. Tenants can still apply to Hyresnämnden to reduce the rent if it is significantly higher (väsentligt högre) than what is generally charged for similar private rentals.',
+    ],
+  },
+  {
+    title: 'Notice periods',
+    points: [
+      'On indefinite (tillsvidare) contracts, both the landlord and tenant have a 3-month notice period.',
+      'On fixed-term contracts, the landlord can no longer terminate early without serious grounds for forfeiture (such as unpaid rent, unauthorized subletting, or disturbances), while the tenant may terminate early with 3 months’ notice (to the end of a month).',
+    ],
+  },
+  {
+    title: 'Security of tenure (besittningsskydd)',
+    points: [
+      'Tenants renting privately owned property under the Private Rental Act do not have security of tenure when the rental period ends.',
+    ],
+  },
+];
+
+const buyingSteps: { step: string; title: string; description: string }[] = [
+  {
+    step: 'Step 1',
+    title: 'Finances & Lånelöfte',
+    description:
+      'Set your budget and get preliminary mortgage approval (lånelöfte) from a bank. In Sweden, down payments are typically at least 15% of the purchase price (up to an 85% mortgage cap), and banks may ask for a larger down payment or stronger ties to Sweden if you lack local credit history or a Swedish bank account.',
+  },
+  {
+    step: 'Step 2',
+    title: 'Viewings (Visning) & Bidding (Budgivning)',
+    description:
+      'Most homes are listed via real estate agents (mäklare) and shown at open viewings (öppen visning). Bidding is typically transparent and conducted by phone, SMS, or digital log—bids in Sweden are not legally binding until a written purchase contract (köpekontrakt) is signed.',
+  },
+  {
+    step: 'Step 3',
+    title: 'Contract (Purchase Agreement) & Down Payment',
+    description:
+      'Once a bid is accepted, both parties sign the purchase agreement and you typically pay a ~10% deposit (handpenning / down payment) soon after signing.',
+  },
+  {
+    step: 'Step 4',
+    title: 'Inspection (Besiktning) & Association Approval',
+    description:
+      'For houses (villa / radhus), buyers commonly arrange an independent technical inspection (överlåtelsebesiktning)—either before signing or via a contingency clause in the contract—because the buyer has a strict duty to inspect (undersökningsplikt). For a bostadsrätt, the housing association (BRF) must approve you as a member.',
+  },
+  {
+    step: 'Step 5',
+    title: 'Tillträde (Handover & Settlement)',
+    description:
+      'On moving-in day (tillträdesdag), the remaining balance is settled through the bank/agent, keys are handed over, and ownership/registration is finalized.',
+  },
+];
+
+const buyingPropertyTypes: {
+  type: string;
+  summary: string;
+  extraNote?: string;
+}[] = [
+  {
+    type: 'Apartment (Bostadsrätt)',
+    summary:
+      'You buy the right to live in the apartment through a housing cooperative (BRF), not the physical unit itself. Alongside your mortgage, you pay a monthly fee (månadsavgift) to the BRF. Always review the BRF’s annual report (årsredovisning), debt level, maintenance plan (underhållsplan), and any planned fee hikes. (Individually owned apartments, ägarlägenheter, exist in limited numbers and are owned outright like real estate.)',
+  },
+  {
+    type: 'Detached House (Villa)',
+    summary:
+      'You buy the land and building as real property (fastighet). There is no BRF monthly fee, but you pay all property running costs, maintenance, and municipal/property charges yourself, and you apply for title registration (lagfart) and any mortgage deeds (pantbrev).',
+    extraNote:
+      "Lantmäteriet note (2026): From 1 May 2026, Lantmäteriet's property formation/surveying fees (lantmäteriförrättningar) are 1,900 SEK/hour (up from 1,800 SEK) with a 9,000 SEK base fee per case (up from 6,500 SEK, including rejections of incomplete applications). Check lantmateriet.se for current title deed and mortgage deed stamp duty (stämpelskatt) and administration fees before budgeting.",
+  },
+  {
+    type: 'Townhouse (Radhus)',
+    summary:
+      'A radhus can be structured either as a bostadsrätt (part of a BRF with a monthly fee and shared rules/maintenance) or as a standalone fastighet (owned like a house, sometimes with a shared neighborhood/road association—samfällighet or gemensamhetsanläggning). Always check the ownership structure before bidding.',
+  },
+];
 
 const householdScenarios: Record<
   HouseholdScenario,
@@ -123,6 +266,9 @@ const householdScenarios: Record<
     summary: string;
     highlights: string[];
     tip: string;
+    imageSrc?: string;
+    imageAlt?: string;
+    imageCaption?: string;
   }
 > = {
   student: {
@@ -136,6 +282,9 @@ const householdScenarios: Record<
       'Check minimum university credit/study-load rules—stopping your studies can end student housing eligibility.',
     ],
     tip: 'If student housing isn’t ready for week one, book temporary accommodation or look for an inneboende room while you collect points.',
+    imageSrc: '/images/housing/student-housing.jpg',
+    imageAlt: 'Compact student studio room with bed and mini-kitchen',
+    imageCaption: 'Student studio room layout',
   },
   worker: {
     label: 'Professionals',
@@ -148,6 +297,9 @@ const householdScenarios: Record<
       'If you don’t have a personnummer or BankID yet, ask landlords whether a passport, coordination number (samordningsnummer), and employment contract are accepted.',
     ],
     tip: 'A furnished second-hand contract or korttidskontrakt is often the smoothest first step while you settle into your role.',
+    imageSrc: '/images/housing/working-from-home.jpg',
+    imageAlt: 'Person working on a laptop at a dining table in a bright Swedish apartment',
+    imageCaption: 'Settling into work in a furnished home',
   },
   'couple-sambo': {
     label: 'Couples & Sambo',
@@ -181,6 +333,8 @@ const firstHandPlatforms: PlatformLink[] = [
     url: 'https://www.homeq.se/',
     tag: 'National · Free queue',
     note: 'Collect queue points and apply to private landlords; apartments allocate via points, application date, or random selection.',
+    imageSrc: '/images/housing/homeq-logo.png',
+    imageAlt: 'HomeQ logo',
   },
   {
     name: 'Boplats Väst',
@@ -193,12 +347,16 @@ const firstHandPlatforms: PlatformLink[] = [
     url: 'https://bostad.stockholm.se/',
     tag: 'Stockholm · Annual fee',
     note: 'Official Stockholm housing agency allocating municipal and private rentals by queue time.',
+    imageSrc: '/images/housing/bostadsformedlingen-stockholm.jpg',
+    imageAlt: 'Bostadsförmedlingen Stockholm logo',
   },
   {
     name: 'SGS Studentbostäder',
     url: 'https://sgs.se/en/search-for-accommodation',
     tag: 'Gothenburg students · Free queue',
     note: 'Major student housing provider offering rooms and apartments with 1 queue point per day for eligible students.',
+    imageSrc: '/images/housing/sgs-helmutsrogatan.jpg',
+    imageAlt: 'SGS Studentbostäder sign at Helmutsrogatan in Gothenburg',
   },
   {
     name: 'Chalmers Studentbostäder',
@@ -214,18 +372,24 @@ const secondHandPlatforms: PlatformLink[] = [
     url: 'https://qasa.se/en',
     tag: 'Second-hand & HomeQ partner',
     note: 'Popular platform for furnished/unfurnished second-hand homes and rooms, plus selected first-hand listings.',
+    imageSrc: '/images/housing/qasa-logo.png',
+    imageAlt: 'Qasa logo',
   },
   {
     name: 'Samtrygg',
     url: 'https://www.samtrygg.se/',
     tag: 'Private rental marketplace',
     note: 'Second-hand homes across Sweden; check current service fees, payment handling, and rental protection terms.',
+    imageSrc: '/images/housing/samtrygg-logo.png',
+    imageAlt: 'Samtrygg logo',
   },
   {
     name: 'BostadsPortal',
     url: 'https://www.bostadsportal.se/',
     tag: 'Private landlord listings',
     note: 'Rental advertisement portal; check which contact features require a paid subscription before signing up.',
+    imageSrc: '/images/housing/bostadsportal-logo.png',
+    imageAlt: 'BostadsPortal logo',
   },
   {
     name: 'HousingAnywhere',
@@ -310,14 +474,76 @@ const glossaryTerms: [string, string][] = [
   ['Folkbokföring', 'Population & residential address registration with Skatteverket'],
   ['Tvättstuga', 'Shared apartment laundry room booked by time slot'],
   ['Bostadsbidrag', 'Means-tested housing allowance from Försäkringskassan'],
+  ['Lånelöfte', 'Preliminary mortgage approval'],
+  ['Budgivning', 'Bidding process'],
+  ['Köpekontrakt', 'Purchase agreement'],
+  ['Handpenning', 'Initial purchase deposit (typically ~10%)'],
+  ['Besiktning / Undersökningsplikt', 'Property inspection / buyer’s duty to inspect'],
+  ['Månadsavgift', 'Monthly fee paid to a housing association (BRF)'],
+  ['Lagfart', 'Title deed / property registration for real estate (fastighet)'],
+  ['Pantbrev', 'Mortgage deed registered on real property (fastighet)'],
+  ['Tillträde', 'Final settlement and key handover day'],
 ];
+
+function PlatformCard({ site, badgeClass }: { site: PlatformLink; badgeClass: string }) {
+  return (
+    <a
+      href={site.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="block rounded-2xl border border-slate-200 p-4 hover:border-blue-300 hover:bg-blue-50/30 transition group"
+    >
+      <div className="flex items-start justify-between gap-3">
+        <div className="flex items-center gap-3 min-w-0">
+          {site.imageSrc && (
+            <img
+              src={site.imageSrc}
+              alt={site.imageAlt ?? site.name}
+              className="w-11 h-11 rounded-xl object-contain bg-white border border-slate-100 p-1 shrink-0 select-none pointer-events-none"
+            />
+          )}
+          <span className="font-bold text-slate-900 group-hover:text-blue-700 inline-flex items-center gap-1.5">
+            {site.name} <ExternalLink size={14} />
+          </span>
+        </div>
+        <span className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-full shrink-0 ${badgeClass}`}>
+          {site.tag}
+        </span>
+      </div>
+      <p className="text-xs text-slate-600 mt-2 leading-relaxed">{site.note}</p>
+    </a>
+  );
+}
 
 export default function HousingPage() {
   const [selectedTrack, setSelectedTrack] = useState<Track>('first-hand');
   const [selectedHousehold, setSelectedHousehold] = useState<HouseholdScenario>('worker');
+  const [glossaryQuery, setGlossaryQuery] = useState('');
+  const [enlargedImage, setEnlargedImage] = useState<EnlargedImage | null>(null);
 
   const active = tracks[selectedTrack];
   const activeHousehold = householdScenarios[selectedHousehold];
+
+  const filteredGlossary = useMemo(() => {
+    const q = glossaryQuery.trim().toLowerCase();
+    if (!q) return glossaryTerms;
+    return glossaryTerms.filter(
+      ([term, def]) => term.toLowerCase().includes(q) || def.toLowerCase().includes(q)
+    );
+  }, [glossaryQuery]);
+
+  useEffect(() => {
+    if (!enlargedImage) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setEnlargedImage(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [enlargedImage]);
+
+  const openEnlargeableImage = (img: EnlargedImage) => {
+    setEnlargedImage(img);
+  };
 
   return (
     <div className="min-h-screen bg-[#f8fafc] text-slate-900 font-sans">
@@ -332,7 +558,7 @@ export default function HousingPage() {
       />
 
       <main className="max-w-6xl mx-auto px-5 py-14 space-y-16">
-        {/* 1. Interactive Housing Pathway Selector */}
+        {/* 1. Interactive Housing Pathway Selector (Enlargeable pictures in Section 1 & Section 3) */}
         <section className="bg-white rounded-3xl border border-slate-200 p-7 md:p-10 shadow-sm">
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-6 border-b border-slate-100">
             <div>
@@ -411,20 +637,35 @@ export default function HousingPage() {
                 </a>
               </div>
 
-              {/* Photo Placeholder for upcoming images */}
-              <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-5 text-center space-y-1.5">
-                <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600">
-                  <ImageIcon size={15} className="text-blue-700" /> Photo slot ready
-                </div>
-                <p className="text-xs text-slate-500">
-                  Drop your selected image here once you share your photos.
-                </p>
-              </div>
+              <figure className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-50">
+                <button
+                  type="button"
+                  onClick={() =>
+                    openEnlargeableImage({
+                      src: active.imageSrc,
+                      alt: active.imageAlt,
+                      caption: active.imageCaption,
+                    })
+                  }
+                  className="block w-full text-left cursor-zoom-in focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                  aria-label={`Enlarge ${active.imageCaption}`}
+                >
+                  <img
+                    src={active.imageSrc}
+                    alt={active.imageAlt}
+                    className="w-full h-48 object-cover"
+                  />
+                </button>
+                <figcaption className="px-4 py-2.5 text-xs text-slate-600 border-t border-slate-200 flex items-center justify-between gap-2">
+                  <span>{active.imageCaption}</span>
+                  <span className="text-[11px] font-medium text-blue-700">Click to enlarge</span>
+                </figcaption>
+              </figure>
             </div>
           </div>
         </section>
 
-        {/* 2. Where to Search: Queues & Rental Platforms */}
+        {/* 2. Where to Search: Queues, Rental Platforms, 2026 Qasa Terms & Villa/Radhus Rules */}
         <section className="bg-white rounded-3xl border border-slate-200 p-7 md:p-10 shadow-sm space-y-8">
           <div className="pb-6 border-b border-slate-100">
             <p className="text-blue-700 font-semibold text-xs uppercase tracking-widest mb-1">
@@ -434,7 +675,7 @@ export default function HousingPage() {
               2. Where to find rental apartments in Sweden
             </h2>
             <p className="text-sm text-slate-600 mt-1.5 max-w-3xl">
-              There is no single national rental portal in Sweden. Register across multiple queues and platforms early—1 year in a daily queue typically equals ~365 queue points.
+              There is no single national rental portal in Sweden. Register across multiple queues and platforms early—1 year in a daily queue typically equals ~365 queue points. For private rentals, sublets (andrahand), rooms (inneboende), or houses (villa, radhus, stuga) in Sweden, head directly to Qasa (or alternatives like SökHem).
             </p>
           </div>
 
@@ -445,23 +686,11 @@ export default function HousingPage() {
               </h3>
               <div className="space-y-3">
                 {firstHandPlatforms.map((site) => (
-                  <a
+                  <PlatformCard
                     key={site.name}
-                    href={site.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="block rounded-2xl border border-slate-200 p-4 hover:border-blue-300 hover:bg-blue-50/30 transition group"
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-bold text-slate-900 group-hover:text-blue-700 inline-flex items-center gap-1.5">
-                        {site.name} <ExternalLink size={14} />
-                      </span>
-                      <span className="text-[11px] font-semibold bg-blue-50 text-blue-700 px-2.5 py-0.5 rounded-full">
-                        {site.tag}
-                      </span>
-                    </div>
-                    <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">{site.note}</p>
-                  </a>
+                    site={site}
+                    badgeClass="bg-blue-50 text-blue-700"
+                  />
                 ))}
               </div>
             </div>
@@ -472,23 +701,11 @@ export default function HousingPage() {
               </h3>
               <div className="space-y-3">
                 {secondHandPlatforms.map((site) => (
-                  <a
+                  <PlatformCard
                     key={site.name}
-                    href={site.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="block rounded-2xl border border-slate-200 p-4 hover:border-blue-300 hover:bg-blue-50/30 transition group"
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-bold text-slate-900 group-hover:text-blue-700 inline-flex items-center gap-1.5">
-                        {site.name} <ExternalLink size={14} />
-                      </span>
-                      <span className="text-[11px] font-semibold bg-slate-100 text-slate-700 px-2.5 py-0.5 rounded-full">
-                        {site.tag}
-                      </span>
-                    </div>
-                    <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">{site.note}</p>
-                  </a>
+                    site={site}
+                    badgeClass="bg-slate-100 text-slate-700"
+                  />
                 ))}
               </div>
 
@@ -497,9 +714,62 @@ export default function HousingPage() {
               </div>
             </div>
           </div>
+
+          {/* Key Qasa terms for 2026 */}
+          <div className="rounded-2xl bg-[#edf4fb] border border-blue-100 p-6 space-y-4">
+            <h3 className="text-base font-bold text-slate-900">Key Qasa terms to know for 2026</h3>
+            <ul className="space-y-2.5 text-sm text-slate-700">
+              {qasaTerms2026.map((item) => (
+                <li key={item.label} className="flex items-start gap-2.5">
+                  <FileCheck2 size={17} className="text-blue-700 flex-shrink-0 mt-0.5" />
+                  <span>
+                    <strong className="text-slate-900">{item.label}:</strong> {item.detail}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Renting a Villa or Townhouse (Radhus) & Privatuthyrningslagen (1 July 2026) */}
+          <div className="grid lg:grid-cols-2 gap-6 pt-2">
+            <div className="rounded-2xl border border-slate-200 p-6 space-y-3">
+              <h3 className="text-base font-bold text-slate-900">
+                Renting a Villa or Townhouse (Radhus) in Sweden
+              </h3>
+              <ul className="space-y-2.5 text-sm text-slate-700">
+                {houseRentalDetails.map((line) => (
+                  <li key={line} className="flex items-start gap-2.5">
+                    <FileCheck2 size={17} className="text-blue-700 flex-shrink-0 mt-0.5" />
+                    <span>{line}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="rounded-2xl border border-slate-200 p-6 space-y-3">
+              <h3 className="text-base font-bold text-slate-900">
+                Key Legal Rules for Renting Privately Owned Homes (Privatuthyrningslagen, effective 1 July 2026)
+              </h3>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                These rules apply to contracts signed from 1 July 2026 onward when a private individual (or estate/dödsbo) rents out a home they own—such as a villa, radhus, bostadsrätt, or part of a house. (Contracts signed before 1 July 2026 remain under the previous law, 2012:978, and subletting a hyresrätt still falls under the Tenancy Law, 12 kap. Jordabalken.)
+              </p>
+              <div className="space-y-2.5 pt-1">
+                {privatuthyrningslagenRules.map((rule) => (
+                  <div key={rule.title} className="text-xs text-slate-700 space-y-1">
+                    <p className="font-bold text-slate-900">{rule.title}</p>
+                    {rule.points.map((pt) => (
+                      <p key={pt} className="leading-relaxed text-slate-600">
+                        • {pt}
+                      </p>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
         </section>
 
-        {/* 3. Household Scenarios */}
+        {/* 3. Household Scenarios (Enlargeable pictures enabled) */}
         <section className="bg-white rounded-3xl border border-slate-200 p-7 md:p-10 shadow-sm">
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-6 border-b border-slate-100">
             <div>
@@ -557,18 +827,47 @@ export default function HousingPage() {
               </ul>
             </div>
 
-            <div className="bg-[#edf4fb] rounded-2xl p-6 border border-blue-100 space-y-3">
-              <div className="text-blue-800 font-bold text-sm">Practical Strategy</div>
-              <p className="text-xs text-slate-700 leading-relaxed">{activeHousehold.tip}</p>
-              {selectedHousehold === 'family' && (
-                <a
-                  href="https://www.migrationsverket.se/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-700 hover:underline pt-1"
-                >
-                  Migrationsverket — Family maintenance rules <ExternalLink size={13} />
-                </a>
+            <div className="space-y-4">
+              <div className="bg-[#edf4fb] rounded-2xl p-6 border border-blue-100 space-y-3">
+                <div className="text-blue-800 font-bold text-sm">Practical Strategy</div>
+                <p className="text-xs text-slate-700 leading-relaxed">{activeHousehold.tip}</p>
+                {selectedHousehold === 'family' && (
+                  <a
+                    href="https://www.migrationsverket.se/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-700 hover:underline pt-1"
+                  >
+                    Migrationsverket — Family maintenance rules <ExternalLink size={13} />
+                  </a>
+                )}
+              </div>
+
+              {activeHousehold.imageSrc && (
+                <figure className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-50">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      openEnlargeableImage({
+                        src: activeHousehold.imageSrc!,
+                        alt: activeHousehold.imageAlt ?? activeHousehold.title,
+                        caption: activeHousehold.imageCaption ?? activeHousehold.title,
+                      })
+                    }
+                    className="block w-full text-left cursor-zoom-in focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                    aria-label={`Enlarge ${activeHousehold.imageCaption ?? activeHousehold.title}`}
+                  >
+                    <img
+                      src={activeHousehold.imageSrc}
+                      alt={activeHousehold.imageAlt ?? activeHousehold.title}
+                      className="w-full h-48 object-cover"
+                    />
+                  </button>
+                  <figcaption className="px-4 py-2.5 text-xs text-slate-600 border-t border-slate-200 flex items-center justify-between gap-2">
+                    <span>{activeHousehold.imageCaption ?? activeHousehold.title}</span>
+                    <span className="text-[11px] font-medium text-blue-700">Click to enlarge</span>
+                  </figcaption>
+                </figure>
               )}
             </div>
           </div>
@@ -606,122 +905,145 @@ export default function HousingPage() {
                 </li>
               ))}
             </ul>
-            <div className="pt-2 flex flex-wrap gap-4 text-xs font-bold text-blue-700">
-              <a
-                href="https://polisen.se/en/victims-of-crime/protect-yourself-against-crime/fraud/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 hover:underline"
-              >
-                Swedish Police — Fraud advice <ExternalLink size={13} />
-              </a>
-              <a
-                href="https://www.hyresgastforeningen.se/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 hover:underline"
-              >
-                Hyresgästföreningen <ExternalLink size={13} />
-              </a>
-            </div>
           </div>
 
-          <div className="bg-white rounded-3xl border border-slate-200 p-7 md:p-10 shadow-sm space-y-6">
-            <div className="pb-6 border-b border-slate-100">
+          <div className="bg-white rounded-3xl border border-slate-200 p-7 md:p-10 shadow-sm space-y-5">
+            <div className="pb-4 border-b border-slate-100">
               <p className="text-blue-700 font-semibold text-xs uppercase tracking-widest mb-1">
                 Vocabulary
               </p>
-              <h2 className="text-2xl font-bold text-slate-900 flex items-center gap-2.5">
-                <BookOpen size={22} className="text-blue-700 shrink-0" />
-                <span>Quick Swedish housing glossary</span>
-              </h2>
+              <h2 className="text-2xl font-bold text-slate-900">Key housing terms</h2>
             </div>
 
-            <dl className="grid sm:grid-cols-2 gap-x-5 gap-y-3.5 text-xs">
-              {glossaryTerms.map(([term, meaning]) => (
-                <div key={term} className="border-b border-slate-100 pb-2.5">
-                  <dt className="font-bold text-slate-800">{term}</dt>
-                  <dd className="text-slate-600 mt-0.5">{meaning}</dd>
+            <label className="relative block">
+              <Search
+                size={16}
+                className="text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+              />
+              <input
+                type="text"
+                value={glossaryQuery}
+                onChange={(e) => setGlossaryQuery(e.target.value)}
+                placeholder="Search terms (e.g., lagfart, handpenning, tillträde)..."
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 pl-10 pr-4 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:bg-white focus:border-blue-400 focus:outline-none"
+              />
+            </label>
+
+            <dl className="divide-y divide-slate-100 max-h-96 overflow-y-auto pr-1">
+              {filteredGlossary.map(([term, def]) => (
+                <div key={term} className="py-2.5 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+                  <dt className="text-sm font-bold text-slate-900">{term}</dt>
+                  <dd className="text-xs text-slate-600 sm:text-right">{def}</dd>
                 </div>
               ))}
+              {filteredGlossary.length === 0 && (
+                <p className="py-6 text-center text-xs text-slate-500">
+                  No matching terms found for “{glossaryQuery}”.
+                </p>
+              )}
             </dl>
           </div>
         </section>
 
-        {/* 6. Interactive Housing Checklist + Side Cards */}
-        <section className="grid lg:grid-cols-5 gap-8 items-start">
-          <div className="lg:col-span-3 bg-white rounded-3xl border border-slate-200 p-7 md:p-10 shadow-sm space-y-6">
-            <div className="pb-6 border-b border-slate-100">
-              <p className="text-blue-700 font-semibold text-xs uppercase tracking-widest mb-1">
-                Action plan
-              </p>
-              <h2 className="text-2xl font-bold text-slate-900">
-                6. Housing &amp; move-in checklist
-              </h2>
-              <p className="text-sm text-slate-600 mt-1.5">
-                Track key steps before signing a lease or settling in.
-              </p>
-            </div>
-
-            <ProgressChecklist
-              heading=""
-              subtitle=""
-              items={housingChecklist}
-              defaultCheckedIds={['queues']}
-            />
+        {/* 6. Buying a Home in Sweden */}
+        <section className="bg-white rounded-3xl border border-slate-200 p-7 md:p-10 shadow-sm space-y-8">
+          <div className="pb-6 border-b border-slate-100">
+            <p className="text-blue-700 font-semibold text-xs uppercase tracking-widest mb-1">
+              Purchasing property
+            </p>
+            <h2 className="text-2xl font-bold text-slate-900">
+              6. Buying a Home in Sweden: Villa, Apartment (Bostadsrätt), or Townhouse
+            </h2>
+            <p className="text-sm text-slate-600 mt-1.5 max-w-3xl">
+              Foreigners can generally buy property in Sweden without needing Swedish citizenship or permanent residency first, though practical banking, ID, and mortgage rules apply.
+            </p>
           </div>
 
-          <div className="lg:col-span-2 space-y-6">
-            <div className="bg-[#102b4c] text-white rounded-3xl p-7 md:p-9 space-y-4">
-              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#f7ce55]">
-                <Sparkles size={15} /> Good to know
-              </div>
-              <h3 className="text-xl font-bold">Verify utilities, support &amp; mailbox details</h3>
-              <p className="text-sm text-blue-100 leading-relaxed">
-                Check what is included in your rent (heating, water, electricity, internet) and register your address with{' '}
-                <a
-                  href="https://www.skatteverket.se/servicelankar/otherlanguages/inenglishengelska/individualsandemployees/movingtosweden.4.7be5268414bea064694c40c.html"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="underline text-white hover:text-[#f7ce55]"
+          <div className="space-y-4">
+            <h3 className="text-base font-bold text-slate-900">A. Step-by-Step Buying Process</h3>
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {buyingSteps.map((item) => (
+                <div
+                  key={item.step}
+                  className="rounded-2xl border border-slate-200 bg-slate-50/60 p-5 space-y-2"
                 >
-                  Skatteverket
-                </a>
-                . Low-income households or families can also check housing allowance (bostadsbidrag) rules via{' '}
-                <a
-                  href="https://www.forsakringskassan.se/english"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="underline text-white hover:text-[#f7ce55]"
-                >
-                  Försäkringskassan
-                </a>
-                .
-              </p>
-              <p className="text-xs text-blue-200">
-                Editorial check: reviewed against official information as of 15 December 2026 (including July 2026 private rental rules).
-              </p>
+                  <span className="inline-block text-[11px] font-bold uppercase tracking-wider text-blue-700">
+                    {item.step}
+                  </span>
+                  <h4 className="text-sm font-bold text-slate-900">{item.title}</h4>
+                  <p className="text-xs text-slate-600 leading-relaxed">{item.description}</p>
+                </div>
+              ))}
             </div>
+          </div>
 
-            <div className="bg-white rounded-3xl border border-slate-200 p-7 md:p-9 space-y-4">
-              <div className="flex items-center gap-2 font-bold text-slate-900">
-                <Home size={18} className="text-blue-700" /> Preparing your move?
-              </div>
-              <p className="text-sm text-slate-600 leading-relaxed">
-                Review permits, civil documents, and pre-departure steps in the Before you move guide.
-              </p>
-              <Link
-                href="/topics/before-you-move"
-                className="inline-flex items-center gap-2 bg-[#1558a6] text-white rounded-full px-5 py-2.5 text-sm font-semibold hover:bg-blue-800 transition"
-              >
-                Review Before you move <ArrowRight size={16} />
-              </Link>
+          <div className="space-y-4 pt-2">
+            <h3 className="text-base font-bold text-slate-900">
+              B. Key Differences by Property Type When Buying
+            </h3>
+            <div className="grid lg:grid-cols-3 gap-5">
+              {buyingPropertyTypes.map((prop) => (
+                <div
+                  key={prop.type}
+                  className="rounded-2xl border border-slate-200 p-5 space-y-3 bg-white"
+                >
+                  <h4 className="text-sm font-bold text-slate-900">{prop.type}</h4>
+                  <p className="text-xs text-slate-600 leading-relaxed">{prop.summary}</p>
+                  {prop.extraNote && (
+                    <div className="rounded-xl bg-[#edf4fb] border border-blue-100 p-3.5 text-xs text-slate-700 leading-relaxed">
+                      {prop.extraNote}
+                    </div>
+                  )}
+                </div>
+              ))}
             </div>
           </div>
         </section>
+
+        {/* 7. Move-in Readiness Checklist */}
+        <ProgressChecklist
+          storageKey="sweden-guide-housing-checklist-v1"
+          eyebrow="Action list"
+          heading="7. Housing readiness checklist"
+          subtitle="Track key steps as you register for queues, verify contracts, and move in."
+          items={housingChecklist}
+        />
       </main>
 
       <TopicPageFooter />
+
+      {/* Enlargeable Image Lightbox (Section 1 & Section 3 only) */}
+      {enlargedImage && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={enlargedImage.alt}
+          onClick={() => setEnlargedImage(null)}
+          className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative max-w-4xl w-full rounded-2xl bg-white overflow-hidden shadow-2xl border border-slate-200"
+          >
+            <button
+              type="button"
+              onClick={() => setEnlargedImage(null)}
+              aria-label="Close enlarged image"
+              className="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-slate-900/80 text-white grid place-items-center hover:bg-slate-900 transition"
+            >
+              <X size={18} />
+            </button>
+            <img
+              src={enlargedImage.src}
+              alt={enlargedImage.alt}
+              className="w-full max-h-[80vh] object-contain bg-slate-950"
+            />
+            <div className="px-5 py-3 bg-white border-t border-slate-200 text-sm text-slate-700">
+              {enlargedImage.caption}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

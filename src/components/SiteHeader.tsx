@@ -20,7 +20,7 @@ function BrandLogo() {
         src="/nowyouknow-logo.png"
         alt="Nowyouknow — Sweden Simplified"
         style={{ height: '36px', width: 'auto' }}
-        className="object-contain shrink-0"
+        className="object-contain shrink-0 transition-transform duration-200 ease-out group-hover:scale-105"
       />
     </span>
   );
@@ -50,14 +50,14 @@ export default function SiteHeader({
   return (
     <header className="bg-white border-b border-slate-100 sticky top-0 z-20">
       <div className="max-w-6xl mx-auto px-5 h-20 sm:h-24 flex items-center justify-between gap-4">
-        <button
-          type="button"
-          onClick={handleLogoClick}
-          aria-label="Go to Your Sweden Guide landing page"
-          className="flex items-center shrink-0 cursor-pointer focus:outline-none"
-        >
-          <BrandLogo />
-        </button>
+      <button
+        type="button"
+        onClick={handleLogoClick}
+        aria-label="Go to Your Sweden Guide landing page"
+        className="group flex items-center shrink-0 cursor-pointer focus:outline-none"
+      >
+        <BrandLogo />
+      </button>
 
         <div className="hidden md:flex items-center gap-8">
           <nav aria-label="Main navigation" className="flex gap-8 text-sm font-medium text-slate-600">
