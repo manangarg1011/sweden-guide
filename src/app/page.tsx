@@ -1,10 +1,6 @@
-'use client';
-
-import { useState } from 'react';
 import Link from 'next/link';
 import {
   ArrowRight,
-  Search,
   Home,
   BriefcaseBusiness,
   HeartPulse,
@@ -17,6 +13,7 @@ import {
   Clock,
 } from 'lucide-react';
 import SiteHeader from '@/components/SiteHeader';
+import StatusBadge, { type StatusVariant } from '@/components/StatusBadge';
 
 const topics = [
   {
@@ -25,7 +22,7 @@ const topics = [
     icon: Compass,
     color: 'bg-blue-50 text-blue-700',
     href: '/topics/before-you-move',
-    status: 'available' as const,
+    status: 'available' as StatusVariant,
   },
   {
     title: 'Housing',
@@ -33,7 +30,7 @@ const topics = [
     icon: Home,
     color: 'bg-amber-50 text-amber-700',
     href: '/topics/housing',
-    status: 'available' as const,
+    status: 'available' as StatusVariant,
   },
   {
     title: 'Work & money',
@@ -41,7 +38,7 @@ const topics = [
     icon: BriefcaseBusiness,
     color: 'bg-green-50 text-green-700',
     href: '#guides',
-    status: 'in-progress' as const,
+    status: 'in-progress' as StatusVariant,
   },
   {
     title: 'Healthcare',
@@ -49,7 +46,7 @@ const topics = [
     icon: HeartPulse,
     color: 'bg-rose-50 text-rose-700',
     href: '#guides',
-    status: 'coming-soon' as const,
+    status: 'coming-soon' as StatusVariant,
   },
   {
     title: 'Family & education',
@@ -57,7 +54,7 @@ const topics = [
     icon: GraduationCap,
     color: 'bg-purple-50 text-purple-700',
     href: '#guides',
-    status: 'coming-soon' as const,
+    status: 'coming-soon' as StatusVariant,
   },
   {
     title: 'Laws & rights',
@@ -65,7 +62,7 @@ const topics = [
     icon: Landmark,
     color: 'bg-slate-100 text-slate-700',
     href: '#guides',
-    status: 'coming-soon' as const,
+    status: 'coming-soon' as StatusVariant,
   },
 ];
 
@@ -75,31 +72,28 @@ const guides = [
     title: 'Your first 30 days in Sweden',
     desc: 'A practical overview of what to organize after arrival.',
     time: '6 min read',
-    status: 'In progress',
+    status: 'available' as StatusVariant,
+    href: '/topics/first-30-days',
   },
   {
     category: 'Identity',
     title: 'Understanding personnummer',
     desc: 'What a Swedish personal identity number is and where to find official guidance.',
     time: '5 min read',
-    status: 'Coming soon',
+    status: 'coming-soon' as StatusVariant,
+    href: null,
   },
   {
     category: 'Everyday life',
     title: 'Banking, BankID and Swish',
     desc: 'Get familiar with the services you will hear about most.',
     time: '4 min read',
-    status: 'Coming soon',
+    status: 'coming-soon' as StatusVariant,
+    href: null,
   },
 ];
 
 export default function HomePage() {
-  const [query, setQuery] = useState('');
-
-  const filtered = guides.filter((g) =>
-    `${g.title} ${g.desc} ${g.category}`.toLowerCase().includes(query.toLowerCase())
-  );
-
   return (
     <div className="min-h-screen bg-[#f8fafc] text-slate-900 font-sans">
       {/* Work-in-Progress Announcement Bar */}
@@ -109,7 +103,10 @@ export default function HomePage() {
             <span className="w-2 h-2 rounded-full bg-[#f7ce55] animate-pulse" />
             <span>
               <strong className="text-white">Early preview:</strong> We are actively building out our static topic guides.{' '}
-              <Link href="/topics/before-you-move" className="underline text-[#f7ce55] hover:text-yellow-200 font-medium">
+              <Link
+                href="/topics/before-you-move"
+                className="underline text-[#f7ce55] hover:text-yellow-200 font-medium"
+              >
                 Start with &ldquo;Before you move&rdquo; →
               </Link>
             </span>
@@ -119,7 +116,7 @@ export default function HomePage() {
       </div>
 
       {/* Header */}
-      <SiteHeader variant="home"/>
+      <SiteHeader variant="home" />
 
       <main id="top">
         {/* Hero */}
@@ -211,7 +208,6 @@ export default function HomePage() {
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {topics.map((t) => {
               const isAvailable = t.status === 'available';
-              const isInProgress = t.status === 'in-progress';
 
               const cardContent = (
                 <>
@@ -220,19 +216,7 @@ export default function HomePage() {
                       <t.icon size={24} />
                     </span>
 
-                    {isAvailable ? (
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 px-3 py-1 text-xs font-semibold">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" /> Available now
-                      </span>
-                    ) : isInProgress ? (
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 px-3 py-1 text-xs font-semibold">
-                        In progress
-                      </span>
-                    ) : (
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200 px-3 py-1 text-xs font-medium">
-                        Coming soon
-                      </span>
-                    )}
+                    <StatusBadge status={t.status} />
                   </div>
 
                   <h3 className="font-bold text-xl mt-6">{t.title}</h3>
@@ -281,12 +265,20 @@ export default function HomePage() {
               <p className="text-slate-600 mt-5 leading-relaxed">
                 Moving countries can feel overwhelming. Start with the big milestones and explore each topic at your own pace.
               </p>
-              <Link
-                href="/topics/before-you-move"
-                className="inline-flex items-center gap-2 mt-7 font-bold text-blue-700 hover:underline"
-              >
-                Start with Stage 01: Before arrival <ArrowRight size={18} />
-              </Link>
+              <div className="flex flex-wrap gap-6 mt-7">
+                <Link
+                  href="/topics/before-you-move"
+                  className="inline-flex items-center gap-2 font-bold text-blue-700 hover:underline"
+                >
+                  Stage 01: Before arrival <ArrowRight size={18} />
+                </Link>
+                <Link
+                  href="/topics/first-30-days"
+                  className="inline-flex items-center gap-2 font-bold text-blue-700 hover:underline"
+                >
+                  Stage 02: First 30 days <ArrowRight size={18} />
+                </Link>
+              </div>
             </div>
             <div className="bg-white rounded-3xl shadow-sm border border-blue-100 p-8 space-y-6">
               {[
@@ -310,53 +302,56 @@ export default function HomePage() {
 
         {/* Guides */}
         <section id="guides" className="max-w-6xl mx-auto px-5 py-20">
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-9">
-            <div>
-              <p className="text-blue-700 font-semibold text-sm uppercase tracking-widest mb-3">
-                Helpful reading
-              </p>
-              <h2 className="text-3xl md:text-4xl font-bold">Upcoming deep-dive guides</h2>
-              <p className="text-slate-600 mt-3">
-                Starter articles currently being written for the next update.
-              </p>
-            </div>
-            <div className="relative">
-              <Search size={18} className="absolute left-4 top-3.5 text-slate-400" />
-              <input
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search upcoming guides"
-                aria-label="Search upcoming guides"
-                className="w-full md:w-72 pl-11 pr-4 py-3 border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-blue-300"
-              />
-            </div>
+          <div className="mb-9">
+            <p className="text-blue-700 font-semibold text-sm uppercase tracking-widest mb-3">
+              Helpful reading
+            </p>
+            <h2 className="text-3xl md:text-4xl font-bold">Deep-dive guides</h2>
+            <p className="text-slate-600 mt-3">
+              Focused articles to help you tackle the most important steps in Sweden.
+            </p>
           </div>
 
           <div className="grid md:grid-cols-3 gap-5">
-            {filtered.map((g) => (
-              <article key={g.title} className="bg-white rounded-2xl border border-slate-200 p-7 flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="flex items-center gap-2 text-blue-700 text-sm font-semibold">
-                      <BookOpen size={16} />
-                      {g.category}
-                    </span>
-                    <span className="rounded-full bg-amber-50 text-amber-800 border border-amber-200 px-2.5 py-0.5 text-xs font-medium">
-                      {g.status}
-                    </span>
+            {guides.map((g) => {
+              const isAvailable = g.status === 'available';
+              const cardBody = (
+                <>
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="flex items-center gap-2 text-blue-700 text-sm font-semibold">
+                        <BookOpen size={16} />
+                        {g.category}
+                      </span>
+                      <StatusBadge status={g.status} />
+                    </div>
+                    <h3 className="text-xl font-bold mt-5">{g.title}</h3>
+                    <p className="text-slate-600 text-sm leading-relaxed mt-3">{g.desc}</p>
                   </div>
-                  <h3 className="text-xl font-bold mt-5">{g.title}</h3>
-                  <p className="text-slate-600 text-sm leading-relaxed mt-3">{g.desc}</p>
-                </div>
-                <div className="mt-7 pt-5 border-t border-slate-100 text-xs text-slate-500 flex justify-between">
-                  <span>{g.time}</span>
-                  <span>Publishing soon</span>
-                </div>
-              </article>
-            ))}
-            {filtered.length === 0 && (
-              <p className="text-slate-600 col-span-3">No upcoming guides match that search.</p>
-            )}
+                  <div className="mt-7 pt-5 border-t border-slate-100 text-xs text-slate-500 flex justify-between">
+                    <span>{g.time}</span>
+                    <span>{isAvailable ? 'Open guide →' : 'Publishing soon'}</span>
+                  </div>
+                </>
+              );
+
+              return g.href ? (
+                <Link
+                  key={g.title}
+                  href={g.href}
+                  className="bg-white rounded-2xl border-2 border-blue-200 p-7 flex flex-col justify-between hover:border-blue-400 hover:shadow-lg transition"
+                >
+                  {cardBody}
+                </Link>
+              ) : (
+                <article
+                  key={g.title}
+                  className="bg-white rounded-2xl border border-slate-200 p-7 flex flex-col justify-between"
+                >
+                  {cardBody}
+                </article>
+              );
+            })}
           </div>
         </section>
 

@@ -22,6 +22,7 @@ import TopicHero from '@/components/TopicHero';
 import StageTimeline, { type TimelinePhase } from '@/components/StageTimeline';
 import ProgressChecklist, { type ChecklistItem } from '@/components/ProgressChecklist';
 import TopicPageFooter from '@/components/TopicPageFooter';
+import CollapsibleSection from '@/components/CollapsibleSection';
 
 type Track = 'first-hand' | 'second-hand' | 'room-student' | 'bostadsratt-house';
 type HouseholdScenario = 'student' | 'worker' | 'couple-sambo' | 'family';
@@ -557,18 +558,16 @@ export default function HousingPage() {
         description="A complete newcomer guide to housing models, queues, platforms, household setups, contracts, scams, and move-in essentials in Sweden."
       />
 
-      <main className="max-w-6xl mx-auto px-5 py-14 space-y-16">
-        {/* 1. Interactive Housing Pathway Selector (Enlargeable pictures in Section 1 & Section 3) */}
-        <section className="bg-white rounded-3xl border border-slate-200 p-7 md:p-10 shadow-sm">
+      <main className="max-w-6xl mx-auto px-5 py-14 space-y-6">
+        {/* 1. Open by default */}
+        <CollapsibleSection
+          eyebrow="Housing models"
+          title="1. Compare how housing works in Sweden"
+          summary="First-hand, second-hand, room & student, and bostadsrätt or house."
+          defaultOpen
+        >
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-6 border-b border-slate-100">
-            <div>
-              <p className="text-blue-700 font-semibold text-xs uppercase tracking-widest mb-1">
-                Housing models
-              </p>
-              <h2 className="text-2xl font-bold text-slate-900">
-                1. Compare how housing works in Sweden
-              </h2>
-            </div>
+            <p className="text-sm text-slate-600">Select a housing model:</p>
             <div className="inline-flex flex-wrap rounded-xl bg-slate-100 p-1 self-start">
               {(
                 [
@@ -647,119 +646,179 @@ export default function HousingPage() {
                       caption: active.imageCaption,
                     })
                   }
-                  className="block w-full text-left cursor-zoom-in focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
-                  aria-label={`Enlarge ${active.imageCaption}`}
+                  className="block w-full text-left group"
                 >
                   <img
                     src={active.imageSrc}
                     alt={active.imageAlt}
-                    className="w-full h-48 object-cover"
+                    className="w-full h-44 object-cover group-hover:scale-[1.02] transition"
                   />
+                  <figcaption className="px-4 py-2.5 text-xs text-slate-600 border-t border-slate-200">
+                    {active.imageCaption} · Click to enlarge
+                  </figcaption>
                 </button>
-                <figcaption className="px-4 py-2.5 text-xs text-slate-600 border-t border-slate-200 flex items-center justify-between gap-2">
-                  <span>{active.imageCaption}</span>
-                  <span className="text-[11px] font-medium text-blue-700">Click to enlarge</span>
-                </figcaption>
               </figure>
             </div>
           </div>
-        </section>
+        </CollapsibleSection>
 
-        {/* 2. Where to Search: Queues, Rental Platforms, 2026 Qasa Terms & Villa/Radhus Rules */}
-        <section className="bg-white rounded-3xl border border-slate-200 p-7 md:p-10 shadow-sm space-y-8">
-          <div className="pb-6 border-b border-slate-100">
-            <p className="text-blue-700 font-semibold text-xs uppercase tracking-widest mb-1">
-              Queues &amp; Platforms
-            </p>
-            <h2 className="text-2xl font-bold text-slate-900">
-              2. Where to find rental apartments in Sweden
-            </h2>
-            <p className="text-sm text-slate-600 mt-1.5 max-w-3xl">
-              There is no single national rental portal in Sweden. Register across multiple queues and platforms early—1 year in a daily queue typically equals ~365 queue points. For private rentals, sublets (andrahand), rooms (inneboende), or houses (villa, radhus, stuga) in Sweden, head directly to Qasa (or alternatives like SökHem).
-            </p>
-          </div>
+        {/* 2. Collapsed by default */}
+        <CollapsibleSection
+          eyebrow="Where to search"
+          title="2. Housing queues & rental platforms"
+          summary="First-hand queues, second-hand marketplaces, and Qasa 2026 terms."
+        >
+          <div className="space-y-6">
+            <div className="grid md:grid-cols-2 gap-6">
+              <div className="rounded-2xl border border-slate-200 p-6 space-y-4">
+                <h3 className="text-lg font-bold text-slate-900">
+                  First-hand &amp; student queues
+                </h3>
+                <div className="space-y-3">
+                  {firstHandPlatforms.map((site) => (
+                    <PlatformCard
+                      key={site.name}
+                      site={site}
+                      badgeClass="bg-blue-50 text-blue-700"
+                    />
+                  ))}
+                </div>
+              </div>
 
-          <div className="grid lg:grid-cols-2 gap-8">
-            <div className="space-y-4">
-              <h3 className="text-base font-bold text-slate-900">
-                First-hand &amp; student housing queues
-              </h3>
-              <div className="space-y-3">
-                {firstHandPlatforms.map((site) => (
-                  <PlatformCard
-                    key={site.name}
-                    site={site}
-                    badgeClass="bg-blue-50 text-blue-700"
-                  />
-                ))}
+              <div className="rounded-2xl border border-slate-200 p-6 space-y-4">
+                <h3 className="text-lg font-bold text-slate-900">
+                  Second-hand &amp; relocation platforms
+                </h3>
+                <div className="space-y-3">
+                  {secondHandPlatforms.map((site) => (
+                    <PlatformCard
+                      key={site.name}
+                      site={site}
+                      badgeClass="bg-amber-50 text-amber-800"
+                    />
+                  ))}
+                </div>
               </div>
             </div>
 
-            <div className="space-y-4">
-              <h3 className="text-base font-bold text-slate-900">
-                Second-hand &amp; private rental platforms
-              </h3>
-              <div className="space-y-3">
-                {secondHandPlatforms.map((site) => (
-                  <PlatformCard
-                    key={site.name}
-                    site={site}
-                    badgeClass="bg-slate-100 text-slate-700"
-                  />
+            <div className="rounded-2xl border border-slate-200 p-6 space-y-4">
+              <h3 className="text-lg font-bold text-slate-900">Qasa terms &amp; 2026 notes</h3>
+              <dl className="grid sm:grid-cols-2 gap-4">
+                {qasaTerms2026.map((item) => (
+                  <div key={item.label} className="rounded-xl bg-slate-50 p-4 border border-slate-200">
+                    <dt className="font-bold text-sm text-slate-900">{item.label}</dt>
+                    <dd className="text-xs text-slate-600 mt-1 leading-relaxed">{item.detail}</dd>
+                  </div>
                 ))}
-              </div>
-
-              <div className="rounded-2xl bg-slate-50 border border-slate-200 p-4 text-xs text-slate-600 leading-relaxed">
-                <strong className="text-slate-800">Direct Gothenburg landlords:</strong> Also check property owners directly, including Poseidon, Bostadsbolaget, Familjebostäder, Wallenstam, Willhem, Ivar Kjellberg, and HSB Göteborg.
-              </div>
+              </dl>
             </div>
           </div>
+        </CollapsibleSection>
 
-          {/* Key Qasa terms for 2026 */}
-          <div className="rounded-2xl bg-[#edf4fb] border border-blue-100 p-6 space-y-4">
-            <h3 className="text-base font-bold text-slate-900">Key Qasa terms to know for 2026</h3>
-            <ul className="space-y-2.5 text-sm text-slate-700">
-              {qasaTerms2026.map((item) => (
-                <li key={item.label} className="flex items-start gap-2.5">
-                  <FileCheck2 size={17} className="text-blue-700 flex-shrink-0 mt-0.5" />
-                  <span>
-                    <strong className="text-slate-900">{item.label}:</strong> {item.detail}
-                  </span>
-                </li>
-              ))}
-            </ul>
+        {/* 3. Collapsed by default */}
+        <CollapsibleSection
+          eyebrow="Tailored advice"
+          title="3. Housing by household situation"
+          summary="Students, professionals, couples & sambo, and families."
+        >
+          <div className="flex flex-wrap rounded-xl bg-slate-100 p-1 mb-6 w-fit">
+            {(
+              [
+                ['student', 'Students', GraduationCap],
+                ['worker', 'Professionals', Briefcase],
+                ['couple-sambo', 'Couples & Sambo', HeartHandshake],
+                ['family', 'Families', Users],
+              ] as [HouseholdScenario, string, typeof GraduationCap][]
+            ).map(([key, label, Icon]) => (
+              <button
+                key={key}
+                type="button"
+                onClick={() => setSelectedHousehold(key)}
+                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold transition ${
+                  selectedHousehold === key
+                    ? 'bg-white text-blue-700 shadow-sm'
+                    : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                <Icon size={15} />
+                {label}
+              </button>
+            ))}
           </div>
 
-          {/* Renting a Villa or Townhouse (Radhus) & Privatuthyrningslagen (1 July 2026) */}
-          <div className="grid lg:grid-cols-2 gap-6 pt-2">
-            <div className="rounded-2xl border border-slate-200 p-6 space-y-3">
-              <h3 className="text-base font-bold text-slate-900">
-                Renting a Villa or Townhouse (Radhus) in Sweden
-              </h3>
-              <ul className="space-y-2.5 text-sm text-slate-700">
-                {houseRentalDetails.map((line) => (
-                  <li key={line} className="flex items-start gap-2.5">
+          <div className="grid lg:grid-cols-3 gap-8 items-start">
+            <div className="lg:col-span-2 space-y-4">
+              <h3 className="text-xl font-bold">{activeHousehold.title}</h3>
+              <p className="text-slate-600 leading-relaxed">{activeHousehold.summary}</p>
+              <ul className="space-y-3">
+                {activeHousehold.highlights.map((h) => (
+                  <li key={h} className="flex items-start gap-3 text-sm text-slate-700">
                     <FileCheck2 size={17} className="text-blue-700 flex-shrink-0 mt-0.5" />
-                    <span>{line}</span>
+                    <span>{h}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="rounded-2xl bg-[#edf4fb] border border-blue-100 p-4 text-sm text-slate-700">
+                <strong className="text-blue-900">Practical tip:</strong> {activeHousehold.tip}
+              </div>
+            </div>
+
+            {activeHousehold.imageSrc && (
+              <figure className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-50">
+                <button
+                  type="button"
+                  onClick={() =>
+                    openEnlargeableImage({
+                      src: activeHousehold.imageSrc!,
+                      alt: activeHousehold.imageAlt ?? activeHousehold.title,
+                      caption: activeHousehold.imageCaption ?? activeHousehold.title,
+                    })
+                  }
+                  className="block w-full text-left group"
+                >
+                  <img
+                    src={activeHousehold.imageSrc}
+                    alt={activeHousehold.imageAlt ?? activeHousehold.title}
+                    className="w-full h-56 object-cover group-hover:scale-[1.02] transition"
+                  />
+                  <figcaption className="px-4 py-2.5 text-xs text-slate-600 border-t border-slate-200">
+                    {activeHousehold.imageCaption} · Click to enlarge
+                  </figcaption>
+                </button>
+              </figure>
+            )}
+          </div>
+        </CollapsibleSection>
+
+        {/* 4. Collapsed by default */}
+        <CollapsibleSection
+          title="4. House rentals & Private Rental Act"
+          summary="Villa/radhus upkeep and Privatuthyrningslagen rules."
+        >
+          <div className="grid lg:grid-cols-2 gap-6">
+            <div className="rounded-2xl border border-slate-200 p-6 space-y-4">
+              <h3 className="text-lg font-bold text-slate-900">Renting a house (Villa / Radhus)</h3>
+              <ul className="space-y-3 text-sm text-slate-700">
+                {houseRentalDetails.map((d) => (
+                  <li key={d} className="flex items-start gap-2.5">
+                    <FileCheck2 size={17} className="text-blue-700 flex-shrink-0 mt-0.5" />
+                    <span>{d}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="rounded-2xl border border-slate-200 p-6 space-y-3">
-              <h3 className="text-base font-bold text-slate-900">
-                Key Legal Rules for Renting Privately Owned Homes (Privatuthyrningslagen, effective 1 July 2026)
+            <div className="rounded-2xl border border-slate-200 p-6 space-y-4">
+              <h3 className="text-lg font-bold text-slate-900">
+                Private Rental Act (Privatuthyrningslagen)
               </h3>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                These rules apply to contracts signed from 1 July 2026 onward when a private individual (or estate/dödsbo) rents out a home they own—such as a villa, radhus, bostadsrätt, or part of a house. (Contracts signed before 1 July 2026 remain under the previous law, 2012:978, and subletting a hyresrätt still falls under the Tenancy Law, 12 kap. Jordabalken.)
-              </p>
-              <div className="space-y-2.5 pt-1">
+              <div className="space-y-4">
                 {privatuthyrningslagenRules.map((rule) => (
-                  <div key={rule.title} className="text-xs text-slate-700 space-y-1">
-                    <p className="font-bold text-slate-900">{rule.title}</p>
+                  <div key={rule.title} className="space-y-1">
+                    <div className="font-bold text-sm text-slate-900">{rule.title}</div>
                     {rule.points.map((pt) => (
-                      <p key={pt} className="leading-relaxed text-slate-600">
-                        • {pt}
+                      <p key={pt} className="text-sm text-slate-600 leading-relaxed">
+                        {pt}
                       </p>
                     ))}
                   </div>
@@ -767,280 +826,150 @@ export default function HousingPage() {
               </div>
             </div>
           </div>
-        </section>
+        </CollapsibleSection>
 
-        {/* 3. Household Scenarios (Enlargeable pictures enabled) */}
-        <section className="bg-white rounded-3xl border border-slate-200 p-7 md:p-10 shadow-sm">
-          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-6 border-b border-slate-100">
-            <div>
-              <p className="text-blue-700 font-semibold text-xs uppercase tracking-widest mb-1">
-                Tailored guidance
-              </p>
-              <h2 className="text-2xl font-bold text-slate-900">
-                3. Renting as a student, worker, couple or family
-              </h2>
-            </div>
-            <div className="inline-flex flex-wrap rounded-xl bg-slate-100 p-1 self-start">
-              {(
-                [
-                  ['student', 'Students'],
-                  ['worker', 'Professionals'],
-                  ['couple-sambo', 'Couples & Sambo'],
-                  ['family', 'Families'],
-                ] as [HouseholdScenario, string][]
-              ).map(([key, label]) => (
-                <button
-                  key={key}
-                  type="button"
-                  onClick={() => setSelectedHousehold(key)}
-                  className={`px-3.5 py-2 rounded-lg text-sm font-semibold transition ${
-                    selectedHousehold === key
-                      ? 'bg-white text-blue-700 shadow-sm'
-                      : 'text-slate-600 hover:text-slate-900'
-                  }`}
-                >
-                  {label}
-                </button>
+        {/* 5. Collapsed by default */}
+        <CollapsibleSection
+          eyebrow="Ownership"
+          title="5. Buying a home in Sweden"
+          summary="5-step purchase process and bostadsrätt, villa, and radhus fees."
+        >
+          <div className="grid lg:grid-cols-2 gap-8">
+            <div className="space-y-4">
+              <h3 className="text-lg font-bold text-slate-900">Step-by-step purchase process</h3>
+              {buyingSteps.map((s) => (
+                <div key={s.step} className="rounded-2xl border border-slate-200 p-4 space-y-1">
+                  <div className="text-xs font-bold uppercase tracking-wider text-blue-700">
+                    {s.step}
+                  </div>
+                  <div className="font-bold text-slate-900">{s.title}</div>
+                  <p className="text-sm text-slate-600 leading-relaxed">{s.description}</p>
+                </div>
               ))}
-            </div>
-          </div>
-
-          <div className="mt-7 grid lg:grid-cols-3 gap-8 items-start">
-            <div className="lg:col-span-2 space-y-4">
-              <div className="flex items-center gap-3">
-                <span className="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 grid place-items-center shrink-0">
-                  {selectedHousehold === 'student' && <GraduationCap size={20} />}
-                  {selectedHousehold === 'worker' && <Briefcase size={20} />}
-                  {selectedHousehold === 'couple-sambo' && <HeartHandshake size={20} />}
-                  {selectedHousehold === 'family' && <Users size={20} />}
-                </span>
-                <h3 className="text-xl font-bold">{activeHousehold.title}</h3>
-              </div>
-              <p className="text-slate-600 leading-relaxed">{activeHousehold.summary}</p>
-              <ul className="space-y-3 pt-1">
-                {activeHousehold.highlights.map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-sm text-slate-700">
-                    <FileCheck2 size={17} className="text-blue-700 flex-shrink-0 mt-0.5" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
             </div>
 
             <div className="space-y-4">
-              <div className="bg-[#edf4fb] rounded-2xl p-6 border border-blue-100 space-y-3">
-                <div className="text-blue-800 font-bold text-sm">Practical Strategy</div>
-                <p className="text-xs text-slate-700 leading-relaxed">{activeHousehold.tip}</p>
-                {selectedHousehold === 'family' && (
-                  <a
-                    href="https://www.migrationsverket.se/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-700 hover:underline pt-1"
-                  >
-                    Migrationsverket — Family maintenance rules <ExternalLink size={13} />
-                  </a>
-                )}
-              </div>
-
-              {activeHousehold.imageSrc && (
-                <figure className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-50">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      openEnlargeableImage({
-                        src: activeHousehold.imageSrc!,
-                        alt: activeHousehold.imageAlt ?? activeHousehold.title,
-                        caption: activeHousehold.imageCaption ?? activeHousehold.title,
-                      })
-                    }
-                    className="block w-full text-left cursor-zoom-in focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
-                    aria-label={`Enlarge ${activeHousehold.imageCaption ?? activeHousehold.title}`}
-                  >
-                    <img
-                      src={activeHousehold.imageSrc}
-                      alt={activeHousehold.imageAlt ?? activeHousehold.title}
-                      className="w-full h-48 object-cover"
-                    />
-                  </button>
-                  <figcaption className="px-4 py-2.5 text-xs text-slate-600 border-t border-slate-200 flex items-center justify-between gap-2">
-                    <span>{activeHousehold.imageCaption ?? activeHousehold.title}</span>
-                    <span className="text-[11px] font-medium text-blue-700">Click to enlarge</span>
-                  </figcaption>
-                </figure>
-              )}
-            </div>
-          </div>
-        </section>
-
-        {/* 4. Housing Timeline */}
-        <StageTimeline
-          eyebrow="Step-by-step plan"
-          heading="4. Typical housing timeline"
-          subtitle="What to prioritize before you arrive, during your first month of viewings, and right after signing."
-          phases={timelinePhases}
-        />
-
-        {/* 5. Scam Protection & Key Terms */}
-        <section className="grid lg:grid-cols-2 gap-8 items-start">
-          <div className="bg-white rounded-3xl border border-amber-200 p-7 md:p-10 shadow-sm space-y-6">
-            <div className="pb-6 border-b border-slate-100">
-              <p className="text-amber-700 font-semibold text-xs uppercase tracking-widest mb-1">
-                Stay safe
-              </p>
-              <h2 className="text-2xl font-bold text-slate-900 flex items-center gap-2.5">
-                <AlertTriangle size={22} className="text-amber-600 shrink-0" />
-                <span>5. Watch out for common rental scams</span>
-              </h2>
-            </div>
-
-            <p className="text-sm text-slate-600 leading-relaxed">
-              Newcomers in a hurry are frequent targets. Request ID, verify ownership or sublet permission, and never pay in advance before viewing and signing a contract.
-            </p>
-            <ul className="space-y-3 text-sm text-slate-700">
-              {scamRedFlags.map((flag) => (
-                <li key={flag} className="flex items-start gap-2.5">
-                  <ShieldCheck size={17} className="text-amber-700 shrink-0 mt-0.5" />
-                  <span>{flag}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="bg-white rounded-3xl border border-slate-200 p-7 md:p-10 shadow-sm space-y-5">
-            <div className="pb-4 border-b border-slate-100">
-              <p className="text-blue-700 font-semibold text-xs uppercase tracking-widest mb-1">
-                Vocabulary
-              </p>
-              <h2 className="text-2xl font-bold text-slate-900">Key housing terms</h2>
-            </div>
-
-            <label className="relative block">
-              <Search
-                size={16}
-                className="text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
-              />
-              <input
-                type="text"
-                value={glossaryQuery}
-                onChange={(e) => setGlossaryQuery(e.target.value)}
-                placeholder="Search terms (e.g., lagfart, handpenning, tillträde)..."
-                className="w-full rounded-xl border border-slate-200 bg-slate-50 pl-10 pr-4 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:bg-white focus:border-blue-400 focus:outline-none"
-              />
-            </label>
-
-            <dl className="divide-y divide-slate-100 max-h-96 overflow-y-auto pr-1">
-              {filteredGlossary.map(([term, def]) => (
-                <div key={term} className="py-2.5 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
-                  <dt className="text-sm font-bold text-slate-900">{term}</dt>
-                  <dd className="text-xs text-slate-600 sm:text-right">{def}</dd>
-                </div>
-              ))}
-              {filteredGlossary.length === 0 && (
-                <p className="py-6 text-center text-xs text-slate-500">
-                  No matching terms found for “{glossaryQuery}”.
-                </p>
-              )}
-            </dl>
-          </div>
-        </section>
-
-        {/* 6. Buying a Home in Sweden */}
-        <section className="bg-white rounded-3xl border border-slate-200 p-7 md:p-10 shadow-sm space-y-8">
-          <div className="pb-6 border-b border-slate-100">
-            <p className="text-blue-700 font-semibold text-xs uppercase tracking-widest mb-1">
-              Purchasing property
-            </p>
-            <h2 className="text-2xl font-bold text-slate-900">
-              6. Buying a Home in Sweden: Villa, Apartment (Bostadsrätt), or Townhouse
-            </h2>
-            <p className="text-sm text-slate-600 mt-1.5 max-w-3xl">
-              Foreigners can generally buy property in Sweden without needing Swedish citizenship or permanent residency first, though practical banking, ID, and mortgage rules apply.
-            </p>
-          </div>
-
-          <div className="space-y-4">
-            <h3 className="text-base font-bold text-slate-900">A. Step-by-Step Buying Process</h3>
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {buyingSteps.map((item) => (
-                <div
-                  key={item.step}
-                  className="rounded-2xl border border-slate-200 bg-slate-50/60 p-5 space-y-2"
-                >
-                  <span className="inline-block text-[11px] font-bold uppercase tracking-wider text-blue-700">
-                    {item.step}
-                  </span>
-                  <h4 className="text-sm font-bold text-slate-900">{item.title}</h4>
-                  <p className="text-xs text-slate-600 leading-relaxed">{item.description}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="space-y-4 pt-2">
-            <h3 className="text-base font-bold text-slate-900">
-              B. Key Differences by Property Type When Buying
-            </h3>
-            <div className="grid lg:grid-cols-3 gap-5">
+              <h3 className="text-lg font-bold text-slate-900">Property types &amp; fees</h3>
               {buyingPropertyTypes.map((prop) => (
-                <div
-                  key={prop.type}
-                  className="rounded-2xl border border-slate-200 p-5 space-y-3 bg-white"
-                >
-                  <h4 className="text-sm font-bold text-slate-900">{prop.type}</h4>
-                  <p className="text-xs text-slate-600 leading-relaxed">{prop.summary}</p>
+                <div key={prop.type} className="rounded-2xl border border-slate-200 p-4 space-y-2">
+                  <div className="font-bold text-slate-900">{prop.type}</div>
+                  <p className="text-sm text-slate-600 leading-relaxed">{prop.summary}</p>
                   {prop.extraNote && (
-                    <div className="rounded-xl bg-[#edf4fb] border border-blue-100 p-3.5 text-xs text-slate-700 leading-relaxed">
+                    <p className="text-xs text-amber-900 bg-amber-50 border border-amber-200 rounded-xl p-3">
                       {prop.extraNote}
-                    </div>
+                    </p>
                   )}
                 </div>
               ))}
             </div>
           </div>
-        </section>
+        </CollapsibleSection>
 
-        {/* 7. Move-in Readiness Checklist */}
-        <ProgressChecklist
-          storageKey="sweden-guide-housing-checklist-v1"
-          eyebrow="Action list"
-          heading="7. Housing readiness checklist"
-          subtitle="Track key steps as you register for queues, verify contracts, and move in."
-          items={housingChecklist}
-        />
+        {/* 6. Collapsed by default */}
+        <CollapsibleSection
+          title="6. Housing & move-in timeline"
+          summary="Before arrival, first 2–4 weeks, and first 1–3 months."
+        >
+          <StageTimeline phases={timelinePhases} />
+        </CollapsibleSection>
+
+        {/* 7. Collapsed by default */}
+        <CollapsibleSection
+          title="7. Move-in checklist & scam red flags"
+          summary="Safeguards before transferring money or signing."
+        >
+          <div className="grid lg:grid-cols-5 gap-8 items-start">
+            <div className="lg:col-span-3">
+              <ProgressChecklist
+                heading="Move-in & contract checklist"
+                subtitle="Tick off each safeguard before transferring money or signing."
+                items={housingChecklist}
+                defaultCheckedIds={['queues']}
+              />
+            </div>
+
+            <div className="lg:col-span-2 bg-amber-50 border border-amber-200 rounded-3xl p-7 space-y-4">
+              <div className="flex items-center gap-2 text-amber-900 font-bold">
+                <AlertTriangle size={19} /> Rental scam red flags
+              </div>
+              <ul className="space-y-3 text-sm text-amber-950">
+                {scamRedFlags.map((flag) => (
+                  <li key={flag} className="flex items-start gap-2.5">
+                    <ShieldCheck size={17} className="text-amber-700 flex-shrink-0 mt-0.5" />
+                    <span>{flag}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </CollapsibleSection>
+
+        {/* 8. Collapsed by default */}
+        <CollapsibleSection
+          eyebrow="Quick reference"
+          title="8. Housing glossary"
+          summary="Filter Swedish housing terms."
+        >
+          <div className="flex justify-end mb-5">
+            <div className="relative">
+              <Search size={17} className="absolute left-3.5 top-3 text-slate-400" />
+              <input
+                value={glossaryQuery}
+                onChange={(e) => setGlossaryQuery(e.target.value)}
+                placeholder="Filter terms..."
+                aria-label="Filter housing glossary terms"
+                className="pl-10 pr-4 py-2.5 border border-slate-300 rounded-xl text-sm outline-none focus:ring-2 focus:ring-blue-300 w-full sm:w-64"
+              />
+            </div>
+          </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {filteredGlossary.map(([term, def]) => (
+              <div
+                key={term}
+                className="rounded-2xl border border-slate-200 bg-slate-50/60 p-4"
+              >
+                <div className="font-bold text-sm text-slate-900">{term}</div>
+                <div className="text-xs text-slate-600 mt-1 leading-relaxed">{def}</div>
+              </div>
+            ))}
+          </div>
+        </CollapsibleSection>
       </main>
 
       <TopicPageFooter />
 
-      {/* Enlargeable Image Lightbox (Section 1 & Section 3 only) */}
+      {/* Lightbox Modal */}
       {enlargedImage && (
         <div
           role="dialog"
           aria-modal="true"
-          aria-label={enlargedImage.alt}
+          aria-label={enlargedImage.caption}
+          className="fixed inset-0 z-50 bg-slate-950/80 p-4 flex items-center justify-center"
           onClick={() => setEnlargedImage(null)}
-          className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4"
         >
           <div
+            className="bg-white rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl"
             onClick={(e) => e.stopPropagation()}
-            className="relative max-w-4xl w-full rounded-2xl bg-white overflow-hidden shadow-2xl border border-slate-200"
           >
-            <button
-              type="button"
-              onClick={() => setEnlargedImage(null)}
-              aria-label="Close enlarged image"
-              className="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-slate-900/80 text-white grid place-items-center hover:bg-slate-900 transition"
-            >
-              <X size={18} />
-            </button>
+            <div className="flex items-center justify-between px-5 py-3.5 border-b border-slate-200">
+              <span className="text-sm font-semibold text-slate-800">
+                {enlargedImage.caption}
+              </span>
+              <button
+                type="button"
+                onClick={() => setEnlargedImage(null)}
+                aria-label="Close enlarged image"
+                className="p-1.5 rounded-lg text-slate-600 hover:bg-slate-100"
+              >
+                <X size={18} />
+              </button>
+            </div>
             <img
               src={enlargedImage.src}
               alt={enlargedImage.alt}
-              className="w-full max-h-[80vh] object-contain bg-slate-950"
+              className="w-full max-h-[75vh] object-contain bg-slate-950"
             />
-            <div className="px-5 py-3 bg-white border-t border-slate-200 text-sm text-slate-700">
-              {enlargedImage.caption}
-            </div>
           </div>
         </div>
       )}

@@ -1,0 +1,27 @@
+import { CalendarCheck } from 'lucide-react';
+import SiteHeader from '@/components/SiteHeader';
+import TopicHero from '@/components/TopicHero';
+import First30DaysSection from '@/components/First30DaysSection';
+import TopicPageFooter from '@/components/TopicPageFooter';
+
+export default function First30DaysPage() {
+  return (
+    <div className="min-h-screen bg-[#f8fafc] text-slate-900 font-sans">
+      <SiteHeader variant="subpage" />
+
+      <TopicHero
+        breadcrumbLabel="First 30 days"
+        badgeIcon={<CalendarCheck size={15} />}
+        badgeText="Stage 02 · Arrival"
+        title="First 30 Days in Sweden"
+        description="A practical, step-by-step guide for newcomers moving anywhere in Sweden. You have landed, the bags are in the hallway, and almost everything comes down to one simple chain of steps."
+      />
+
+      <main className="max-w-6xl mx-auto px-5 py-14">
+        <First30DaysSection showFullGuideLink={false} />
+      </main>
+
+      <TopicPageFooter />
+    </div>
+  );
+}
