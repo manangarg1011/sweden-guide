@@ -37,8 +37,8 @@ const topics = [
     desc: 'Employment, banking, taxes and benefits.',
     icon: BriefcaseBusiness,
     color: 'bg-green-50 text-green-700',
-    href: '#guides',
-    status: 'in-progress' as StatusVariant,
+    href: '/topics/work-and-money',
+    status: 'available' as StatusVariant,
   },
   {
     title: 'Healthcare',
@@ -201,7 +201,7 @@ export default function HomePage() {
               </p>
             </div>
             <span className="inline-flex items-center gap-2 self-start md:self-auto text-xs font-semibold text-slate-600 bg-white border border-slate-200 rounded-full px-3.5 py-2">
-              <Clock size={14} className="text-amber-600" /> 2 of 6 topics live · 4 in progress
+              <Clock size={14} className="text-amber-600" /> 3 of 6 topics live · 3 in progress
             </span>
           </div>
 
