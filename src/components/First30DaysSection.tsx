@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import StageTimeline, { type TimelinePhase } from '@/components/StageTimeline';
 import ProgressChecklist, { type ChecklistItem } from '@/components/ProgressChecklist';
+import TabSwitcher, { type TabOption } from '@/components/TabSwitcher';
 
 type ChainStepId = 'housing' | 'personnummer' | 'id-card' | 'bank-bankid' | 'everyday';
 
@@ -185,6 +186,13 @@ const chainOrder: ChainStepId[] = [
   'everyday',
 ];
 
+const chainTabOptions: readonly TabOption<ChainStepId>[] = chainOrder.map(
+  (stepId, index) => ({
+    value: stepId,
+    label: `${index + 1}. ${chainSteps[stepId].label}`,
+  })
+);
+
 export default function First30DaysSection({
   showFullGuideLink = true,
   compact = false,
@@ -259,27 +267,13 @@ export default function First30DaysSection({
         </div>
 
         <div className="pt-2 space-y-6">
-          <div className="flex flex-wrap gap-2" role="tablist" aria-label="Swedish setup chain steps">
-            {chainOrder.map((stepId, index) => {
-              const isSelected = activeChainStep === stepId;
-              return (
-                <button
-                  key={stepId}
-                  type="button"
-                  role="tab"
-                  aria-selected={isSelected}
-                  onClick={() => setActiveChainStep(stepId)}
-                  className={`px-3.5 py-2 rounded-xl text-sm font-semibold transition ${
-                    isSelected
-                      ? 'bg-[#1558a6] text-white shadow-sm'
-                      : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                  }`}
-                >
-                  {index + 1}. {chainSteps[stepId].label}
-                </button>
-              );
-            })}
-          </div>
+          <TabSwitcher
+            ariaLabel="Swedish setup chain steps"
+            variant="pill"
+            options={chainTabOptions}
+            value={activeChainStep}
+            onChange={setActiveChainStep}
+          />
 
           <div className="grid lg:grid-cols-3 gap-8 items-start">
             <div className="lg:col-span-2 space-y-4">

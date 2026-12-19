@@ -23,6 +23,7 @@ import StageTimeline, { type TimelinePhase } from '@/components/StageTimeline';
 import ProgressChecklist, { type ChecklistItem } from '@/components/ProgressChecklist';
 import TopicPageFooter from '@/components/TopicPageFooter';
 import CollapsibleSection from '@/components/CollapsibleSection';
+import TabSwitcher, { type TabOption } from '@/components/TabSwitcher';
 
 type Track = 'first-hand' | 'second-hand' | 'room-student' | 'bostadsratt-house';
 type HouseholdScenario = 'student' | 'worker' | 'couple-sambo' | 'family';
@@ -41,6 +42,20 @@ interface EnlargedImage {
   alt: string;
   caption: string;
 }
+
+const trackOptions: readonly TabOption<Track>[] = [
+  { value: 'first-hand', label: 'First-hand' },
+  { value: 'second-hand', label: 'Second-hand' },
+  { value: 'room-student', label: 'Room & Student' },
+  { value: 'bostadsratt-house', label: 'Bostadsrätt & House' },
+];
+
+const householdOptions: readonly TabOption<HouseholdScenario>[] = [
+  { value: 'student', label: 'Students', icon: GraduationCap },
+  { value: 'worker', label: 'Professionals', icon: Briefcase },
+  { value: 'couple-sambo', label: 'Couples & Sambo', icon: HeartHandshake },
+  { value: 'family', label: 'Families', icon: Users },
+];
 
 const tracks: Record<
   Track,
@@ -568,29 +583,14 @@ export default function HousingPage() {
         >
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-6 border-b border-slate-100">
             <p className="text-sm text-slate-600">Select a housing model:</p>
-            <div className="inline-flex flex-wrap rounded-xl bg-slate-100 p-1 self-start">
-              {(
-                [
-                  ['first-hand', 'First-hand'],
-                  ['second-hand', 'Second-hand'],
-                  ['room-student', 'Room & Student'],
-                  ['bostadsratt-house', 'Bostadsrätt & House'],
-                ] as [Track, string][]
-              ).map(([key, label]) => (
-                <button
-                  key={key}
-                  type="button"
-                  onClick={() => setSelectedTrack(key)}
-                  className={`px-3.5 py-2 rounded-lg text-sm font-semibold transition ${
-                    selectedTrack === key
-                      ? 'bg-white text-blue-700 shadow-sm'
-                      : 'text-slate-600 hover:text-slate-900'
-                  }`}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
+            <TabSwitcher
+              ariaLabel="Housing models"
+              variant="pill"
+              options={trackOptions}
+              value={selectedTrack}
+              onChange={setSelectedTrack}
+              className="self-start"
+            />
           </div>
 
           <div className="mt-7 grid lg:grid-cols-3 gap-8 items-start">
@@ -721,30 +721,14 @@ export default function HousingPage() {
           title="3. Housing by household situation"
           summary="Students, professionals, couples & sambo, and families."
         >
-          <div className="flex flex-wrap rounded-xl bg-slate-100 p-1 mb-6 w-fit">
-            {(
-              [
-                ['student', 'Students', GraduationCap],
-                ['worker', 'Professionals', Briefcase],
-                ['couple-sambo', 'Couples & Sambo', HeartHandshake],
-                ['family', 'Families', Users],
-              ] as [HouseholdScenario, string, typeof GraduationCap][]
-            ).map(([key, label, Icon]) => (
-              <button
-                key={key}
-                type="button"
-                onClick={() => setSelectedHousehold(key)}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold transition ${
-                  selectedHousehold === key
-                    ? 'bg-white text-blue-700 shadow-sm'
-                    : 'text-slate-600 hover:text-slate-900'
-                }`}
-              >
-                <Icon size={15} />
-                {label}
-              </button>
-            ))}
-          </div>
+          <TabSwitcher
+            ariaLabel="Household situations"
+            variant="pill"
+            options={householdOptions}
+            value={selectedHousehold}
+            onChange={setSelectedHousehold}
+            className="mb-6 w-fit"
+          />
 
           <div className="grid lg:grid-cols-3 gap-8 items-start">
             <div className="lg:col-span-2 space-y-4">

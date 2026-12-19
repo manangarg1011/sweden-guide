@@ -16,8 +16,14 @@ import StageTimeline, { type TimelinePhase } from '@/components/StageTimeline';
 import ProgressChecklist, { type ChecklistItem } from '@/components/ProgressChecklist';
 import TopicPageFooter from '@/components/TopicPageFooter';
 import CollapsibleSection from '@/components/CollapsibleSection';
+import TabSwitcher, { type TabOption } from '@/components/TabSwitcher';
 
 type ApplicantType = 'non-eu' | 'eu';
+
+const applicantOptions: readonly TabOption<ApplicantType>[] = [
+  { value: 'non-eu', label: 'Non-EU / EEA Citizen' },
+  { value: 'eu', label: 'EU / EEA Citizen' },
+];
 
 const pathwayDetails: Record<
   ApplicantType,
@@ -145,30 +151,14 @@ export default function BeforeYouMovePage() {
         >
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-6 border-b border-slate-100">
             <p className="text-sm text-slate-600">Select your citizenship pathway:</p>
-            <div className="inline-flex rounded-xl bg-slate-100 p-1 self-start">
-              <button
-                type="button"
-                onClick={() => setApplicantType('non-eu')}
-                className={`px-4 py-2 rounded-lg text-sm font-semibold transition ${
-                  applicantType === 'non-eu'
-                    ? 'bg-white text-blue-700 shadow-sm'
-                    : 'text-slate-600 hover:text-slate-900'
-                }`}
-              >
-                Non-EU / EEA Citizen
-              </button>
-              <button
-                type="button"
-                onClick={() => setApplicantType('eu')}
-                className={`px-4 py-2 rounded-lg text-sm font-semibold transition ${
-                  applicantType === 'eu'
-                    ? 'bg-white text-blue-700 shadow-sm'
-                    : 'text-slate-600 hover:text-slate-900'
-                }`}
-              >
-                EU / EEA Citizen
-              </button>
-            </div>
+            <TabSwitcher
+              ariaLabel="Applicant citizenship pathway"
+              variant="pill"
+              options={applicantOptions}
+              value={applicantType}
+              onChange={setApplicantType}
+              className="self-start"
+            />
           </div>
 
           <div className="mt-7 grid lg:grid-cols-3 gap-8 items-start">
