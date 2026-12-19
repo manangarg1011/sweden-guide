@@ -9,7 +9,6 @@ import {
   ExternalLink,
   FileCheck2,
   Globe,
-  Landmark,
   MailCheck,
   PiggyBank,
   Search,
@@ -24,6 +23,9 @@ import ProgressChecklist, { type ChecklistItem } from '@/components/ProgressChec
 import TopicPageFooter from '@/components/TopicPageFooter';
 import CollapsibleSection from '@/components/CollapsibleSection';
 import TabSwitcher, { type TabOption } from '@/components/TabSwitcher';
+import MockPayslip from '@/components/MockPayslip';
+import AkassaCalculator from '@/components/AkassaCalculator';
+import IskTaxCalculator from '@/components/IskTaxCalculator';
 
 type BankTrack = 'traditional' | 'challenger';
 type ContractType = 'permanent' | 'probation' | 'fixed-term';
@@ -73,7 +75,7 @@ const traditionalBanks = [
 const challengerBanks = [
   {
     name: 'Revolut / N26 / Lunar',
-    note: 'Popular among newcomers while waiting for a Swedish personnummer. You can hold money, pay by card, and avoid immediate friction—though they do not issue Swedish BankID or connect directly to Swish.',
+    note: 'Popular among newcomers while they are waiting for a Swedish personnummer. You can hold money, pay by card, and avoid immediate friction—though they do not issue Swedish BankID or connect directly to Swish.',
   },
 ];
 
@@ -150,7 +152,7 @@ const contractDetails: Record<
     points: [
       'Special Fixed-Term (Särskild visstidsanställning): Working more than 12 months (continuously or across 5 years) with the same employer automatically converts to a permanent contract.',
       'Substitute / Cover (Vikariat): Steps into a role while someone is on parental leave (föräldraledighet) or long-term sick leave.',
-      'Hourly / On-Call (Timanställning / Behovsanställning): Paid only for hours worked. Check whether vacation pay (semesterersättning) is paid on each paycheck or saved separately.',
+      'Hourly / On-Call Work (Timanställning / Behovsanställning): Paid only for hours worked. Check whether vacation pay (semesterersättning) is paid on each paycheck or saved separately.',
     ],
     tip: 'Before your first day, verify three things on your written contract: contract type, collective agreement (kollektivavtal), and notice period.',
   },
@@ -185,31 +187,46 @@ const setupChecklist: ChecklistItem[] = [
 ];
 
 const officialSources = [
-  { group: 'Digital ID, Banking & Daily Payments', links: [
-    ['BankID (Official Info & How to Get It)', 'https://www.bankid.com/en/individuals/get-bankid'],
-    ['Freja eID (Alternative Digital ID)', 'https://frejaeid.com/en/home'],
-    ['Swish (Official Site)', 'https://www.swish.nu/'],
-    ['Klarna Sweden', 'https://www.klarna.com/se/en/'],
-    ['Kivra (Digital Mailbox)', 'https://kivra.se/en/private'],
-    ['Bankomat (ATM & Cash Deposits)', 'https://www.bankomat.se/'],
-  ]},
-  { group: 'International Transfers & Investing', links: [
-    ['Wise (International Money Transfers)', 'https://wise.com/gb/send-money/'],
-    ['Remitly (International Money Transfers)', 'https://www.remitly.com/'],
-    ['Avanza (ISK & Investing Overview)', 'https://www.avanza.se/'],
-    ['Nordnet (Investing & Savings)', 'https://www.nordnet.se/'],
-  ]},
-  { group: 'Taxes, Credit Records & Pensions', links: [
-    ['Skatteverket (Declaring Taxes)', 'https://www.skatteverket.se/servicelankar/otherlanguages/inenglish.4.12815e4f14a62bc048f4edc.html'],
-    ['Kronofogden (Betalningsanmärkning)', 'https://kronofogden.se/'],
-    ['Pensionsmyndigheten (Swedish Pensions Agency)', 'https://www.pensionsmyndigheten.se/'],
-  ]},
-  { group: 'Work, A-kassa, Contracts & Protections', links: [
-    ['Sveriges a-kassor (Unemployment Benefits)', 'https://www.sverigesakassor.se/'],
-    ['Fackförbundet ST (Anställningsformer)', 'https://st.org/'],
-    ['Konsumenternas (Home Insurance Guide)', 'https://www.konsumenternas.se/'],
-    ['Polisen (Protect Yourself Against Fraud)', 'https://polisen.se/en/'],
-  ]},
+  {
+    group: 'Digital ID, Banking & Daily Payments',
+    links: [
+      ['BankID (Official Info & How to Get It)', 'https://www.bankid.com/en/individuals/get-bankid'],
+      ['Freja eID (Alternative Digital ID)', 'https://frejaeid.com/en/home'],
+      ['Swish (Official Site)', 'https://www.swish.nu/'],
+      ['Klarna Sweden', 'https://www.klarna.com/se/en/'],
+      ['Kivra (Digital Mailbox)', 'https://kivra.se/en/private'],
+      ['Bankomat (ATM & Cash Deposits)', 'https://www.bankomat.se/'],
+    ],
+  },
+  {
+    group: 'International Transfers & Investing',
+    links: [
+      ['Wise (International Money Transfers)', 'https://wise.com/gb/send-money/'],
+      ['Remitly (International Money Transfers)', 'https://www.remitly.com/'],
+      ['Avanza (ISK & Investing Overview)', 'https://www.avanza.se/'],
+      ['Nordnet (Investing & Savings)', 'https://www.nordnet.se/'],
+    ],
+  },
+  {
+    group: 'Taxes, Credit Records & Pensions',
+    links: [
+      [
+        'Skatteverket (Declaring Taxes)',
+        'https://www.skatteverket.se/servicelankar/otherlanguages/inenglish.4.12815e4f14a62bc048f4edc.html',
+      ],
+      ['Kronofogden (Betalningsanmärkning)', 'https://kronofogden.se/'],
+      ['Pensionsmyndigheten (Swedish Pensions Agency)', 'https://www.pensionsmyndigheten.se/'],
+    ],
+  },
+  {
+    group: 'Work, A-kassa, Contracts & Protections',
+    links: [
+      ['Sveriges a-kassor (Unemployment Benefits)', 'https://www.sverigesakassor.se/'],
+      ['Fackförbundet ST (Anställningsformer)', 'https://st.org/'],
+      ['Konsumenternas (Home Insurance Guide)', 'https://www.konsumenternas.se/'],
+      ['Polisen (Protect Yourself Against Fraud)', 'https://polisen.se/en/'],
+    ],
+  },
 ];
 
 export default function WorkAndMoneyPage() {
@@ -398,32 +415,36 @@ export default function WorkAndMoneyPage() {
           title="4. International Transfers & Investing (ISK)"
           summary="Wise, Remitly, Avanza, Nordnet, and the 2026 SEK 300,000 ISK tax-free limit."
         >
-          <div className="grid lg:grid-cols-2 gap-6">
-            <div className="rounded-2xl border border-slate-200 p-6 space-y-4">
-              <h3 className="font-bold text-slate-900 flex items-center gap-2">
-                <Globe size={18} className="text-blue-700" /> Sending Money Abroad
-              </h3>
-              <ul className="space-y-3 text-sm text-slate-700">
-                <li><strong>Wise:</strong> Transparent mid-market exchange rate and clear fees for bank-to-bank transfers worldwide.</li>
-                <li><strong>Remitly:</strong> Fast transfers to South Asia, Africa, Middle East, and Latin America (bank, mobile wallet, or cash pickup).</li>
-                <li><strong>Others:</strong> Revolut (multi-currency), Paysend (card-to-card), and Western Union (cash pickup).</li>
-              </ul>
-            </div>
+          <div className="space-y-6">
+            <div className="grid lg:grid-cols-2 gap-6">
+              <div className="rounded-2xl border border-slate-200 p-6 space-y-4">
+                <h3 className="font-bold text-slate-900 flex items-center gap-2">
+                  <Globe size={18} className="text-blue-700" /> Sending Money Abroad
+                </h3>
+                <ul className="space-y-3 text-sm text-slate-700">
+                  <li><strong>Wise:</strong> Transparent mid-market exchange rate and clear fees for bank-to-bank transfers worldwide.</li>
+                  <li><strong>Remitly:</strong> Fast transfers to South Asia, Africa, Middle East, and Latin America (bank, mobile wallet, or cash pickup).</li>
+                  <li><strong>Others:</strong> Revolut (multi-currency), Paysend (card-to-card), and Western Union (cash pickup).</li>
+                </ul>
+              </div>
 
-            <div className="rounded-2xl border border-slate-200 p-6 space-y-4">
-              <h3 className="font-bold text-slate-900 flex items-center gap-2">
-                <TrendingUp size={18} className="text-blue-700" /> Investing &amp; ISK (2026 Rules)
-              </h3>
-              <p className="text-sm text-slate-600 leading-relaxed">
-                Popular platforms include <strong>Avanza</strong>, <strong>Nordnet</strong>, automated robo-advisors like <strong>Lysa / Opti</strong>, and your regular bank.
-              </p>
-              <div className="rounded-xl bg-[#edf4fb] border border-blue-100 p-4 text-xs text-slate-700 space-y-1.5">
-                <div className="font-bold text-blue-900">ISK (Investeringssparkonto) — 2026 Update</div>
-                <p>
-                  No need to calculate capital gains per trade—tax is handled automatically on your annual return. From <strong>1 January 2026</strong>, the first <strong>SEK 300,000</strong> in combined ISK/KF savings per person is tax-free; capital above that is taxed at <strong>1.065%</strong> for 2026. <em>(U.S. citizens should verify PFIC rules before opening an ISK.)</em>
+              <div className="rounded-2xl border border-slate-200 p-6 space-y-4">
+                <h3 className="font-bold text-slate-900 flex items-center gap-2">
+                  <TrendingUp size={18} className="text-blue-700" /> Investing &amp; ISK (2026 Rules)
+                </h3>
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  Popular platforms include <strong>Avanza</strong>, <strong>Nordnet</strong>, automated robo-advisors like <strong>Lysa / Opti</strong>, and your regular bank.
                 </p>
+                <div className="rounded-xl bg-[#edf4fb] border border-blue-100 p-4 text-xs text-slate-700 space-y-1.5">
+                  <div className="font-bold text-blue-900">ISK (Investeringssparkonto) — 2026 Update</div>
+                  <p>
+                    No need to calculate capital gains per trade—tax is handled automatically on your annual return. For the <strong>2026 income year</strong>, the first <strong>SEK 300,000</strong> in combined ISK/KF/PEPP savings per person is tax-free; capital above that is taxed at <strong>1.065%</strong> (rising to <strong>1.164%</strong> in 2027). <em>(U.S. citizens should verify PFIC rules before opening an ISK.)</em>
+                  </p>
+                </div>
               </div>
             </div>
+
+            <IskTaxCalculator />
           </div>
         </CollapsibleSection>
 
@@ -431,9 +452,11 @@ export default function WorkAndMoneyPage() {
         <CollapsibleSection
           eyebrow="Income & taxes"
           title="5. Reading a Payslip, Tax Declarations & Credit Records"
-          summary="Swedish payslip terms, annual Skatteverket return, UC checks, and betalningsanmärkning."
+          summary="Interactive lönespecifikation, payslip terms, annual Skatteverket return, and credit checks."
         >
           <div className="space-y-6">
+            <MockPayslip />
+
             <div>
               <h3 className="text-lg font-bold text-slate-900 mb-3">
                 Key Payslip Terms (Lönespecifikation)
@@ -473,34 +496,38 @@ export default function WorkAndMoneyPage() {
         <CollapsibleSection
           eyebrow="Safety net"
           title="6. Unions (Facket), A-kassa & Pensions"
-          summary="Updated income-based A-kassa rules (2025/2026) and the three-pillar pension system."
+          summary="Updated income-based A-kassa rules (2025/2026), interactive estimator, and pensions."
         >
-          <div className="grid lg:grid-cols-2 gap-6">
-            <div className="rounded-2xl border border-slate-200 p-6 space-y-4">
-              <h3 className="font-bold text-slate-900">Unions (Facket) &amp; A-kassa</h3>
-              <p className="text-sm text-slate-600 leading-relaxed">
-                <strong>Facket</strong> (e.g., Unionen, Sveriges Ingenjörer, Kommunal) negotiates <em>kollektivavtal</em>, offers legal advice, and often includes income insurance (<em>inkomstförsäkring</em>).
-              </p>
-              <div className="rounded-xl bg-[#edf4fb] border border-blue-100 p-4 text-xs text-slate-700 space-y-2">
-                <div className="font-bold text-blue-900">A-kassa Rules (effective Oct 2025 / 2026)</div>
-                <ul className="space-y-1.5 list-disc list-inside">
-                  <li><strong>Main income rule:</strong> At least <strong>SEK 120,000</strong> earned in the past 12 months, including at least <strong>SEK 11,000/month</strong> in 4+ months (gives 100, 200, or 300 benefit days).</li>
-                  <li><strong>Alternative rule:</strong> 4 consecutive months at SEK 11,000+ gives 66 benefit days.</li>
-                  <li><strong>Benefit rate (capped at SEK 34,000/month):</strong> <strong>80%</strong> after 12+ months of membership (max <strong>SEK 27,200/mo</strong> before tax for days 1–100), <strong>60%</strong> after 6+ months, or <strong>50%</strong> if joining when unemployed.</li>
-                </ul>
+          <div className="space-y-6">
+            <div className="grid lg:grid-cols-2 gap-6">
+              <div className="rounded-2xl border border-slate-200 p-6 space-y-4">
+                <h3 className="font-bold text-slate-900">Unions (Facket) &amp; A-kassa</h3>
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  <strong>Facket</strong> (e.g., Unionen, Sveriges Ingenjörer, Kommunal) negotiates <em>kollektivavtal</em>, offers legal advice, and often includes income insurance (<em>inkomstförsäkring</em>).
+                </p>
+                <div className="rounded-xl bg-[#edf4fb] border border-blue-100 p-4 text-xs text-slate-700 space-y-2">
+                  <div className="font-bold text-blue-900">A-kassa Rules (effective Oct 2025 / 2026)</div>
+                  <ul className="space-y-1.5 list-disc list-inside">
+                    <li><strong>Main income rule:</strong> At least <strong>SEK 120,000</strong> earned in the past 12 months, including at least <strong>SEK 11,000/month</strong> in 4+ months (gives 100, 200, or 300 benefit days).</li>
+                    <li><strong>Alternative rule:</strong> 4 consecutive months at SEK 11,000+ gives 66 benefit days.</li>
+                    <li><strong>Benefit rate (capped at SEK 34,000/month):</strong> <strong>80%</strong> after 12+ months of membership (max <strong>SEK 27,200/mo</strong> before tax), <strong>60%</strong> after 6+ months, or <strong>50%</strong> if joining when unemployed.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div className="rounded-2xl border border-slate-200 p-6 space-y-4">
+                <h3 className="font-bold text-slate-900 flex items-center gap-2">
+                  <PiggyBank size={18} className="text-blue-700" /> Three-Pillar Pension System
+                </h3>
+                <ol className="space-y-3 text-sm text-slate-700 list-decimal list-inside">
+                  <li><strong>State Pension (Allmän pension):</strong> Funded automatically through taxes; track at Pensionsmyndigheten.se. Includes <em>Premiepension (PPM)</em> (default fund: AP7 Såfa).</li>
+                  <li><strong>Occupational Pension (Tjänstepension):</strong> Extra money your employer sets aside—included in most <em>kollektivavtal</em> workplaces. Always ask during interviews.</li>
+                  <li><strong>Private Savings (Privat sparande):</strong> Optional extra index funds or savings via ISK on Avanza, Nordnet, or your bank.</li>
+                </ol>
               </div>
             </div>
 
-            <div className="rounded-2xl border border-slate-200 p-6 space-y-4">
-              <h3 className="font-bold text-slate-900 flex items-center gap-2">
-                <PiggyBank size={18} className="text-blue-700" /> Three-Pillar Pension System
-              </h3>
-              <ol className="space-y-3 text-sm text-slate-700 list-decimal list-inside">
-                <li><strong>State Pension (Allmän pension):</strong> Funded automatically through taxes; track at Pensionsmyndigheten.se. Includes <em>Premiepension (PPM)</em> (default fund: AP7 Såfa).</li>
-                <li><strong>Occupational Pension (Tjänstepension):</strong> Extra money your employer sets aside—included in most <em>kollektivavtal</em> workplaces. Always ask during interviews.</li>
-                <li><strong>Private Savings (Privat sparande):</strong> Optional extra index funds or savings via ISK on Avanza, Nordnet, or your bank.</li>
-              </ol>
-            </div>
+            <AkassaCalculator />
           </div>
         </CollapsibleSection>
 

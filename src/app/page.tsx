@@ -42,11 +42,11 @@ const topics = [
   },
   {
     title: 'Healthcare',
-    desc: 'How healthcare and public services work.',
+    desc: '1177, clinics, prescriptions and dental care.',
     icon: HeartPulse,
     color: 'bg-rose-50 text-rose-700',
-    href: '#guides',
-    status: 'coming-soon' as StatusVariant,
+    href: '/topics/healthcare',
+    status: 'available' as StatusVariant,
   },
   {
     title: 'Family & education',
@@ -201,7 +201,7 @@ export default function HomePage() {
               </p>
             </div>
             <span className="inline-flex items-center gap-2 self-start md:self-auto text-xs font-semibold text-slate-600 bg-white border border-slate-200 rounded-full px-3.5 py-2">
-              <Clock size={14} className="text-amber-600" /> 3 of 6 topics live · 3 in progress
+              <Clock size={14} className="text-amber-600" /> 4 of 6 topics live · 2 in progress
             </span>
           </div>
 
