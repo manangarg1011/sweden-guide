@@ -18,12 +18,20 @@ import StatusBadge, { type StatusVariant } from '@/components/StatusBadge';
 import { TopicPageFooter } from '@/components/TopicPageFooter';
 import { createTopicMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = createTopicMetadata({
+export const metadata: Metadata = {
   title: 'Nowyouknow — Moving & Living in Sweden (2026 Guide)',
   description:
     'Practical 2026 guides and tools for permits, housing, first 30 days, healthcare, and work & money in Sweden.',
-  path: '/',
-});
+  alternates: {
+    canonical: '/',
+  },
+  openGraph: {
+    title: 'Nowyouknow — Moving & Living in Sweden (2026 Guide)',
+    description:
+      'Practical 2026 guides and tools for permits, housing, first 30 days, healthcare, and work & money in Sweden.',
+    url: '/',
+  },
+};
 
 const topics = [
   {
