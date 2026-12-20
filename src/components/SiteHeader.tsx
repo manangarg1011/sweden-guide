@@ -37,7 +37,7 @@ export default function SiteHeader({
   const prefix = variant === 'home' ? '' : '/';
   const navItems: [string, string][] = [
     ['All Topics', `${prefix}#topics`],
-    ['First Steps', `${prefix}#journey`],
+    ['First Steps', `${prefix}#first-steps`],
     ['Tools & Guides', `${prefix}#guides`],
     ['About', `${prefix}#about`],
   ];

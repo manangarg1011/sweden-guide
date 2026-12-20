@@ -16,7 +16,6 @@ import {
 import SiteHeader from '@/components/SiteHeader';
 import StatusBadge, { type StatusVariant } from '@/components/StatusBadge';
 import { TopicPageFooter } from '@/components/TopicPageFooter';
-import { createTopicMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: 'Nowyouknow — Moving & Living in Sweden (2026 Guide)',
@@ -205,7 +204,7 @@ export default function HomePage() {
         </section>
 
         {/* Topics Grid */}
-        <section id="topics" className="max-w-6xl mx-auto px-5 py-20">
+        <section id="topics" className="max-w-6xl mx-auto px-5 py-20 scroll-mt-20">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div>
               <p className="text-blue-700 font-semibold text-sm uppercase tracking-widest mb-3">
@@ -272,8 +271,8 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* FirstSteps */}
-        <section id="firstSteps" className="bg-[#edf4fb] py-20">
+        {/* First Steps */}
+        <section id="first-steps" className="bg-[#edf4fb] py-20 scroll-mt-20">
           <div className="max-w-6xl mx-auto px-5 grid md:grid-cols-2 gap-12 items-center">
             <div>
               <p className="text-blue-700 font-semibold text-sm uppercase tracking-widest mb-3">
@@ -319,7 +318,7 @@ export default function HomePage() {
         </section>
 
         {/* Guides */}
-        <section id="guides" className="max-w-6xl mx-auto px-5 py-20">
+        <section id="guides" className="max-w-6xl mx-auto px-5 py-20 scroll-mt-20">
           <div className="mb-9">
             <p className="text-blue-700 font-semibold text-sm uppercase tracking-widest mb-3">
               Helpful reading
@@ -374,7 +373,7 @@ export default function HomePage() {
         </section>
 
         {/* About */}
-        <section id="about" className="bg-white border-t border-slate-100 py-16">
+        <section id="about" className="bg-white border-t border-slate-100 py-16 scroll-mt-20">
           <div className="max-w-6xl mx-auto px-5 flex flex-col md:flex-row gap-8 justify-between">
             <div>
               <h2 className="text-2xl font-bold">Built for a confident start.</h2>
