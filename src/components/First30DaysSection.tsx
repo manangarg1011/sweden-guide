@@ -12,6 +12,7 @@ import {
 import StageTimeline, { type TimelinePhase } from '@/components/StageTimeline';
 import ProgressChecklist, { type ChecklistItem } from '@/components/ProgressChecklist';
 import TabSwitcher, { type TabOption } from '@/components/TabSwitcher';
+import CollapsibleSection from '@/components/CollapsibleSection';
 
 type ChainStepId = 'housing' | 'personnummer' | 'id-card' | 'bank-bankid' | 'everyday';
 
@@ -204,7 +205,7 @@ export default function First30DaysSection({
     <section
       id="first-30-days"
       aria-labelledby="first-30-days-heading"
-      className={compact ? 'space-y-8' : 'space-y-12'}
+      className={compact ? 'space-y-6' : 'space-y-8'}
     >
       <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
         <div className="space-y-2 max-w-2xl">
@@ -228,116 +229,139 @@ export default function First30DaysSection({
         )}
       </div>
 
-      {/* Chain Banner + Emergency Numbers + Interactive Selector */}
-      <div className="bg-white rounded-3xl border border-slate-200 p-7 md:p-10 shadow-sm space-y-8">
-        <div className="border-l-4 border-[#f7ce55] bg-[#fffbeb] rounded-r-2xl p-5">
-          <p className="text-xs font-bold uppercase tracking-wider text-amber-900 mb-1">
-            The Swedish Chain of Steps
-          </p>
-          <p className="text-sm md:text-base font-medium text-slate-800">
-            Housing &amp; Address → Personnummer → Swedish ID Card → Bank Account &amp; BankID → Tax, Healthcare &amp; Everyday Life
-          </p>
-        </div>
-
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-6 border-b border-slate-100">
-          <div>
-            <p className="text-blue-700 font-semibold text-xs uppercase tracking-widest mb-1">
-              Before you start
-            </p>
-            <h3 className="text-2xl font-bold">Three numbers to save</h3>
-          </div>
-          <div className="inline-flex items-center gap-2 text-sm text-slate-600">
-            <PhoneCall size={16} className="text-blue-700" />
-            Keep these handy from day one
-          </div>
-        </div>
-
-        <div className="grid md:grid-cols-3 gap-4">
-          {emergencyNumbers.map((item) => (
-            <div
-              key={item.code}
-              className="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 space-y-1.5"
-            >
-              <div className="text-lg font-bold text-[#102b4c]">
-                {item.code} — {item.label}
-              </div>
-              <p className="text-sm text-slate-600 leading-relaxed">{item.detail}</p>
-            </div>
-          ))}
-        </div>
-
-        <div className="pt-2 space-y-6">
-          <TabSwitcher
-            ariaLabel="Swedish setup chain steps"
-            variant="pill"
-            options={chainTabOptions}
-            value={activeChainStep}
-            onChange={setActiveChainStep}
-          />
-
-          <div className="grid lg:grid-cols-3 gap-8 items-start">
-            <div className="lg:col-span-2 space-y-4">
-              <span className="inline-block rounded-full bg-blue-50 text-blue-700 px-3 py-1 text-xs font-semibold">
-                {currentStep.badge}
-              </span>
-              <h4 className="text-xl font-bold">{currentStep.title}</h4>
-              <p className="text-slate-600 leading-relaxed">{currentStep.summary}</p>
-              <ul className="space-y-3 pt-2">
-                {currentStep.keyPoints.map((point, idx) => (
-                  <li key={point} className="flex items-start gap-3 text-sm text-slate-700">
-                    <span className="w-6 h-6 rounded-full bg-blue-100 text-blue-800 font-bold text-xs grid place-items-center flex-shrink-0 mt-0.5">
-                      {idx + 1}
-                    </span>
-                    <span>{point}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="bg-[#edf4fb] rounded-2xl p-6 border border-blue-100 space-y-4">
-              <div className="flex items-center gap-2 text-blue-800 font-bold text-sm">
-                <Landmark size={18} /> Official Swedish Source
-              </div>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                Registration rules and requirements can change. Confirm current details directly with the responsible Swedish authority.
+      <div className="space-y-6">
+        {/* 1. Chain Banner + Emergency Numbers + Interactive Selector */}
+        <CollapsibleSection
+          eyebrow="The chain of steps"
+          title="Emergency numbers & interactive setup sequence"
+          summary="112, 1177, 114 14 plus step-by-step guidance from housing to BankID."
+          defaultOpen
+        >
+          <div className="space-y-8">
+            <div className="border-l-4 border-[#f7ce55] bg-[#fffbeb] rounded-r-2xl p-5">
+              <p className="text-xs font-bold uppercase tracking-wider text-amber-900 mb-1">
+                The Swedish Chain of Steps
               </p>
-              <a
-                href={currentStep.authorityUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-sm font-bold text-blue-700 hover:underline"
-              >
-                {currentStep.authorityLabel} <ExternalLink size={15} />
-              </a>
+              <p className="text-sm md:text-base font-medium text-slate-800">
+                Housing &amp; Address → Personnummer → Swedish ID Card → Bank Account &amp; BankID → Tax, Healthcare &amp; Everyday Life
+              </p>
+            </div>
+
+            <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-6 border-b border-slate-100">
+              <div>
+                <p className="text-blue-700 font-semibold text-xs uppercase tracking-widest mb-1">
+                  Before you start
+                </p>
+                <h3 className="text-2xl font-bold">Three numbers to save</h3>
+              </div>
+              <div className="inline-flex items-center gap-2 text-sm text-slate-600">
+                <PhoneCall size={16} className="text-blue-700" />
+                Keep these handy from day one
+              </div>
+            </div>
+
+            <div className="grid md:grid-cols-3 gap-4">
+              {emergencyNumbers.map((item) => (
+                <div
+                  key={item.code}
+                  className="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 space-y-1.5"
+                >
+                  <div className="text-lg font-bold text-[#102b4c]">
+                    {item.code} — {item.label}
+                  </div>
+                  <p className="text-sm text-slate-600 leading-relaxed">{item.detail}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="pt-2 space-y-6">
+              <TabSwitcher
+                ariaLabel="Swedish setup chain steps"
+                variant="pill"
+                options={chainTabOptions}
+                value={activeChainStep}
+                onChange={setActiveChainStep}
+              />
+
+              <div className="grid lg:grid-cols-3 gap-8 items-start">
+                <div className="lg:col-span-2 space-y-4">
+                  <span className="inline-block rounded-full bg-blue-50 text-blue-700 px-3 py-1 text-xs font-semibold">
+                    {currentStep.badge}
+                  </span>
+                  <h4 className="text-xl font-bold">{currentStep.title}</h4>
+                  <p className="text-slate-600 leading-relaxed">{currentStep.summary}</p>
+                  <ul className="space-y-3 pt-2">
+                    {currentStep.keyPoints.map((point, idx) => (
+                      <li key={point} className="flex items-start gap-3 text-sm text-slate-700">
+                        <span className="w-6 h-6 rounded-full bg-blue-100 text-blue-800 font-bold text-xs grid place-items-center flex-shrink-0 mt-0.5">
+                          {idx + 1}
+                        </span>
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="bg-[#edf4fb] rounded-2xl p-6 border border-blue-100 space-y-4">
+                  <div className="flex items-center gap-2 text-blue-800 font-bold text-sm">
+                    <Landmark size={18} /> Official Swedish Source
+                  </div>
+                  <p className="text-xs text-slate-600 leading-relaxed">
+                    Registration rules and requirements can change. Confirm current details directly with the responsible Swedish authority.
+                  </p>
+                  <a
+                    href={currentStep.authorityUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-sm font-bold text-blue-700 hover:underline"
+                  >
+                    {currentStep.authorityLabel} <ExternalLink size={15} />
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
-        </div>
-      </div>
+        </CollapsibleSection>
 
-      <StageTimeline
-        heading="Days 1 to 7: Get on the map (and month-one milestones)"
-        phases={timelinePhases}
-      />
-
-      <div className="grid lg:grid-cols-5 gap-8 items-start">
-        <div className="lg:col-span-3">
-          <ProgressChecklist
-            heading="First 30 days action checklist"
-            subtitle="Tick off each link in the chain as you complete it."
-            items={first30DaysChecklist}
-            defaultCheckedIds={['emergency-numbers']}
+        {/* 2. Month-one milestones timeline */}
+        <CollapsibleSection
+          eyebrow="Month-one pacing"
+          title="Days 1 to 30: Get on the map & registration milestones"
+          summary="Phased checkpoints across week one, ID verification, and banking."
+        >
+          <StageTimeline
+            heading="Days 1 to 7: Get on the map (and month-one milestones)"
+            phases={timelinePhases}
           />
-        </div>
+        </CollapsibleSection>
 
-        <div className="lg:col-span-2 bg-[#102b4c] text-white rounded-3xl p-7 space-y-4">
-          <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#f7ce55]">
-            <Sparkles size={15} /> Mailbox &amp; post rule
+        {/* 3. Action checklist & mailbox rule */}
+        <CollapsibleSection
+          eyebrow="Action plan"
+          title="First 30 days checklist & mailbox rule"
+          summary="Track your core registration tasks and avoid bounced government post."
+        >
+          <div className="grid lg:grid-cols-5 gap-8 items-start">
+            <div className="lg:col-span-3">
+              <ProgressChecklist
+                heading="First 30 days action checklist"
+                subtitle="Tick off each link in the chain as you complete it."
+                items={first30DaysChecklist}
+                defaultCheckedIds={['emergency-numbers']}
+              />
+            </div>
+
+            <div className="lg:col-span-2 bg-[#102b4c] text-white rounded-3xl p-7 space-y-4">
+              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#f7ce55]">
+                <Sparkles size={15} /> Mailbox &amp; post rule
+              </div>
+              <h4 className="text-xl font-bold">Expect paper first, digital later</h4>
+              <p className="text-sm text-blue-100 leading-relaxed">
+                If your name is not on the door or mailbox—or you are staying with friends without a proper <em>c/o</em> address—official letters from Skatteverket and Migrationsverket can bounce. Once BankID is active, move to Kivra.
+              </p>
+            </div>
           </div>
-          <h4 className="text-xl font-bold">Expect paper first, digital later</h4>
-          <p className="text-sm text-blue-100 leading-relaxed">
-            If your name is not on the door or mailbox—or you are staying with friends without a proper <em>c/o</em> address—official letters from Skatteverket and Migrationsverket can bounce. Once BankID is active, move to Kivra.
-          </p>
-        </div>
+        </CollapsibleSection>
       </div>
     </section>
   );

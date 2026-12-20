@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import {
   ArrowRight,
@@ -14,6 +15,15 @@ import {
 } from 'lucide-react';
 import SiteHeader from '@/components/SiteHeader';
 import StatusBadge, { type StatusVariant } from '@/components/StatusBadge';
+import { TopicPageFooter } from '@/components/TopicPageFooter';
+import { createTopicMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = createTopicMetadata({
+  title: 'Nowyouknow — Moving & Living in Sweden (2026 Guide)',
+  description:
+    'Practical 2026 guides and tools for permits, housing, first 30 days, healthcare, and work & money in Sweden.',
+  path: '/',
+});
 
 const topics = [
   {
@@ -254,8 +264,8 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Journey */}
-        <section id="journey" className="bg-[#edf4fb] py-20">
+        {/* FirstSteps */}
+        <section id="firstSteps" className="bg-[#edf4fb] py-20">
           <div className="max-w-6xl mx-auto px-5 grid md:grid-cols-2 gap-12 items-center">
             <div>
               <p className="text-blue-700 font-semibold text-sm uppercase tracking-widest mb-3">
@@ -372,14 +382,7 @@ export default function HomePage() {
         </section>
       </main>
 
-      <footer className="bg-[#102b4c] text-white">
-        <div className="max-w-6xl mx-auto px-5 py-8 flex flex-col sm:flex-row justify-between gap-3 text-sm">
-          <span className="font-semibold">🇸🇪 Your Sweden Guide</span>
-          <span className="text-blue-200">
-            Work in progress · Static guides rolling out now · Accounts &amp; Q&amp;A coming in future releases
-          </span>
-        </div>
-      </footer>
+      <TopicPageFooter variant="landing" />
     </div>
   );
 }

@@ -1,8 +1,16 @@
 import { CalendarCheck } from 'lucide-react';
+import { createTopicMetadata } from '@/lib/seo';
 import SiteHeader from '@/components/SiteHeader';
 import TopicHero from '@/components/TopicHero';
 import First30DaysSection from '@/components/First30DaysSection';
-import TopicPageFooter from '@/components/TopicPageFooter';
+import { TopicPageFooter } from '@/components/TopicPageFooter';
+
+export const metadata = createTopicMetadata({
+  title: 'First 30 Days in Sweden (2026 Arrival Guide)',
+  description:
+    'Step-by-step guide to the Swedish setup chain: housing & address, personnummer, Swedish ID card, bank account, BankID, Swish, and Kivra.',
+  path: '/topics/first-30-days',
+});
 
 export default function First30DaysPage() {
   return (

@@ -36,9 +36,9 @@ export default function SiteHeader({
 
   const prefix = variant === 'home' ? '' : '/';
   const navItems: [string, string][] = [
-    ['Topics', `${prefix}#topics`],
-    ['Getting started', `${prefix}#journey`],
-    ['Guides', `${prefix}#guides`],
+    ['All Topics', `${prefix}#topics`],
+    ['First Steps', `${prefix}#journey`],
+    ['Tools & Guides', `${prefix}#guides`],
     ['About', `${prefix}#about`],
   ];
 
@@ -50,14 +50,14 @@ export default function SiteHeader({
   return (
     <header className="bg-white border-b border-slate-100 sticky top-0 z-20">
       <div className="max-w-6xl mx-auto px-5 h-20 sm:h-24 flex items-center justify-between gap-4">
-      <button
-        type="button"
-        onClick={handleLogoClick}
-        aria-label="Go to Your Sweden Guide landing page"
-        className="group flex items-center shrink-0 cursor-pointer focus:outline-none"
-      >
-        <BrandLogo />
-      </button>
+        <button
+          type="button"
+          onClick={handleLogoClick}
+          aria-label="Go to Your Sweden Guide landing page"
+          className="group flex items-center shrink-0 cursor-pointer focus:outline-none"
+        >
+          <BrandLogo />
+        </button>
 
         <div className="hidden md:flex items-center gap-8">
           <nav aria-label="Main navigation" className="flex gap-8 text-sm font-medium text-slate-600">
