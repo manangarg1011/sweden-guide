@@ -1,10 +1,9 @@
-import Link from 'next/link';
-import { ArrowLeft, CalendarCheck } from 'lucide-react';
+import { CalendarCheck } from 'lucide-react';
 import { createTopicMetadata } from '@/lib/seo';
 import SiteHeader from '@/components/SiteHeader';
 import TopicHero from '@/components/TopicHero';
-import First30DaysSection from '@/components/First30DaysSection';
 import { TopicPageFooter } from '@/components/TopicPageFooter';
+import { First30DaysClient } from './First30DaysClient';
 
 export const metadata = createTopicMetadata({
   title: 'First 30 Days in Sweden (2026 Arrival Guide)',
@@ -26,18 +25,9 @@ export default function First30DaysPage() {
         description="A practical, step-by-step guide for newcomers moving anywhere in Sweden. You have landed, the bags are in the hallway, and almost everything comes down to one simple chain of steps."
       />
 
-      <main className="max-w-6xl mx-auto px-5 py-10 space-y-6">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-2 text-sm font-semibold text-blue-700 hover:underline"
-        >
-          <ArrowLeft size={16} /> Back to home
-        </Link>
+      <First30DaysClient />
 
-        <First30DaysSection showFullGuideLink={false} />
-      </main>
-
-      <TopicPageFooter />
+      <TopicPageFooter variant="subpage" />
     </div>
   );
 }
