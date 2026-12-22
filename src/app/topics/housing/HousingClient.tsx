@@ -1,8 +1,10 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
+import Link from 'next/link';
 import {
   AlertTriangle,
+  ArrowLeft,
   Briefcase,
   Building2,
   ExternalLink,
@@ -574,6 +576,13 @@ export function HousingClient() {
       />
 
       <main className="max-w-6xl mx-auto px-5 py-14 space-y-6">
+      <Link
+          href="/"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-blue-700 hover:underline"
+        >
+          <ArrowLeft size={16} /> Back to home
+        </Link>
+
         <CollapsibleSection
           eyebrow="Housing models"
           title="1. Compare how housing works in Sweden"

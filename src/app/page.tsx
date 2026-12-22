@@ -12,6 +12,7 @@ import {
   BookOpen,
   ShieldCheck,
   Clock,
+  CalendarCheck,
 } from 'lucide-react';
 import SiteHeader from '@/components/SiteHeader';
 import StatusBadge, { type StatusVariant } from '@/components/StatusBadge';
@@ -83,28 +84,47 @@ const topics = [
   },
 ];
 
-const guides = [
+const starterStages = [
   {
-    category: 'Getting started',
-    title: 'Your first 30 days in Sweden',
-    desc: 'A practical overview of what to organize after arrival.',
-    time: '6 min read',
-    status: 'available' as StatusVariant,
-    href: '/topics/first-30-days',
+    stage: '01',
+    title: 'Before arrival',
+    desc: 'Understand permits, documents, and how to plan your move.',
+    href: '/topics/before-you-move',
+    icon: Compass,
+    color: 'bg-blue-50 text-blue-700',
   },
+  {
+    stage: '02',
+    title: 'First 30 days',
+    desc: 'Register locally, sort essentials, and settle into Sweden.',
+    href: '/topics/first-30-days',
+    icon: CalendarCheck,
+    color: 'bg-emerald-50 text-emerald-700',
+  },
+];
+
+const guides = [
   {
     category: 'Identity',
     title: 'Understanding personnummer',
     desc: 'What a Swedish personal identity number is and where to find official guidance.',
     time: '5 min read',
-    status: 'coming-soon' as StatusVariant,
-    href: null,
+    status: 'available' as StatusVariant,
+    href: '/topics/personnummer',
   },
   {
     category: 'Everyday life',
     title: 'Banking, BankID and Swish',
     desc: 'Get familiar with the services you will hear about most.',
     time: '4 min read',
+    status: 'available' as StatusVariant,
+    href: '/topics/banking-bankid-swish',
+  },
+  {
+    category: 'Money & taxes',
+    title: 'Taxes, ISK & A-kassa basics',
+    desc: 'A plain-English overview of 2026 tax thresholds, ISK rules, and unemployment cover.',
+    time: '6 min read',
     status: 'coming-soon' as StatusVariant,
     href: null,
   },
@@ -204,7 +224,7 @@ export default function HomePage() {
         </section>
 
         {/* Topics Grid */}
-        <section id="topics" className="max-w-6xl mx-auto px-5 py-20 scroll-mt-20">
+        <section id="topics" className="max-w-6xl mx-auto px-5 py-20 scroll-mt-24 sm:scroll-mt-28">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div>
               <p className="text-blue-700 font-semibold text-sm uppercase tracking-widest mb-3">
@@ -272,53 +292,51 @@ export default function HomePage() {
         </section>
 
         {/* First Steps */}
-        <section id="first-steps" className="bg-[#edf4fb] py-20 scroll-mt-20">
-          <div className="max-w-6xl mx-auto px-5 grid md:grid-cols-2 gap-12 items-center">
-            <div>
+        <section id="first-steps" className="bg-[#edf4fb] py-20 scroll-mt-24 sm:scroll-mt-28">
+          <div className="max-w-6xl mx-auto px-5 grid lg:grid-cols-3 gap-6 items-stretch">
+            <div className="flex flex-col justify-center">
               <p className="text-blue-700 font-semibold text-sm uppercase tracking-widest mb-3">
                 A simpler start
               </p>
-              <h2 className="text-3xl md:text-4xl font-bold leading-tight">Not sure where to begin?</h2>
-              <p className="text-slate-600 mt-5 leading-relaxed">
-                Moving countries can feel overwhelming. Start with the big milestones and explore each topic at your own pace.
+              <h2 className="text-3xl md:text-4xl font-bold leading-tight">
+                Not sure where to begin?
+              </h2>
+              <p className="text-slate-600 mt-4 leading-relaxed">
+                Moving countries can feel overwhelming. <br />
+                Start with the big milestones and explore each topic at your own pace.
               </p>
-              <div className="flex flex-wrap gap-6 mt-7">
-                <Link
-                  href="/topics/before-you-move"
-                  className="inline-flex items-center gap-2 font-bold text-blue-700 hover:underline"
-                >
-                  Stage 01: Before arrival <ArrowRight size={18} />
-                </Link>
-                <Link
-                  href="/topics/first-30-days"
-                  className="inline-flex items-center gap-2 font-bold text-blue-700 hover:underline"
-                >
-                  Stage 02: First 30 days <ArrowRight size={18} />
-                </Link>
-              </div>
             </div>
-            <div className="bg-white rounded-3xl shadow-sm border border-blue-100 p-8 space-y-6">
-              {[
-                ['01', 'Before arrival', 'Understand your documents and options.'],
-                ['02', 'Your first weeks', 'Learn about registration and essentials.'],
-                ['03', 'Getting settled', 'Explore work, family and daily life.'],
-              ].map(([n, t, d]) => (
-                <div key={n} className="flex gap-5">
-                  <span className="flex-shrink-0 w-11 h-11 rounded-xl bg-blue-100 text-blue-800 grid place-items-center font-bold">
-                    {n}
-                  </span>
-                  <div>
-                    <h3 className="font-bold">{t}</h3>
-                    <p className="text-slate-600 text-sm mt-1">{d}</p>
+
+            {starterStages.map((s) => (
+              <Link
+                key={s.href}
+                href={s.href}
+                className="bg-white border-2 border-blue-200 rounded-2xl p-7 hover:border-blue-400 hover:shadow-lg transition group flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-start justify-between gap-3">
+                    <span className={`w-12 h-12 rounded-xl grid place-items-center ${s.color}`}>
+                      <s.icon size={24} />
+                    </span>
+                    <span className="text-xs font-bold text-blue-800 bg-blue-100 rounded-full px-3 py-1">
+                      Stage {s.stage}
+                    </span>
                   </div>
+
+                  <h3 className="font-bold text-xl mt-6">{s.title}</h3>
+                  <p className="text-slate-600 text-sm leading-relaxed mt-2">{s.desc}</p>
                 </div>
-              ))}
-            </div>
+
+                <span className="mt-6 inline-flex items-center gap-2 text-blue-700 text-sm font-semibold">
+                  Start guide <ArrowRight size={15} className="group-hover:translate-x-1 transition" />
+                </span>
+              </Link>
+            ))}
           </div>
         </section>
 
         {/* Guides */}
-        <section id="guides" className="max-w-6xl mx-auto px-5 py-20 scroll-mt-20">
+        <section id="guides" className="max-w-6xl mx-auto px-5 py-20 scroll-mt-24 sm:scroll-mt-28">
           <div className="mb-9">
             <p className="text-blue-700 font-semibold text-sm uppercase tracking-widest mb-3">
               Helpful reading
@@ -373,7 +391,7 @@ export default function HomePage() {
         </section>
 
         {/* About */}
-        <section id="about" className="bg-white border-t border-slate-100 py-16 scroll-mt-20">
+        <section id="about" className="bg-white border-t border-slate-100 py-16 scroll-mt-24 sm:scroll-mt-28">
           <div className="max-w-6xl mx-auto px-5 flex flex-col md:flex-row gap-8 justify-between">
             <div>
               <h2 className="text-2xl font-bold">Built for a confident start.</h2>

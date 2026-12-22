@@ -1,22 +1,29 @@
 import type { MetadataRoute } from 'next';
-import { SITE_URL } from '@/lib/seo';
+
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://nowyouknow.se';
+
+const routes: Array<{
+  path: string;
+  changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'];
+  priority: number;
+}> = [
+  { path: '/', changeFrequency: 'weekly', priority: 1.0 },
+  { path: '/topics/before-you-move', changeFrequency: 'monthly', priority: 0.9 },
+  { path: '/topics/first-30-days', changeFrequency: 'monthly', priority: 0.9 },
+  { path: '/topics/housing', changeFrequency: 'monthly', priority: 0.85 },
+  { path: '/topics/work-and-money', changeFrequency: 'monthly', priority: 0.85 },
+  { path: '/topics/healthcare', changeFrequency: 'monthly', priority: 0.85 },
+  { path: '/topics/banking-bankid-swish', changeFrequency: 'monthly', priority: 0.8 },
+  { path: '/topics/personnummer', changeFrequency: 'monthly', priority: 0.8 },
+];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
-  const routes = [
-    '',
-    '/topics/before-you-move',
-    '/topics/housing',
-    '/topics/first-30-days',
-    '/topics/work-and-money',
-    '/topics/healthcare',
-    '/privacy',
-  ];
+  const lastModified = new Date();
 
-  return routes.map((route) => ({
-    url: `${SITE_URL}${route}`,
-    lastModified: now,
-    changeFrequency: route === '' ? 'weekly' : 'monthly',
-    priority: route === '' ? 1 : route === '/privacy' ? 0.3 : 0.8,
+  return routes.map(({ path, changeFrequency, priority }) => ({
+    url: `${BASE_URL}${path}`,
+    lastModified,
+    changeFrequency,
+    priority,
   }));
 }

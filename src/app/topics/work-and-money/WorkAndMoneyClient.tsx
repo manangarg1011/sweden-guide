@@ -1,8 +1,10 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import Link from 'next/link';
 import {
   AlertTriangle,
+  ArrowLeft,
   BriefcaseBusiness,
   Building2,
   CreditCard,
@@ -191,6 +193,10 @@ const officialSources = [
     group: 'Digital ID, Banking & Daily Payments',
     links: [
       ['BankID (Official Info & How to Get It)', 'https://www.bankid.com/en/individuals/get-bankid'],
+      [
+        'Polisen — SverigeID (State e-ID)',
+        'https://polisen.se/aktuellt/nyheter/nationell/2026/december/idag-lanserar-polismyndigheten-den-statliga-e-legitimationen-sverigeid/',
+      ],
       ['Freja eID (Alternative Digital ID)', 'https://frejaeid.com/en/home'],
       ['Swish (Official Site)', 'https://www.swish.nu/'],
       ['Klarna Sweden', 'https://www.klarna.com/se/en/'],
@@ -211,8 +217,8 @@ const officialSources = [
     group: 'Taxes, Credit Records & Pensions',
     links: [
       [
-        'Skatteverket (Declaring Taxes)',
-        'https://www.skatteverket.se/servicelankar/otherlanguages/inenglish.4.12815e4f14a62bc048f4edc.html',
+        'Skatteverket (Declaring Taxes & ISK)',
+        'https://www.skatteverket.se/privat/skatter/vardepapper/investeringssparkontoisk.4.5fc8c94513259a4ba1d800037851.html',
       ],
       ['Kronofogden (Betalningsanmärkning)', 'https://kronofogden.se/'],
       ['Pensionsmyndigheten (Swedish Pensions Agency)', 'https://www.pensionsmyndigheten.se/'],
@@ -258,10 +264,17 @@ export function WorkAndMoneyClient() {
         badgeIcon={<BriefcaseBusiness size={15} />}
         badgeText="Topic Guide · Work & Money"
         title="Work & Money in Sweden"
-        description="Your complete awareness guide to Swedish banking, BankID, Swish, taxes, investing, payslips, unions, A-kassa, pensions, and employment contracts."
+        description="Your complete awareness guide to Swedish banking, BankID, SverigeID, Swish, taxes, investing, payslips, unions, A-kassa, pensions, and employment contracts."
       />
 
       <main className="max-w-6xl mx-auto px-5 py-14 space-y-6">
+        <Link
+          href="/"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-blue-700 hover:underline"
+        >
+          <ArrowLeft size={16} /> Back to home
+        </Link>
+
         <CollapsibleSection
           eyebrow="Banking basics"
           title="1. Banks in Sweden: Where to Open Your Account"
@@ -311,13 +324,13 @@ export function WorkAndMoneyClient() {
 
         <CollapsibleSection
           eyebrow="Digital identity"
-          title="2. BankID, Freja eID & Your Card Reader (Bankdosa)"
-          summary="Your digital passport in Sweden and why you must keep your physical token safe."
+          title="2. BankID, SverigeID, Freja eID & Your Card Reader (Bankdosa)"
+          summary="Your digital passport in Sweden, 2026 state e-ID updates, and physical recovery tokens."
         >
           <div className="grid lg:grid-cols-2 gap-6">
             <div className="rounded-2xl border border-slate-200 p-6 space-y-4">
               <div className="flex items-center gap-2 font-bold text-slate-900 text-lg">
-                <Smartphone size={20} className="text-blue-700" /> BankID: The Key to Everything
+                <Smartphone size={20} className="text-blue-700" /> BankID &amp; SverigeID
               </div>
               <p className="text-sm text-slate-600 leading-relaxed">
                 Issued by your Swedish bank, BankID is an electronic ID app used to prove who you are online for almost everything:
@@ -336,6 +349,12 @@ export function WorkAndMoneyClient() {
                   </li>
                 ))}
               </ul>
+              <div className="rounded-xl bg-blue-50 border border-blue-200 p-4 text-xs text-slate-700 space-y-1">
+                <div className="font-bold text-blue-950">2026 Update — SverigeID</div>
+                <p>
+                  Polisen launched <strong>SverigeID</strong> on 1 December 2026 as a Level 4 state e-ID tied to a physical ID card (for Police <em>Mina sidor</em> initially, with more agencies expanding in 2027). It complements rather than replaces BankID for banking and Swish.
+                </p>
+              </div>
               <div className="rounded-xl bg-slate-50 border border-slate-200 p-4 text-xs text-slate-600">
                 <strong className="text-slate-900">No BankID yet?</strong> <strong>Freja eID+</strong> is a government-approved digital ID you can get using a passport and an in-person check at participating agents (like ATG stores).
               </div>
@@ -409,7 +428,7 @@ export function WorkAndMoneyClient() {
         <CollapsibleSection
           eyebrow="Transfers & wealth"
           title="4. International Transfers & Investing (ISK)"
-          summary="Wise, Remitly, Avanza, Nordnet, and the 2026 SEK 300,000 ISK tax-free limit."
+          summary="Wise, Remitly, Avanza, Nordnet, and the SEK 300,000 ISK tax-free limit."
         >
           <div className="space-y-6">
             <div className="grid lg:grid-cols-2 gap-6">
@@ -426,15 +445,15 @@ export function WorkAndMoneyClient() {
 
               <div className="rounded-2xl border border-slate-200 p-6 space-y-4">
                 <h3 className="font-bold text-slate-900 flex items-center gap-2">
-                  <TrendingUp size={18} className="text-blue-700" /> Investing &amp; ISK (2026 Rules)
+                  <TrendingUp size={18} className="text-blue-700" /> Investing &amp; ISK (2026–2027 Rules)
                 </h3>
                 <p className="text-sm text-slate-600 leading-relaxed">
                   Popular platforms include <strong>Avanza</strong>, <strong>Nordnet</strong>, automated robo-advisors like <strong>Lysa / Opti</strong>, and your regular bank.
                 </p>
                 <div className="rounded-xl bg-[#edf4fb] border border-blue-100 p-4 text-xs text-slate-700 space-y-1.5">
-                  <div className="font-bold text-blue-900">ISK (Investeringssparkonto) — 2026 Update</div>
+                  <div className="font-bold text-blue-900">ISK (Investeringssparkonto) — Skatteverket Rules</div>
                   <p>
-                    No need to calculate capital gains per trade—tax is handled automatically on your annual return. For the <strong>2026 income year</strong>, the first <strong>SEK 300,000</strong> in combined ISK/KF/PEPP savings per person is tax-free; capital above that is taxed at <strong>1.065%</strong> (rising to <strong>1.164%</strong> in 2027). <em>(U.S. citizens should verify PFIC rules before opening an ISK.)</em>
+                    Tax is handled automatically on your annual return. The first <strong>SEK 300,000</strong> in combined ISK/KF/PEPP savings per person is tax-free; capital above that has an effective tax of <strong>1.065%</strong> for income year 2026 and <strong>1.164%</strong> for income year 2027. <em>(U.S. citizens should verify PFIC rules before opening an ISK.)</em>
                   </p>
                 </div>
               </div>
@@ -490,7 +509,7 @@ export function WorkAndMoneyClient() {
         <CollapsibleSection
           eyebrow="Safety net"
           title="6. Unions (Facket), A-kassa & Pensions"
-          summary="Updated income-based A-kassa rules (2025/2026), interactive estimator, and pensions."
+          summary="Updated income-based A-kassa rules, interactive estimator, and pensions."
         >
           <div className="space-y-6">
             <div className="grid lg:grid-cols-2 gap-6">
@@ -500,7 +519,7 @@ export function WorkAndMoneyClient() {
                   <strong>Facket</strong> (e.g., Unionen, Sveriges Ingenjörer, Kommunal) negotiates <em>kollektivavtal</em>, offers legal advice, and often includes income insurance (<em>inkomstförsäkring</em>).
                 </p>
                 <div className="rounded-xl bg-[#edf4fb] border border-blue-100 p-4 text-xs text-slate-700 space-y-2">
-                  <div className="font-bold text-blue-900">A-kassa Rules (effective Oct 2025 / 2026)</div>
+                  <div className="font-bold text-blue-900">A-kassa Rules (2025 / 2026)</div>
                   <ul className="space-y-1.5 list-disc list-inside">
                     <li><strong>Main income rule:</strong> At least <strong>SEK 120,000</strong> earned in the past 12 months, including at least <strong>SEK 11,000/month</strong> in 4+ months (gives 100, 200, or 300 benefit days).</li>
                     <li><strong>Alternative rule:</strong> 4 consecutive months at SEK 11,000+ gives 66 benefit days.</li>
@@ -576,16 +595,63 @@ export function WorkAndMoneyClient() {
 
         <CollapsibleSection
           eyebrow="Protections & action plan"
-          title="8. Insurance, Scam Awareness & Setup Checklist"
-          summary="Hemförsäkring, BankID fraud rules, and your Work & Money checklist."
+          title="8. Insurance, Scam Awareness, Checklist & Sources"
+          summary="Hemförsäkring, BankID fraud rules, setup checklist, and official links."
         >
           <div className="grid lg:grid-cols-5 gap-8 items-start">
-            <div className="lg:col-span-3">
+            <div className="lg:col-span-3 space-y-6">
               <ProgressChecklist
                 heading="Work & Money setup checklist"
                 subtitle="Tick off each step as you get established in Sweden."
                 items={setupChecklist}
               />
+
+              <div className="rounded-3xl border border-slate-200 bg-white p-6 space-y-4">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <h3 className="font-bold text-slate-900 text-base">Official Sources &amp; Tools</h3>
+                  <label className="relative block sm:w-64">
+                    <Search
+                      size={15}
+                      className="text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"
+                    />
+                    <input
+                      type="search"
+                      value={sourceQuery}
+                      onChange={(e) => setSourceQuery(e.target.value)}
+                      placeholder="Filter sources..."
+                      aria-label="Filter official sources"
+                      className="w-full rounded-full border border-slate-200 bg-slate-50 pl-9 pr-3.5 py-1.5 text-xs text-slate-900 focus:border-blue-500 focus:bg-white focus:outline-none"
+                    />
+                  </label>
+                </div>
+
+                <div className="space-y-4">
+                  {filteredSources.map((group) => (
+                    <div key={group.group} className="space-y-1.5">
+                      <div className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                        {group.group}
+                      </div>
+                      <ul className="space-y-1.5 text-xs">
+                        {group.links.map(([label, href]) => (
+                          <li key={href}>
+                            <a
+                              href={href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1.5 text-blue-700 hover:underline"
+                            >
+                              {label} <ExternalLink size={12} />
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                  {filteredSources.length === 0 && (
+                    <p className="text-xs text-slate-500">No sources match &ldquo;{sourceQuery}&rdquo;.</p>
+                  )}
+                </div>
+              </div>
             </div>
 
             <div className="lg:col-span-2 space-y-5">
@@ -605,56 +671,15 @@ export function WorkAndMoneyClient() {
                   <ShieldCheck size={17} className="text-blue-700" /> Home Insurance (Hemförsäkring)
                 </div>
                 <p className="text-xs text-slate-600 leading-relaxed">
-                  Covers theft, fire, water damage, liability, legal protection, and basic travel (~45 days). Add <em>bostadsrättstillägg</em> if you own an apartment.
+                  Covers theft, fire, water damage, liability, legal protection, and basic travel protection. Activate it before move-in day so your apartment and belongings are covered from hour one.
                 </p>
               </div>
             </div>
           </div>
         </CollapsibleSection>
-
-        <CollapsibleSection
-          eyebrow="Quick reference"
-          title="9. Official Sources & Helpful Links"
-          summary="Filter verified Swedish banking, tax, pension, and labor resources."
-        >
-          <div className="flex justify-end mb-5">
-            <div className="relative w-full sm:w-64">
-              <Search size={17} className="absolute left-3.5 top-3 text-slate-400" />
-              <input
-                value={sourceQuery}
-                onChange={(e) => setSourceQuery(e.target.value)}
-                placeholder="Filter sources..."
-                aria-label="Filter official sources"
-                className="pl-10 pr-4 py-2.5 border border-slate-300 rounded-xl text-sm outline-none focus:ring-2 focus:ring-blue-300 w-full"
-              />
-            </div>
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-6">
-            {filteredSources.map((section) => (
-              <div key={section.group} className="rounded-2xl border border-slate-200 p-5 space-y-3">
-                <h3 className="font-bold text-slate-900 text-sm">{section.group}</h3>
-                <ul className="space-y-2">
-                  {section.links.map(([label, url]) => (
-                    <li key={label}>
-                      <a
-                        href={url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-sm text-blue-700 hover:underline"
-                      >
-                        {label} <ExternalLink size={13} />
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </CollapsibleSection>
       </main>
 
-      <TopicPageFooter />
+      <TopicPageFooter variant="subpage" />
     </div>
   );
 }

@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import {
   ArrowRight,
+  ArrowLeft,
   Compass,
   ExternalLink,
   FileText,
@@ -142,6 +143,12 @@ export function BeforeYouMoveClient() {
       />
 
       <main className="max-w-6xl mx-auto px-5 py-14 space-y-6">
+      <Link
+          href="/"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-blue-700 hover:underline"
+        >
+          <ArrowLeft size={16} /> Back to home
+        </Link>
         {/* 1. Open by default */}
         <CollapsibleSection
           eyebrow="Tailor your checklist"

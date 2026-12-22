@@ -1,8 +1,10 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import {
   AlertTriangle,
+  ArrowLeft,
   Baby,
   ExternalLink,
   FileCheck2,
@@ -182,7 +184,14 @@ export function HealthcareClient() {
         description="How to navigate 1177, your local vårdcentral, emergency care, prescriptions, dental care, child clinics, and Sweden’s 2026 high-cost protection caps."
       />
 
-      <main className="max-w-6xl mx-auto px-5 py-14 space-y-6">
+      <main className="max-w-6xl mx-auto px-5 py-10 space-y-6">
+        <Link
+          href="/"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-blue-700 hover:underline"
+        >
+          <ArrowLeft size={16} /> Back to home
+        </Link>
+
         <CollapsibleSection
           eyebrow="Where to go"
           title="1. Vårdcentral, 1177 & Emergency Care"

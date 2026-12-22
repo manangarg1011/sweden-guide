@@ -1,4 +1,5 @@
-import { CalendarCheck } from 'lucide-react';
+import Link from 'next/link';
+import { ArrowLeft, CalendarCheck } from 'lucide-react';
 import { createTopicMetadata } from '@/lib/seo';
 import SiteHeader from '@/components/SiteHeader';
 import TopicHero from '@/components/TopicHero';
@@ -25,7 +26,14 @@ export default function First30DaysPage() {
         description="A practical, step-by-step guide for newcomers moving anywhere in Sweden. You have landed, the bags are in the hallway, and almost everything comes down to one simple chain of steps."
       />
 
-      <main className="max-w-6xl mx-auto px-5 py-14">
+      <main className="max-w-6xl mx-auto px-5 py-10 space-y-6">
+        <Link
+          href="/"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-blue-700 hover:underline"
+        >
+          <ArrowLeft size={16} /> Back to home
+        </Link>
+
         <First30DaysSection showFullGuideLink={false} />
       </main>
 
