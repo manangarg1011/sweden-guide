@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft, UtensilsCrossed } from 'lucide-react';
 import SiteHeader from '@/components/SiteHeader';
-import TopicHero from '@/components/TopicHero';
+import TopicHero, { type TopicBreadcrumbItem } from '@/components/TopicHero';
 import { TopicPageFooter } from '@/components/TopicPageFooter';
 import EditorialThumbnailCard from '@/components/EditorialThumbnailCard';
 import { getArticlesByChannel, type EditorialArticle } from '@/data/editorial';
@@ -24,6 +24,11 @@ export const metadata: Metadata = {
   },
 };
 
+const breadcrumbs: TopicBreadcrumbItem[] = [
+  { label: 'Home', href: '/' },
+  { label: 'The Swedish Foodie' },
+];
+
 export default function SwedishFoodiePage() {
   const articles: EditorialArticle[] = getArticlesByChannel('swedish-foodie');
 
@@ -33,6 +38,7 @@ export default function SwedishFoodiePage() {
 
       <TopicHero
         breadcrumbLabel="The Swedish Foodie"
+        breadcrumbs={breadcrumbs}
         badgeIcon={<UtensilsCrossed size={15} />}
         badgeText="Editorial · The Swedish Foodie"
         title="The Swedish Foodie"
@@ -47,9 +53,6 @@ export default function SwedishFoodiePage() {
           >
             <ArrowLeft size={16} /> Back to home
           </Link>
-          <span className="text-xs font-medium text-slate-500">
-            {articles.length} articles · Sponsored/affiliate items are clearly labeled
-          </span>
         </div>
 
         <section aria-label="The Swedish Foodie articles" className="space-y-5">

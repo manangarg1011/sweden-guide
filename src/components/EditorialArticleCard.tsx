@@ -11,15 +11,12 @@ export function EditorialArticleCard({
   article,
   layout = 'row',
 }: EditorialArticleCardProps) {
-  const isSponsored = article.sponsor.disclosure !== 'editorial';
   const href = `/editorial/${article.channel}/${article.slug}`;
 
   return (
     <article
       className={`group bg-white rounded-2xl border overflow-hidden transition hover:shadow-lg ${
-        isSponsored
-          ? 'border-amber-300/90 ring-1 ring-amber-200/60'
-          : 'border-slate-200 hover:border-blue-300'
+        'border-slate-200 hover:border-blue-300'
       } ${layout === 'row' ? 'grid md:grid-cols-12 gap-0' : 'flex flex-col'}`}
     >
       <Link
@@ -36,12 +33,6 @@ export function EditorialArticleCard({
         <span className="absolute top-3 left-3 rounded-md bg-[#0b376c]/95 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
           {article.category}
         </span>
-        {isSponsored && (
-          <span className="absolute top-3 right-3 inline-flex items-center gap-1 rounded-md bg-[#f7ce55] px-2 py-1 text-[11px] font-bold text-slate-950">
-            <Sparkles size={12} />
-            {article.sponsor.disclosure === 'affiliate' ? 'Affiliate' : 'Partner'}
-          </span>
-        )}
       </Link>
 
       <div
@@ -55,11 +46,6 @@ export function EditorialArticleCard({
             <span className="inline-flex items-center gap-1">
               <Clock size={13} /> {article.readTime}
             </span>
-            {isSponsored && article.sponsor.partnerName && (
-              <span className="text-amber-800 font-medium">
-                Context: {article.sponsor.partnerName}
-              </span>
-            )}
           </div>
 
           <Link href={href}>
@@ -80,17 +66,6 @@ export function EditorialArticleCard({
           >
             Read article <ArrowRight size={14} />
           </Link>
-
-          {isSponsored && article.sponsor.ctaHref && article.sponsor.ctaLabel && (
-            <a
-              href={article.sponsor.ctaHref}
-              target="_blank"
-              rel={article.sponsor.rel ?? 'sponsored noopener noreferrer'}
-              className="text-xs font-semibold text-blue-700 hover:underline"
-            >
-              {article.sponsor.ctaLabel} ↗
-            </a>
-          )}
         </div>
       </div>
     </article>

@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, BookOpen, Clock, ExternalLink, Sparkles, UtensilsCrossed } from 'lucide-react';
+import { ArrowLeft, BookOpen, Clock, Sparkles, UtensilsCrossed } from 'lucide-react';
 import SiteHeader from '@/components/SiteHeader';
-import TopicHero from '@/components/TopicHero';
+import TopicHero, { type TopicBreadcrumbItem } from '@/components/TopicHero';
 import { TopicPageFooter } from '@/components/TopicPageFooter';
 import {
   EDITORIAL_ARTICLES,
@@ -99,13 +99,24 @@ export default async function EditorialChannelArticlePage({ params }: ChannelArt
 
   const channelLabel = CHANNEL_META[channel].label;
   const related = getArticlesByChannel(channel).filter((a) => a.slug !== article.slug);
+  const cleanCaption =
+    article.imageCaption && !article.imageCaption.startsWith('Placeholder:')
+      ? article.imageCaption
+      : undefined;
+
+      const breadcrumbs: TopicBreadcrumbItem[] = [
+        { label: 'Home', href: '/' },
+        { label: channelLabel, href: `/editorial/${channel}` },
+        { label: article.title },
+      ];
 
   return (
     <div className="min-h-screen bg-[#f8fafc] text-slate-900 font-sans">
       <SiteHeader variant="subpage" />
 
       <TopicHero
-        breadcrumbLabel={article.category}
+        breadcrumbLabel={article.title}
+        breadcrumbs={breadcrumbs}
         badgeIcon={getChannelBadgeIcon(channel)}
         badgeText={channelLabel}
         title={article.title}
@@ -134,32 +145,12 @@ export default async function EditorialChannelArticlePage({ params }: ChannelArt
             alt={article.imageAlt}
             className="w-full max-h-[420px] object-cover"
           />
-          <figcaption className="px-5 py-3 text-xs text-slate-500 border-t border-slate-100">
-            {article.imageCaption}
-          </figcaption>
+          {cleanCaption && (
+            <figcaption className="px-5 py-3 text-xs text-slate-500 border-t border-slate-100">
+              {cleanCaption}
+            </figcaption>
+          )}
         </figure>
-
-        {article.sponsor.disclosure !== 'editorial' && article.sponsor.ctaHref && (
-          <aside className="rounded-2xl border border-amber-300 bg-amber-50 p-5 flex flex-wrap items-center justify-between gap-4">
-            <div className="text-xs text-amber-950">
-              <strong className="uppercase tracking-wider">
-                {article.sponsor.disclosure === 'affiliate'
-                  ? 'Affiliate disclosure'
-                  : 'Partner context'}
-                :
-              </strong>{' '}
-              {article.sponsor.partnerName ?? 'Contextual partner'}
-            </div>
-            <a
-              href={article.sponsor.ctaHref}
-              target="_blank"
-              rel={article.sponsor.rel ?? 'sponsored noopener noreferrer'}
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0b376c] hover:underline"
-            >
-              {article.sponsor.ctaLabel ?? 'Visit partner'} <ExternalLink size={13} />
-            </a>
-          </aside>
-        )}
 
         <article className="bg-white rounded-2xl border border-slate-200 p-6 md:p-10 space-y-8">
           {article.sections.map((section) => (

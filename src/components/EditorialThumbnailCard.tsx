@@ -8,7 +8,6 @@ interface EditorialThumbnailCardProps {
 
 export default function EditorialThumbnailCard({ article }: EditorialThumbnailCardProps) {
   const articleHref = `/editorial/${article.channel}/${article.slug}`;
-  const isCommercial = article.sponsor.disclosure !== 'editorial';
 
   return (
     <article className="group bg-white rounded-2xl border border-slate-200 overflow-hidden hover:border-[#1558a6] hover:shadow-lg transition grid md:grid-cols-12">
@@ -24,15 +23,6 @@ export default function EditorialThumbnailCard({ article }: EditorialThumbnailCa
         <span className="absolute top-3 left-3 rounded-md bg-[#0b376c] px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
           {article.category}
         </span>
-        {isCommercial && (
-          <span className="absolute top-3 right-3 inline-flex items-center gap-1 rounded-md bg-[#f7ce55] px-2 py-1 text-[11px] font-bold text-slate-950">
-            <Sparkles size={12} />
-            {article.sponsor.disclosure === 'affiliate' ? 'Affiliate' : 'Partner'}
-          </span>
-        )}
-        <span className="pointer-events-none absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-md bg-white/90 px-2 py-0.5 text-[10px] font-medium text-slate-600">
-          <ImageIcon size={11} /> Thumbnail
-        </span>
       </Link>
 
       <div className="md:col-span-7 p-6 md:p-7 flex flex-col justify-between">
@@ -42,9 +32,6 @@ export default function EditorialThumbnailCard({ article }: EditorialThumbnailCa
             <span className="inline-flex items-center gap-1">
               <Clock size={13} /> {article.readTime}
             </span>
-            {isCommercial && article.sponsor.partnerName && (
-              <span className="text-amber-800 font-semibold">{article.sponsor.partnerName}</span>
-            )}
           </div>
 
           <Link href={articleHref}>
@@ -63,17 +50,6 @@ export default function EditorialThumbnailCard({ article }: EditorialThumbnailCa
           >
             Know more <ArrowRight size={14} />
           </Link>
-
-          {isCommercial && article.sponsor.ctaHref && article.sponsor.ctaLabel && (
-            <a
-              href={article.sponsor.ctaHref}
-              target="_blank"
-              rel={article.sponsor.rel ?? 'sponsored noopener noreferrer'}
-              className="text-xs font-semibold text-blue-700 hover:underline"
-            >
-              {article.sponsor.ctaLabel} ↗
-            </a>
-          )}
         </div>
       </div>
     </article>

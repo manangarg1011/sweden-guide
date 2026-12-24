@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, BookOpen, Sparkles, UtensilsCrossed } from 'lucide-react';
 import SiteHeader from '@/components/SiteHeader';
-import TopicHero from '@/components/TopicHero';
+import TopicHero, { type TopicBreadcrumbItem } from '@/components/TopicHero';
 import { TopicPageFooter } from '@/components/TopicPageFooter';
 import EditorialThumbnailCard from '@/components/EditorialThumbnailCard';
 import {
@@ -76,12 +76,18 @@ export default async function EditorialChannelPage({ params }: ChannelPageProps)
       <BookOpen size={15} />
     );
 
+    const breadcrumbs: TopicBreadcrumbItem[] = [
+      { label: 'Home', href: '/' },
+      { label: info.title },
+    ];
+
   return (
     <div className="min-h-screen bg-[#f8fafc] text-slate-900 font-sans">
       <SiteHeader variant="subpage" />
 
       <TopicHero
         breadcrumbLabel={info.title}
+        breadcrumbs={breadcrumbs}
         badgeIcon={badgeIcon}
         badgeText={`Editorial · ${info.title}`}
         title={info.title}
@@ -97,7 +103,7 @@ export default async function EditorialChannelPage({ params }: ChannelPageProps)
             <ArrowLeft size={16} /> Back to home
           </Link>
           <span className="text-xs font-medium text-slate-500">
-            {articles.length} articles · Sponsored/affiliate items are clearly labeled
+            {articles.length} {articles.length === 1 ? 'article' : 'articles'}
           </span>
         </div>
 

@@ -1,8 +1,14 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 
+export interface TopicBreadcrumbItem {
+  label: string;
+  href?: string;
+}
+
 interface TopicHeroProps {
   breadcrumbLabel: string;
+  breadcrumbs?: TopicBreadcrumbItem[];
   badgeIcon: ReactNode;
   badgeText: string;
   title: string;
@@ -11,24 +17,43 @@ interface TopicHeroProps {
 
 export default function TopicHero({
   breadcrumbLabel,
+  breadcrumbs,
   badgeIcon,
   badgeText,
   title,
   description,
 }: TopicHeroProps) {
+  const trail: TopicBreadcrumbItem[] = breadcrumbs ?? [
+    { label: 'Home', href: '/' },
+    { label: 'Topics', href: '/#topics' },
+    { label: breadcrumbLabel },
+  ];
+
   return (
     <section className="bg-gradient-to-br from-[#0b376c] via-[#1558a6] to-[#2e81b7] text-white">
       <div className="max-w-6xl mx-auto px-5 py-16 md:py-20">
         <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-blue-200 mb-6">
-          <Link href="/" className="hover:text-white">
-            Home
-          </Link>
-          <span>/</span>
-          <Link href="/#topics" className="hover:text-white">
-            Topics
-          </Link>
-          <span>/</span>
-          <span className="text-white font-semibold">{breadcrumbLabel}</span>
+          {trail.map((item, index) => {
+            const isLast = index === trail.length - 1;
+
+            return (
+              <span key={`${item.label}-${index}`} className="inline-flex items-center gap-2">
+                {index > 0 && <span aria-hidden="true">/</span>}
+                {item.href && !isLast ? (
+                  <Link href={item.href} className="hover:text-white">
+                    {item.label}
+                  </Link>
+                ) : (
+                  <span
+                    aria-current={isLast ? 'page' : undefined}
+                    className={isLast ? 'text-white font-semibold' : undefined}
+                  >
+                    {item.label}
+                  </span>
+                )}
+              </span>
+            );
+          })}
         </nav>
 
         <div className="max-w-3xl">

@@ -10,14 +10,6 @@ export interface EditorialSection {
   };
 }
 
-export interface EditorialSponsor {
-  disclosure: 'editorial' | 'affiliate' | 'sponsored';
-  partnerName?: string;
-  ctaLabel?: string;
-  ctaHref?: string;
-  rel?: string;
-}
-
 export interface EditorialArticle {
   slug: string;
   channel: EditorialChannelSlug;
@@ -30,7 +22,6 @@ export interface EditorialArticle {
   publishedAt: string;
   formattedDate: string;
   readTime: string;
-  sponsor: EditorialSponsor;
   sections: EditorialSection[];
 }
 
@@ -41,19 +32,18 @@ export const EDITORIAL_ARTICLES: EditorialArticle[] = [
     category: 'Nutrition & Meals',
     title: 'The Swedish Plate Model (Tallriksmodellen): Everything You Should Know',
     excerpt:
-      'How Livsmedelsverket’s visual meal guide balances vegetables, grains, and protein across activity levels—plus red-meat limits, sauces, and Matcirkeln.',
+      'How this visual meal guide balances vegetables, grains, and protein across activity levels plus red-meat limits, sauces, and Matcirkeln.',
     imageSrc: '/images/editorial/plate-model.jpg',
     imageAlt: 'Balanced Swedish lunch plate showing vegetables, grains, and protein',
-    imageCaption: 'Placeholder: /images/editorial/plate-model.jpg',
+    imageCaption: 'AI Generated illustrative image',
     publishedAt: '2026-12-20',
-    formattedDate: 'December 20, 2026',
+    formattedDate: 'December 24, 2026',
     readTime: '6 min read',
-    sponsor: { disclosure: 'editorial' },
     sections: [
       {
-        heading: '1. The Three Official Versions of Tallriksmodellen',
+        heading: '1. The Three Versions of Tallriksmodellen',
         paragraphs: [
-          'Originally introduced in 1976 by nutritionist Britt-Marie Andersson as mattallrik and later adopted by Livsmedelsverket, Tallriksmodellen shows proportions for a balanced meal rather than weighing grams.',
+          'Originally introduced in 1976 by nutritionist Britt-Marie Andersson as mattallrik, Tallriksmodellen shows proportions for a balanced meal rather than weighing grams.',
         ],
         bullets: [
           'Regular physical activity: vegetables/root crops and starches/grains are roughly equal, while protein is the smallest slice (and very active people can expand the carb/grain portion).',
@@ -86,20 +76,13 @@ export const EDITORIAL_ARTICLES: EditorialArticle[] = [
     category: 'Pantry Staples',
     title: 'Pasta, Rice & Grains in Sweden: Fullkorn, Bönpasta & Nordic Alternatives',
     excerpt:
-      'Compare dry-weight fiber, protein, and blood-sugar impact across vit pasta, fullkornspasta, linspasta, havreris, and matvete—plus sauce traps.',
+      'Compare dry-weight fiber, protein, and blood-sugar impact across vit pasta, fullkornspasta, linspasta, havreris, and matvete plus sauce traps.',
     imageSrc: '/images/editorial/pasta-rice-grains.jpg',
     imageAlt: 'Wholegrain pasta, legumes, and Nordic grains arranged for meal prep',
-    imageCaption: 'Placeholder: /images/editorial/pasta-rice-grains.jpg',
+    imageCaption: 'AI Generated illustrative image',
     publishedAt: '2026-12-18',
-    formattedDate: 'December 18, 2026',
+    formattedDate: 'December 24, 2026',
     readTime: '7 min read',
-    sponsor: {
-      disclosure: 'affiliate',
-      partnerName: 'Nordic Pantry Partners',
-      ctaLabel: 'Official food guidance',
-      ctaHref: 'https://www.livsmedelsverket.se/',
-      rel: 'sponsored noopener noreferrer',
-    },
     sections: [
       {
         heading: '1. Side-by-Side Comparison (Per 100 g Dry)',
@@ -137,19 +120,18 @@ export const EDITORIAL_ARTICLES: EditorialArticle[] = [
     category: 'Labels',
     title: 'What Does the Green Keyhole Symbol (Nyckelhålet) on Swedish Bread Mean?',
     excerpt:
-      'How to spot healthier loaves, knäckebröd, and wraps in ICA, Coop, Hemköp, or Willys—and what Nyckelhålet does not guarantee.',
+      'How to spot healthier loaves, knäckebröd, and wraps in ICA, Coop, Hemköp, or Willys and what Nyckelhålet does not guarantee.',
     imageSrc: '/images/editorial/keyhole-food.jpg',
     imageAlt: 'Sliced Swedish rye bread and crispbread on a wooden board',
-    imageCaption: 'Placeholder: /images/editorial/keyhole-food.jpg',
+    imageCaption: 'AI Generated illustrative image',
     publishedAt: '2026-12-16',
-    formattedDate: 'December 16, 2026',
+    formattedDate: 'December 24, 2026',
     readTime: '4 min read',
-    sponsor: { disclosure: 'editorial' },
     sections: [
       {
         heading: 'What Is the Keyhole Symbol?',
         paragraphs: [
-          'Introduced by Livsmedelsverket in 1989, Nyckelhålet is an official, government-backed nutrition label comparing foods within the same category—not bread against vegetables.',
+          'Introduced in 1989, Nyckelhålet is a nutrition label comparing foods within the same category—not bread against vegetables.',
         ],
         bullets: [
           'More whole grains and dietary fiber than standard equivalents.',
@@ -169,17 +151,10 @@ export const EDITORIAL_ARTICLES: EditorialArticle[] = [
       'Decode milk fat tiers, Vitamin D fortification, filmjölk vs. yoghurt cultures, kvarg tubs, and laktosfri vs. mjölkfri labels.',
     imageSrc: '/images/editorial/decoding-dairy.jpg',
     imageAlt: 'Swedish milk cartons, filmjölk, and kvarg bowls on a breakfast table',
-    imageCaption: 'Placeholder: /images/editorial/decoding-dairy.jpg',
+    imageCaption: 'AI Generated illustrative image',
     publishedAt: '2026-12-14',
-    formattedDate: 'December 14, 2026',
+    formattedDate: 'December 24, 2026',
     readTime: '7 min read',
-    sponsor: {
-      disclosure: 'sponsored',
-      partnerName: 'Contextual Dairy Guide',
-      ctaLabel: 'Livsmedelsverket guidance',
-      ctaHref: 'https://www.livsmedelsverket.se/',
-      rel: 'sponsored noopener noreferrer',
-    },
     sections: [
       {
         heading: '1. Swedish Milk Tiers & Lantmjölk',
@@ -213,17 +188,10 @@ export const EDITORIAL_ARTICLES: EditorialArticle[] = [
       'Color-coded wrappers, saturated vs. unsaturated fats, cold-pressed vs. refined rapsolja, and shelf-edge kr/kg comparisons.',
     imageSrc: '/images/editorial/butter-spreads-oils.jpg',
     imageAlt: 'Butter blocks, spread tubs, and rapeseed oil bottle in a Swedish kitchen',
-    imageCaption: 'Placeholder: /images/editorial/butter-spreads-oils.jpg',
+    imageCaption: 'AI Generated illustrative image',
     publishedAt: '2026-12-12',
-    formattedDate: 'December 12, 2026',
+    formattedDate: 'December 24, 2026',
     readTime: '6 min read',
-    sponsor: {
-      disclosure: 'affiliate',
-      partnerName: 'Kitchen Essentials',
-      ctaLabel: 'Livsmedelsverket guidance',
-      ctaHref: 'https://www.livsmedelsverket.se/',
-      rel: 'sponsored noopener noreferrer',
-    },
     sections: [
       {
         heading: '1. The Big Four in Sweden',
@@ -254,11 +222,21 @@ export function getArticlesByChannel(channel: EditorialChannelSlug): EditorialAr
   return EDITORIAL_ARTICLES.filter((article) => article.channel === channel);
 }
 
+function normalizeSlug(value: string): string {
+  try {
+    return decodeURIComponent(value).normalize('NFC');
+  } catch {
+    return value.normalize('NFC');
+  }
+}
+
 export function getArticleBySlug(
   channel: EditorialChannelSlug,
   slug: string
 ): EditorialArticle | undefined {
+  const target = normalizeSlug(slug);
   return EDITORIAL_ARTICLES.find(
-    (article) => article.channel === channel && article.slug === slug
+    (article) =>
+      article.channel === channel && normalizeSlug(article.slug) === target
   );
 }
