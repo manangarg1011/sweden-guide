@@ -2,16 +2,34 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { Search, LogIn, Menu, X } from 'lucide-react';
+import { usePathname } from 'next/navigation';
+import { Search, LogIn, Menu, X, UtensilsCrossed, Sparkles } from 'lucide-react';
 
 interface SiteHeaderProps {
   /** 'home' uses anchor links (#topics, etc.); 'subpage' routes back to /#... */
   variant?: 'home' | 'subpage';
   /** Enable when Search and Log in buttons are ready to wire up */
   showActions?: boolean;
+  /** Hide the secondary editorial bar if a specific route opts out */
+  showEditorialBar?: boolean;
   onOpenSearch?: () => void;
   onLoginClick?: () => void;
 }
+
+const EDITORIAL_CHANNELS = [
+  {
+    slug: 'swedish-foodie',
+    label: 'The Swedish Foodie',
+    href: '/editorial/swedish-foodie',
+    icon: UtensilsCrossed,
+  },
+  {
+    slug: 'oh-thats-swedish',
+    label: "Oh, That's Swedish!",
+    href: '/editorial/oh-thats-swedish',
+    icon: Sparkles,
+  },
+] as const;
 
 function BrandLogo() {
   return (
@@ -29,16 +47,18 @@ function BrandLogo() {
 export default function SiteHeader({
   variant = 'subpage',
   showActions = false,
+  showEditorialBar = true,
   onOpenSearch,
   onLoginClick,
 }: SiteHeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const pathname = usePathname();
 
   const prefix = variant === 'home' ? '' : '/';
   const navItems: [string, string][] = [
     ['All Topics', `${prefix}#topics`],
     ['First Steps', `${prefix}#first-steps`],
-    ['Tools & Guides', `${prefix}#guides`],
+    ['Deep-dive guides', `${prefix}#guides`],
     ['About', `${prefix}#about`],
   ];
 
@@ -48,7 +68,8 @@ export default function SiteHeader({
   };
 
   return (
-    <header className="bg-white border-b border-slate-100 sticky top-0 z-20">
+    <header className="bg-white border-b border-slate-200 sticky top-0 z-30">
+      {/* Primary Navigation Row */}
       <div className="max-w-6xl mx-auto px-5 h-20 sm:h-24 flex items-center justify-between gap-4">
         <button
           type="button"
@@ -101,6 +122,46 @@ export default function SiteHeader({
         </button>
       </div>
 
+      {/* Secondary Editorial Strip */}
+      {showEditorialBar && (
+        <div className="bg-[#f8fafc] border-t border-slate-100">
+          <nav
+            aria-label="Editorials"
+            className="max-w-6xl mx-auto px-5 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar"
+          >
+            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mr-1 shrink-0">
+              Editorials
+            </span>
+
+            {EDITORIAL_CHANNELS.map((channel) => {
+              const isActive =
+                pathname === channel.href || pathname.startsWith(`${channel.href}/`);
+              const Icon = channel.icon;
+
+              return (
+                <Link
+                  key={channel.slug}
+                  href={channel.href}
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs sm:text-sm font-semibold whitespace-nowrap transition ${
+                    isActive
+                      ? 'bg-[#0b376c] text-white shadow-sm'
+                      : 'bg-white text-slate-700 border border-slate-200 hover:border-[#1558a6] hover:text-[#0b376c]'
+                  }`}
+                >
+                  <Icon
+                    size={14}
+                    className={isActive ? 'text-[#f7ce55]' : 'text-[#1558a6]'}
+                  />
+                  <span>{channel.label}</span>
+                </Link>
+              );
+            })}
+          </nav>
+        </div>
+      )}
+
+      {/* Mobile Menu */}
       {menuOpen && (
         <nav
           aria-label="Mobile navigation"
@@ -111,6 +172,35 @@ export default function SiteHeader({
               {label}
             </a>
           ))}
+
+          {showEditorialBar && (
+            <div className="pt-2 border-t border-slate-100 flex flex-col gap-2">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                Editorials
+              </span>
+              {EDITORIAL_CHANNELS.map((channel) => {
+                const isActive =
+                  pathname === channel.href || pathname.startsWith(`${channel.href}/`);
+                const Icon = channel.icon;
+                return (
+                  <Link
+                    key={channel.slug}
+                    href={channel.href}
+                    onClick={() => setMenuOpen(false)}
+                    className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-sm font-semibold ${
+                      isActive
+                        ? 'bg-[#0b376c] text-white'
+                        : 'bg-[#f8fafc] text-slate-800 border border-slate-200'
+                    }`}
+                  >
+                    <Icon size={15} className={isActive ? 'text-[#f7ce55]' : 'text-[#1558a6]'} />
+                    <span>{channel.label}</span>
+                  </Link>
+                );
+              })}
+            </div>
+          )}
+
           {showActions && (
             <div className="flex items-center gap-2.5 pt-2 border-t border-slate-100">
               <button
@@ -137,6 +227,7 @@ export default function SiteHeader({
               </button>
             </div>
           )}
+
           <Link
             href="/topics/before-you-move"
             onClick={() => setMenuOpen(false)}

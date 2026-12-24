@@ -3,10 +3,10 @@ import type { Metadata } from 'next';
 export const SITE_URL = 'https://nowyouknow.se';
 
 export interface TopicSeoInput {
-  title: string;
-  description: string;
-  path: `/topics/${string}`;
-}
+    title: string;
+    description: string;
+    path: `/${string}`;
+  }
 
 export function createTopicMetadata({
   title,

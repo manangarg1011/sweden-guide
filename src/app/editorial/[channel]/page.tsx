@@ -1,0 +1,120 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { ArrowLeft, BookOpen, Sparkles, UtensilsCrossed } from 'lucide-react';
+import SiteHeader from '@/components/SiteHeader';
+import TopicHero from '@/components/TopicHero';
+import { TopicPageFooter } from '@/components/TopicPageFooter';
+import EditorialThumbnailCard from '@/components/EditorialThumbnailCard';
+import {
+  getArticlesByChannel,
+  type EditorialArticle,
+  type EditorialChannelSlug,
+} from '@/data/editorial';
+
+interface ChannelPageProps {
+  params: Promise<{ channel: string }>;
+}
+
+const CHANNEL_INFO: Record<EditorialChannelSlug, { title: string; description: string }> = {
+  'swedish-foodie': {
+    title: 'The Swedish Foodie',
+    description:
+      'Practical supermarket and meal guides for newcomers—from Tallriksmodellen and Nyckelhålet labels to dairy, grains, and cooking fats.',
+  },
+  'oh-thats-swedish': {
+    title: "Oh, That's Swedish!",
+    description: 'Cultural habits, everyday quirks, and local life notes across Sweden.',
+  },
+};
+
+function isChannel(value: string): value is EditorialChannelSlug {
+  return value === 'swedish-foodie' || value === 'oh-thats-swedish';
+}
+
+export function generateStaticParams() {
+  return [{ channel: 'swedish-foodie' }, { channel: 'oh-thats-swedish' }];
+}
+
+export async function generateMetadata({ params }: ChannelPageProps): Promise<Metadata> {
+  const { channel } = await params;
+  const path = `/editorial/${channel}`;
+  if (!isChannel(channel)) {
+    return {
+      title: 'Editorial Channel Not Found',
+      alternates: { canonical: path },
+    };
+  }
+  const info = CHANNEL_INFO[channel];
+  return {
+    title: `${info.title} — Editorials`,
+    description: info.description,
+    alternates: { canonical: path },
+    openGraph: {
+      title: info.title,
+      description: info.description,
+      url: path,
+      type: 'website',
+    },
+  };
+}
+
+export default async function EditorialChannelPage({ params }: ChannelPageProps) {
+  const { channel } = await params;
+  if (!isChannel(channel)) notFound();
+
+  const info = CHANNEL_INFO[channel];
+  const rawArticles = getArticlesByChannel(channel);
+  const articles: EditorialArticle[] = Array.isArray(rawArticles) ? rawArticles : [];
+
+  const badgeIcon =
+    channel === 'swedish-foodie' ? (
+      <UtensilsCrossed size={15} />
+    ) : channel === 'oh-thats-swedish' ? (
+      <Sparkles size={15} />
+    ) : (
+      <BookOpen size={15} />
+    );
+
+  return (
+    <div className="min-h-screen bg-[#f8fafc] text-slate-900 font-sans">
+      <SiteHeader variant="subpage" />
+
+      <TopicHero
+        breadcrumbLabel={info.title}
+        badgeIcon={badgeIcon}
+        badgeText={`Editorial · ${info.title}`}
+        title={info.title}
+        description={info.description}
+      />
+
+      <main className="max-w-6xl mx-auto px-5 py-12 space-y-6">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-blue-700 hover:underline"
+          >
+            <ArrowLeft size={16} /> Back to home
+          </Link>
+          <span className="text-xs font-medium text-slate-500">
+            {articles.length} articles · Sponsored/affiliate items are clearly labeled
+          </span>
+        </div>
+
+        {articles.length === 0 ? (
+          <div className="rounded-2xl border border-slate-200 bg-white p-8 text-sm text-slate-600">
+            No articles published in {info.title} yet.
+          </div>
+        ) : (
+          <section aria-label={`${info.title} articles`} className="space-y-5">
+            {articles.map((article: EditorialArticle) => (
+              <EditorialThumbnailCard key={article.slug} article={article} />
+            ))}
+          </section>
+        )}
+      </main>
+
+      <TopicPageFooter variant="subpage" />
+    </div>
+  );
+}

@@ -13,22 +13,23 @@ import {
   ShieldCheck,
   Clock,
   CalendarCheck,
+  Users,
 } from 'lucide-react';
 import SiteHeader from '@/components/SiteHeader';
 import StatusBadge, { type StatusVariant } from '@/components/StatusBadge';
 import { TopicPageFooter } from '@/components/TopicPageFooter';
 
 export const metadata: Metadata = {
-  title: 'Nowyouknow — Moving & Living in Sweden (2026 Guide)',
+  title: 'Nowyouknow — Moving & Living in Sweden (2026–2027 Guide)',
   description:
-    'Practical 2026 guides and tools for permits, housing, first 30 days, healthcare, and work & money in Sweden.',
+    'Practical 2026–2027 guides and tools for permits, housing, first 30 days, healthcare, family, education, and work & money in Sweden.',
   alternates: {
     canonical: '/',
   },
   openGraph: {
-    title: 'Nowyouknow — Moving & Living in Sweden (2026 Guide)',
+    title: 'Nowyouknow — Moving & Living in Sweden (2026–2027 Guide)',
     description:
-      'Practical 2026 guides and tools for permits, housing, first 30 days, healthcare, and work & money in Sweden.',
+      'Practical 2026–2027 guides and tools for permits, housing, first 30 days, healthcare, family, education, and work & money in Sweden.',
     url: '/',
   },
 };
@@ -67,12 +68,20 @@ const topics = [
     status: 'available' as StatusVariant,
   },
   {
-    title: 'Family & education',
-    desc: 'Preschool, schools and family life.',
-    icon: GraduationCap,
+    title: 'Family',
+    desc: 'Parental leave, child allowances and family life.',
+    icon: Users,
     color: 'bg-purple-50 text-purple-700',
-    href: '#guides',
-    status: 'coming-soon' as StatusVariant,
+    href: '/topics/family',
+    status: 'available' as StatusVariant,
+  },
+  {
+    title: 'Education',
+    desc: 'Preschool (förskola), schools, SFI, CSN and universities.',
+    icon: GraduationCap,
+    color: 'bg-indigo-50 text-indigo-700',
+    href: '/topics/education',
+    status: 'available' as StatusVariant,
   },
   {
     title: 'Laws & rights',
@@ -123,7 +132,7 @@ const guides = [
   {
     category: 'Money & taxes',
     title: 'Taxes, ISK & A-kassa basics',
-    desc: 'A plain-English overview of 2026 tax thresholds, ISK rules, and unemployment cover.',
+    desc: 'A plain-English overview of 2026–2027 tax thresholds, ISK rules, and unemployment cover.',
     time: '6 min read',
     status: 'coming-soon' as StatusVariant,
     href: null,
@@ -234,11 +243,11 @@ export default function HomePage() {
                 Everything you need, organized simply.
               </h2>
               <p className="text-slate-600 mt-3 max-w-2xl">
-                We are publishing topic guides step by step. Start with <strong>Before you move</strong> today while the remaining sections are being prepared.
+                We are publishing topic guides step by step. Start with <strong>Before you move</strong> today while the final section is being prepared.
               </p>
             </div>
             <span className="inline-flex items-center gap-2 self-start md:self-auto text-xs font-semibold text-slate-600 bg-white border border-slate-200 rounded-full px-3.5 py-2">
-              <Clock size={14} className="text-amber-600" /> 4 of 6 topics live · 2 in progress
+              <Clock size={14} className="text-amber-600" /> 6 of 7 topics live · 1 in progress
             </span>
           </div>
 

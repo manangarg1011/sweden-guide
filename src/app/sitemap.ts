@@ -1,29 +1,41 @@
 import type { MetadataRoute } from 'next';
+import { EDITORIAL_ARTICLES } from '@/data/editorial';
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://nowyouknow.se';
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://nowyouknow.se';
 
-const routes: Array<{
+const STATIC_TOPIC_ROUTES: Array<{
   path: string;
   changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'];
   priority: number;
 }> = [
   { path: '/', changeFrequency: 'weekly', priority: 1.0 },
   { path: '/topics/before-you-move', changeFrequency: 'monthly', priority: 0.9 },
-  { path: '/topics/first-30-days', changeFrequency: 'monthly', priority: 0.9 },
-  { path: '/topics/housing', changeFrequency: 'monthly', priority: 0.85 },
-  { path: '/topics/work-and-money', changeFrequency: 'monthly', priority: 0.85 },
-  { path: '/topics/healthcare', changeFrequency: 'monthly', priority: 0.85 },
-  { path: '/topics/banking-bankid-swish', changeFrequency: 'monthly', priority: 0.8 },
-  { path: '/topics/personnummer', changeFrequency: 'monthly', priority: 0.8 },
+  { path: '/topics/housing', changeFrequency: 'monthly', priority: 0.9 },
+  { path: '/topics/work-and-money', changeFrequency: 'monthly', priority: 0.9 },
+  { path: '/topics/healthcare', changeFrequency: 'monthly', priority: 0.9 },
+  { path: '/topics/first-30-days', changeFrequency: 'monthly', priority: 0.85 },
+  { path: '/topics/personnummer', changeFrequency: 'monthly', priority: 0.85 },
+  { path: '/topics/banking-bankid-swish', changeFrequency: 'monthly', priority: 0.85 },
+  { path: '/topics/family', changeFrequency: 'monthly', priority: 0.85 },
+  { path: '/topics/education', changeFrequency: 'monthly', priority: 0.85 },
+  { path: '/editorial/swedish-foodie', changeFrequency: 'weekly', priority: 0.8 },
+  { path: '/editorial/oh-thats-swedish', changeFrequency: 'weekly', priority: 0.8 },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
-
-  return routes.map(({ path, changeFrequency, priority }) => ({
-    url: `${BASE_URL}${path}`,
-    lastModified,
-    changeFrequency,
-    priority,
+  const staticEntries: MetadataRoute.Sitemap = STATIC_TOPIC_ROUTES.map((route) => ({
+    url: `${SITE_URL}${route.path}`,
+    lastModified: new Date('2026-12-24'),
+    changeFrequency: route.changeFrequency,
+    priority: route.priority,
   }));
+
+  const articleEntries: MetadataRoute.Sitemap = EDITORIAL_ARTICLES.map((article) => ({
+    url: `${SITE_URL}/editorial/${article.channel}/${article.slug}`,
+    lastModified: new Date(article.publishedAt),
+    changeFrequency: 'monthly',
+    priority: 0.75,
+  }));
+
+  return [...staticEntries, ...articleEntries];
 }

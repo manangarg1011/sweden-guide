@@ -1,0 +1,65 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { ArrowLeft, UtensilsCrossed } from 'lucide-react';
+import SiteHeader from '@/components/SiteHeader';
+import TopicHero from '@/components/TopicHero';
+import { TopicPageFooter } from '@/components/TopicPageFooter';
+import EditorialThumbnailCard from '@/components/EditorialThumbnailCard';
+import { getArticlesByChannel, type EditorialArticle } from '@/data/editorial';
+
+const PAGE_PATH = '/editorial/swedish-foodie';
+const PAGE_TITLE = 'The Swedish Foodie — Food Guides, Labels & Pantry Staples';
+const PAGE_DESCRIPTION =
+  'Thumbnail guides to Tallriksmodellen, pasta & grains, Nyckelhålet bread labels, Swedish dairy, and butter/oils.';
+
+export const metadata: Metadata = {
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
+  alternates: { canonical: PAGE_PATH },
+  openGraph: {
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    url: PAGE_PATH,
+    type: 'website',
+  },
+};
+
+export default function SwedishFoodiePage() {
+  const articles: EditorialArticle[] = getArticlesByChannel('swedish-foodie');
+
+  return (
+    <div className="min-h-screen bg-[#f8fafc] text-slate-900 font-sans">
+      <SiteHeader variant="subpage" />
+
+      <TopicHero
+        breadcrumbLabel="The Swedish Foodie"
+        badgeIcon={<UtensilsCrossed size={15} />}
+        badgeText="Editorial · The Swedish Foodie"
+        title="The Swedish Foodie"
+        description="Practical supermarket and meal guides for newcomers—from Tallriksmodellen and Nyckelhålet labels to dairy, grains, and cooking fats."
+      />
+
+      <main className="max-w-6xl mx-auto px-5 py-12 space-y-6">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-blue-700 hover:underline"
+          >
+            <ArrowLeft size={16} /> Back to home
+          </Link>
+          <span className="text-xs font-medium text-slate-500">
+            {articles.length} articles · Sponsored/affiliate items are clearly labeled
+          </span>
+        </div>
+
+        <section aria-label="The Swedish Foodie articles" className="space-y-5">
+          {articles.map((article: EditorialArticle) => (
+            <EditorialThumbnailCard key={article.slug} article={article} />
+          ))}
+        </section>
+      </main>
+
+      <TopicPageFooter variant="subpage" />
+    </div>
+  );
+}
