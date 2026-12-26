@@ -88,8 +88,8 @@ const topics = [
     desc: 'Practical introductions to Swedish rules.',
     icon: Landmark,
     color: 'bg-slate-100 text-slate-700',
-    href: '#guides',
-    status: 'coming-soon' as StatusVariant,
+    href: '/topics/laws-and-rights',
+    status: 'available' as StatusVariant,
   },
 ];
 
@@ -246,9 +246,6 @@ export default function HomePage() {
                 We are publishing topic guides step by step. Start with <strong>Before you move</strong> today while the final section is being prepared.
               </p>
             </div>
-            <span className="inline-flex items-center gap-2 self-start md:self-auto text-xs font-semibold text-slate-600 bg-white border border-slate-200 rounded-full px-3.5 py-2">
-              <Clock size={14} className="text-amber-600" /> 6 of 7 topics live · 1 in progress
-            </span>
           </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
