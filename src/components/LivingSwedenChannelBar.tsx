@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 import { Sparkles, UtensilsCrossed } from 'lucide-react';
 
 export interface LivingSwedenChannelItem {
-  slug: 'swedish-foodie' | 'oh-thats-swedish';
+  slug: 'oh-thats-swedish' | 'swedish-foodie';
   label: string;
   href: string;
   icon: typeof UtensilsCrossed;
@@ -13,16 +13,16 @@ export interface LivingSwedenChannelItem {
 
 export const LIVING_SWEDEN_CHANNELS: readonly LivingSwedenChannelItem[] = [
   {
-    slug: 'swedish-foodie',
-    label: 'The Swedish Foodie',
-    href: '/living-sweden/swedish-foodie',
-    icon: UtensilsCrossed,
-  },
-  {
     slug: 'oh-thats-swedish',
     label: "Oh, That's Swedish!",
     href: '/living-sweden/oh-thats-swedish',
     icon: Sparkles,
+  },
+  {
+    slug: 'swedish-foodie',
+    label: 'The Swedish Foodie',
+    href: '/living-sweden/swedish-foodie',
+    icon: UtensilsCrossed,
   },
 ];
 

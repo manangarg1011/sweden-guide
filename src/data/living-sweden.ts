@@ -1,4 +1,4 @@
-export type LivingSwedenChannelSlug = 'swedish-foodie' | 'oh-thats-swedish';
+export type LivingSwedenChannelSlug = 'oh-thats-swedish' | 'swedish-foodie';
 
 export interface LivingSwedenSection {
   heading: string;

@@ -18,8 +18,8 @@ const STATIC_TOPIC_ROUTES: Array<{
   { path: '/topics/banking-bankid-swish', changeFrequency: 'monthly', priority: 0.85 },
   { path: '/topics/family', changeFrequency: 'monthly', priority: 0.85 },
   { path: '/topics/education', changeFrequency: 'monthly', priority: 0.85 },
-  { path: '/living-sweden/swedish-foodie', changeFrequency: 'weekly', priority: 0.8 },
   { path: '/living-sweden/oh-thats-swedish', changeFrequency: 'weekly', priority: 0.8 },
+  { path: '/living-sweden/swedish-foodie', changeFrequency: 'weekly', priority: 0.8 },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

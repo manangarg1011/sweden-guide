@@ -17,23 +17,23 @@ interface ChannelPageProps {
 }
 
 const CHANNEL_INFO: Record<LivingSwedenChannelSlug, { title: string; description: string }> = {
-  'swedish-foodie': {
+  'oh-thats-swedish': {
+    title: "Oh, That's Swedish!",
+    description: 'Cultural habits, everyday quirks, and local life notes across Sweden.',
+  }
+  ,'swedish-foodie': {
     title: 'The Swedish Foodie',
     description:
       'Practical supermarket and meal guides for newcomers—from Tallriksmodellen and Nyckelhålet labels to dairy, grains, and cooking fats.',
   },
-  'oh-thats-swedish': {
-    title: "Oh, That's Swedish!",
-    description: 'Cultural habits, everyday quirks, and local life notes across Sweden.',
-  },
 };
 
 function isChannel(value: string): value is LivingSwedenChannelSlug {
-  return value === 'swedish-foodie' || value === 'oh-thats-swedish';
+  return value === 'oh-thats-swedish' || value === 'swedish-foodie' ;
 }
 
 export function generateStaticParams() {
-  return [{ channel: 'swedish-foodie' }, { channel: 'oh-thats-swedish' }];
+  return [{ channel: 'oh-thats-swedish' }, { channel: 'swedish-foodie' }];
 }
 
 export async function generateMetadata({ params }: ChannelPageProps): Promise<Metadata> {
@@ -68,10 +68,10 @@ export default async function LivingSwedenChannelPage({ params }: ChannelPagePro
   const articles: LivingSwedenArticle[] = Array.isArray(rawArticles) ? rawArticles : [];
 
   const badgeIcon =
-    channel === 'swedish-foodie' ? (
-      <UtensilsCrossed size={15} />
-    ) : channel === 'oh-thats-swedish' ? (
+    channel === 'oh-thats-swedish' ? (
       <Sparkles size={15} />
+    ) : channel === 'swedish-foodie' ? (
+      <UtensilsCrossed size={15} />
     ) : (
       <BookOpen size={15} />
     );

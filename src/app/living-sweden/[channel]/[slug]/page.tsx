@@ -17,20 +17,20 @@ interface ChannelArticlePageProps {
 }
 
 const CHANNEL_META: Record<LivingSwedenChannelSlug, { label: string }> = {
-  'swedish-foodie': { label: 'The Swedish Foodie' },
   'oh-thats-swedish': { label: "Oh, That's Swedish!" },
+  'swedish-foodie': { label: 'The Swedish Foodie' },
 };
 
 function isLivingSwedenChannel(value: string): value is LivingSwedenChannelSlug {
-  return value === 'swedish-foodie' || value === 'oh-thats-swedish';
+  return value === 'oh-thats-swedish' || value === 'swedish-foodie';
 }
 
 function getChannelBadgeIcon(channel: LivingSwedenChannelSlug) {
   switch (channel) {
-    case 'swedish-foodie':
-      return <UtensilsCrossed size={15} />;
     case 'oh-thats-swedish':
       return <Sparkles size={15} />;
+    case 'swedish-foodie':
+      return <UtensilsCrossed size={15} />;
     default:
       return <BookOpen size={15} />;
   }
@@ -104,11 +104,11 @@ export default async function LivingSwedenChannelArticlePage({ params }: Channel
       ? article.imageCaption
       : undefined;
 
-      const breadcrumbs: TopicBreadcrumbItem[] = [
-        { label: 'Home', href: '/' },
-        { label: channelLabel, href: `/living-sweden/${channel}` },
-        { label: article.title },
-      ];
+  const breadcrumbs: TopicBreadcrumbItem[] = [
+    { label: 'Home', href: '/' },
+    { label: channelLabel, href: `/living-sweden/${channel}` },
+    { label: article.title },
+  ];
 
   return (
     <div className="min-h-screen bg-[#f8fafc] text-slate-900 font-sans">
@@ -156,15 +156,15 @@ export default async function LivingSwedenChannelArticlePage({ params }: Channel
           {article.sections.map((section) => (
             <section key={section.heading} className="space-y-4">
               <h2 className="text-2xl font-bold text-slate-900">{section.heading}</h2>
-              {section.paragraphs.map((p) => (
-                <p key={p} className="text-sm md:text-base text-slate-700 leading-relaxed">
+              {section.paragraphs.map((p, i) => (
+                <p key={`${i}-${p.slice(0, 24)}`} className="text-sm md:text-base text-slate-700 leading-relaxed">
                   {p}
                 </p>
               ))}
               {section.bullets && (
                 <ul className="list-disc pl-5 space-y-2 text-sm text-slate-700">
-                  {section.bullets.map((b) => (
-                    <li key={b}>{b}</li>
+                  {section.bullets.map((b, i) => (
+                    <li key={`${i}-${b.slice(0, 24)}`}>{b}</li>
                   ))}
                 </ul>
               )}
@@ -173,18 +173,18 @@ export default async function LivingSwedenChannelArticlePage({ params }: Channel
                   <table className="w-full text-left text-xs md:text-sm">
                     <thead className="bg-slate-50 text-slate-700 font-semibold border-b border-slate-200">
                       <tr>
-                        {section.table.headers.map((h) => (
-                          <th key={h} className="px-4 py-2.5">
+                        {section.table.headers.map((h, i) => (
+                          <th key={`${i}-${h}`} className="px-4 py-2.5">
                             {h}
                           </th>
                         ))}
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100 text-slate-700">
-                      {section.table.rows.map((row) => (
-                        <tr key={row.join('-')}>
-                          {row.map((cell) => (
-                            <td key={cell} className="px-4 py-2.5">
+                      {section.table.rows.map((row, rowIndex) => (
+                        <tr key={`${rowIndex}-${row[0] ?? ''}`}>
+                          {row.map((cell, cellIndex) => (
+                            <td key={`${rowIndex}-${cellIndex}`} className="px-4 py-2.5">
                               {cell}
                             </td>
                           ))}

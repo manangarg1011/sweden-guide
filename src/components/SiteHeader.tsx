@@ -18,16 +18,15 @@ interface SiteHeaderProps {
 
 const LIVING_SWEDEN_CHANNELS = [
   {
-    slug: 'swedish-foodie',
-    label: 'The Swedish Foodie',
-    href: '/living-sweden/swedish-foodie',
-    icon: UtensilsCrossed,
-  },
-  {
     slug: 'oh-thats-swedish',
     label: "Oh, That's Swedish!",
     href: '/living-sweden/oh-thats-swedish',
     icon: Sparkles,
+  },{
+    slug: 'swedish-foodie',
+    label: 'The Swedish Foodie',
+    href: '/living-sweden/swedish-foodie',
+    icon: UtensilsCrossed,
   },
 ] as const;
 
