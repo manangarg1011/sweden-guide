@@ -16,13 +16,16 @@ interface SiteHeaderProps {
   onLoginClick?: () => void;
 }
 
+const LIVING_SWEDEN_BASE_HREF = '/';
+
 const LIVING_SWEDEN_CHANNELS = [
   {
     slug: 'oh-thats-swedish',
     label: "Oh, That's Swedish!",
     href: '/living-sweden/oh-thats-swedish',
     icon: Sparkles,
-  },{
+  },
+  {
     slug: 'swedish-foodie',
     label: 'The Swedish Foodie',
     href: '/living-sweden/swedish-foodie',
@@ -52,6 +55,9 @@ export default function SiteHeader({
 }: SiteHeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
+
+  const isLivingSwedenActive =
+    pathname === '/living-sweden' || pathname.startsWith('/living-sweden/');
 
   const prefix = variant === 'home' ? '' : '/';
   const navItems: [string, string][] = [
@@ -128,9 +134,15 @@ export default function SiteHeader({
             aria-label="LivingSweden"
             className="max-w-6xl mx-auto px-5 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar"
           >
-            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mr-1 shrink-0">
-            Living Sweden
-            </span>
+            <Link
+              href={LIVING_SWEDEN_BASE_HREF}
+              aria-current={pathname === '/' ? 'page' : undefined}
+              className={`text-[11px] font-bold uppercase tracking-wider mr-1 shrink-0 transition ${
+                isLivingSwedenActive ? 'text-[#0b376c]' : 'text-slate-500 hover:text-[#0b376c]'
+              }`}
+            >
+              Living Sweden
+            </Link>
 
             {LIVING_SWEDEN_CHANNELS.map((channel) => {
               const isActive =
@@ -174,9 +186,16 @@ export default function SiteHeader({
 
           {showLivingSwedenBar && (
             <div className="pt-2 border-t border-slate-100 flex flex-col gap-2">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+              <Link
+                href={LIVING_SWEDEN_BASE_HREF}
+                onClick={() => setMenuOpen(false)}
+                aria-current={pathname === '/' ? 'page' : undefined}
+                className={`text-[11px] font-bold uppercase tracking-wider transition ${
+                  isLivingSwedenActive ? 'text-[#0b376c]' : 'text-slate-500 hover:text-[#0b376c]'
+                }`}
+              >
                 Living Sweden
-              </span>
+              </Link>
               {LIVING_SWEDEN_CHANNELS.map((channel) => {
                 const isActive =
                   pathname === channel.href || pathname.startsWith(`${channel.href}/`);
