@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { EDITORIAL_ARTICLES } from '@/data/editorial';
+import { LIVING_SWEDEN_ARTICLES } from '@/data/living-sweden';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://nowyouknow.se';
 
@@ -18,8 +18,8 @@ const STATIC_TOPIC_ROUTES: Array<{
   { path: '/topics/banking-bankid-swish', changeFrequency: 'monthly', priority: 0.85 },
   { path: '/topics/family', changeFrequency: 'monthly', priority: 0.85 },
   { path: '/topics/education', changeFrequency: 'monthly', priority: 0.85 },
-  { path: '/editorial/swedish-foodie', changeFrequency: 'weekly', priority: 0.8 },
-  { path: '/editorial/oh-thats-swedish', changeFrequency: 'weekly', priority: 0.8 },
+  { path: '/living-sweden/swedish-foodie', changeFrequency: 'weekly', priority: 0.8 },
+  { path: '/living-sweden/oh-thats-swedish', changeFrequency: 'weekly', priority: 0.8 },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -30,8 +30,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: route.priority,
   }));
 
-  const articleEntries: MetadataRoute.Sitemap = EDITORIAL_ARTICLES.map((article) => ({
-    url: `${SITE_URL}/editorial/${article.channel}/${article.slug}`,
+  const articleEntries: MetadataRoute.Sitemap = LIVING_SWEDEN_ARTICLES.map((article) => ({
+    url: `${SITE_URL}/living-sweden/${article.channel}/${article.slug}`,
     lastModified: new Date(article.publishedAt),
     changeFrequency: 'monthly',
     priority: 0.75,

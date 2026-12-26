@@ -4,10 +4,10 @@ import { ArrowLeft, UtensilsCrossed } from 'lucide-react';
 import SiteHeader from '@/components/SiteHeader';
 import TopicHero, { type TopicBreadcrumbItem } from '@/components/TopicHero';
 import { TopicPageFooter } from '@/components/TopicPageFooter';
-import EditorialThumbnailCard from '@/components/EditorialThumbnailCard';
-import { getArticlesByChannel, type EditorialArticle } from '@/data/editorial';
+import LivingSwedenThumbnailCard from '@/components/LivingSwedenThumbnailCard';
+import { getArticlesByChannel, type LivingSwedenArticle } from '@/data/living-sweden';
 
-const PAGE_PATH = '/editorial/swedish-foodie';
+const PAGE_PATH = '/living-sweden/swedish-foodie';
 const PAGE_TITLE = 'The Swedish Foodie — Food Guides, Labels & Pantry Staples';
 const PAGE_DESCRIPTION =
   'Thumbnail guides to Tallriksmodellen, pasta & grains, Nyckelhålet bread labels, Swedish dairy, and butter/oils.';
@@ -30,7 +30,7 @@ const breadcrumbs: TopicBreadcrumbItem[] = [
 ];
 
 export default function SwedishFoodiePage() {
-  const articles: EditorialArticle[] = getArticlesByChannel('swedish-foodie');
+  const articles: LivingSwedenArticle[] = getArticlesByChannel('swedish-foodie');
 
   return (
     <div className="min-h-screen bg-[#f8fafc] text-slate-900 font-sans">
@@ -40,7 +40,7 @@ export default function SwedishFoodiePage() {
         breadcrumbLabel="The Swedish Foodie"
         breadcrumbs={breadcrumbs}
         badgeIcon={<UtensilsCrossed size={15} />}
-        badgeText="Editorial · The Swedish Foodie"
+        badgeText="LivingSweden · The Swedish Foodie"
         title="The Swedish Foodie"
         description="Practical supermarket and meal guides for newcomers—from Tallriksmodellen and Nyckelhålet labels to dairy, grains, and cooking fats."
       />
@@ -56,8 +56,8 @@ export default function SwedishFoodiePage() {
         </div>
 
         <section aria-label="The Swedish Foodie articles" className="space-y-5">
-          {articles.map((article: EditorialArticle) => (
-            <EditorialThumbnailCard key={article.slug} article={article} />
+          {articles.map((article: LivingSwedenArticle) => (
+            <LivingSwedenThumbnailCard key={article.slug} article={article} />
           ))}
         </section>
       </main>

@@ -6,26 +6,26 @@ import SiteHeader from '@/components/SiteHeader';
 import TopicHero, { type TopicBreadcrumbItem } from '@/components/TopicHero';
 import { TopicPageFooter } from '@/components/TopicPageFooter';
 import {
-  EDITORIAL_ARTICLES,
+  LIVING_SWEDEN_ARTICLES,
   getArticleBySlug,
   getArticlesByChannel,
-  type EditorialChannelSlug,
-} from '@/data/editorial';
+  type LivingSwedenChannelSlug,
+} from '@/data/living-sweden';
 
 interface ChannelArticlePageProps {
   params: Promise<{ channel: string; slug: string }>;
 }
 
-const CHANNEL_META: Record<EditorialChannelSlug, { label: string }> = {
+const CHANNEL_META: Record<LivingSwedenChannelSlug, { label: string }> = {
   'swedish-foodie': { label: 'The Swedish Foodie' },
   'oh-thats-swedish': { label: "Oh, That's Swedish!" },
 };
 
-function isEditorialChannel(value: string): value is EditorialChannelSlug {
+function isLivingSwedenChannel(value: string): value is LivingSwedenChannelSlug {
   return value === 'swedish-foodie' || value === 'oh-thats-swedish';
 }
 
-function getChannelBadgeIcon(channel: EditorialChannelSlug) {
+function getChannelBadgeIcon(channel: LivingSwedenChannelSlug) {
   switch (channel) {
     case 'swedish-foodie':
       return <UtensilsCrossed size={15} />;
@@ -37,7 +37,7 @@ function getChannelBadgeIcon(channel: EditorialChannelSlug) {
 }
 
 export function generateStaticParams() {
-  return EDITORIAL_ARTICLES.map((article) => ({
+  return LIVING_SWEDEN_ARTICLES.map((article) => ({
     channel: article.channel,
     slug: article.slug,
   }));
@@ -45,12 +45,12 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: ChannelArticlePageProps): Promise<Metadata> {
   const { channel, slug } = await params;
-  const canonicalPath = `/editorial/${channel}/${slug}`;
+  const canonicalPath = `/living-sweden/${channel}/${slug}`;
 
-  if (!isEditorialChannel(channel)) {
+  if (!isLivingSwedenChannel(channel)) {
     return {
-      title: 'Article Not Found — Editorials',
-      description: 'Requested editorial guide could not be found.',
+      title: 'Article Not Found — LivingSweden',
+      description: 'Requested LivingSweden guide could not be found.',
       alternates: { canonical: canonicalPath },
     };
   }
@@ -86,9 +86,9 @@ export async function generateMetadata({ params }: ChannelArticlePageProps): Pro
   };
 }
 
-export default async function EditorialChannelArticlePage({ params }: ChannelArticlePageProps) {
+export default async function LivingSwedenChannelArticlePage({ params }: ChannelArticlePageProps) {
   const { channel, slug } = await params;
-  if (!isEditorialChannel(channel)) {
+  if (!isLivingSwedenChannel(channel)) {
     notFound();
   }
 
@@ -106,7 +106,7 @@ export default async function EditorialChannelArticlePage({ params }: ChannelArt
 
       const breadcrumbs: TopicBreadcrumbItem[] = [
         { label: 'Home', href: '/' },
-        { label: channelLabel, href: `/editorial/${channel}` },
+        { label: channelLabel, href: `/living-sweden/${channel}` },
         { label: article.title },
       ];
 
@@ -126,7 +126,7 @@ export default async function EditorialChannelArticlePage({ params }: ChannelArt
       <main className="max-w-4xl mx-auto px-5 py-12 space-y-8">
         <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
           <Link
-            href={`/editorial/${channel}`}
+            href={`/living-sweden/${channel}`}
             className="inline-flex items-center gap-2 font-semibold text-blue-700 hover:underline"
           >
             <ArrowLeft size={16} /> Back to {channelLabel}
@@ -205,7 +205,7 @@ export default async function EditorialChannelArticlePage({ params }: ChannelArt
               {related.map((item) => (
                 <Link
                   key={item.slug}
-                  href={`/editorial/${channel}/${item.slug}`}
+                  href={`/living-sweden/${channel}/${item.slug}`}
                   className="rounded-xl border border-slate-200 bg-white p-4 hover:border-[#1558a6] transition"
                 >
                   <p className="text-[11px] font-semibold uppercase tracking-wider text-blue-700">

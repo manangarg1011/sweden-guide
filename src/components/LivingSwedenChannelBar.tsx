@@ -4,34 +4,34 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Sparkles, UtensilsCrossed } from 'lucide-react';
 
-export interface EditorialChannelItem {
+export interface LivingSwedenChannelItem {
   slug: 'swedish-foodie' | 'oh-thats-swedish';
   label: string;
   href: string;
   icon: typeof UtensilsCrossed;
 }
 
-export const EDITORIAL_CHANNELS: readonly EditorialChannelItem[] = [
+export const LIVING_SWEDEN_CHANNELS: readonly LivingSwedenChannelItem[] = [
   {
     slug: 'swedish-foodie',
     label: 'The Swedish Foodie',
-    href: '/editorial/swedish-foodie',
+    href: '/living-sweden/swedish-foodie',
     icon: UtensilsCrossed,
   },
   {
     slug: 'oh-thats-swedish',
     label: "Oh, That's Swedish!",
-    href: '/editorial/oh-thats-swedish',
+    href: '/living-sweden/oh-thats-swedish',
     icon: Sparkles,
   },
 ];
 
-export default function EditorialChannelBar() {
+export default function LivingSwedenChannelBar() {
   const pathname = usePathname();
 
   return (
     <nav
-      aria-label="Editorial channels"
+      aria-label="LivingSweden channels"
       className="bg-white border-b border-slate-200 sticky top-0 z-30"
     >
       <div className="max-w-6xl mx-auto px-5 flex items-center justify-between gap-4 overflow-x-auto no-scrollbar">
@@ -40,7 +40,7 @@ export default function EditorialChannelBar() {
             Channels
           </span>
 
-          {EDITORIAL_CHANNELS.map((channel) => {
+          {LIVING_SWEDEN_CHANNELS.map((channel) => {
             const isActive =
               pathname === channel.href || pathname.startsWith(`${channel.href}/`);
             const Icon = channel.icon;
@@ -68,7 +68,7 @@ export default function EditorialChannelBar() {
 
         <span className="hidden md:inline-flex items-center gap-1.5 text-[11px] font-medium text-slate-500 shrink-0">
           <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
-          Editorial &amp; partner guides
+          Living Sweden &amp; partner guides
         </span>
       </div>
     </nav>

@@ -5,18 +5,18 @@ import { ArrowLeft, BookOpen, Sparkles, UtensilsCrossed } from 'lucide-react';
 import SiteHeader from '@/components/SiteHeader';
 import TopicHero, { type TopicBreadcrumbItem } from '@/components/TopicHero';
 import { TopicPageFooter } from '@/components/TopicPageFooter';
-import EditorialThumbnailCard from '@/components/EditorialThumbnailCard';
+import LivingSwedenThumbnailCard from '@/components/LivingSwedenThumbnailCard';
 import {
   getArticlesByChannel,
-  type EditorialArticle,
-  type EditorialChannelSlug,
-} from '@/data/editorial';
+  type LivingSwedenArticle,
+  type LivingSwedenChannelSlug,
+} from '@/data/living-sweden';
 
 interface ChannelPageProps {
   params: Promise<{ channel: string }>;
 }
 
-const CHANNEL_INFO: Record<EditorialChannelSlug, { title: string; description: string }> = {
+const CHANNEL_INFO: Record<LivingSwedenChannelSlug, { title: string; description: string }> = {
   'swedish-foodie': {
     title: 'The Swedish Foodie',
     description:
@@ -28,7 +28,7 @@ const CHANNEL_INFO: Record<EditorialChannelSlug, { title: string; description: s
   },
 };
 
-function isChannel(value: string): value is EditorialChannelSlug {
+function isChannel(value: string): value is LivingSwedenChannelSlug {
   return value === 'swedish-foodie' || value === 'oh-thats-swedish';
 }
 
@@ -38,16 +38,16 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: ChannelPageProps): Promise<Metadata> {
   const { channel } = await params;
-  const path = `/editorial/${channel}`;
+  const path = `/living-sweden/${channel}`;
   if (!isChannel(channel)) {
     return {
-      title: 'Editorial Channel Not Found',
+      title: 'LivingSweden Channel Not Found',
       alternates: { canonical: path },
     };
   }
   const info = CHANNEL_INFO[channel];
   return {
-    title: `${info.title} — Editorials`,
+    title: `${info.title} — LivingSweden`,
     description: info.description,
     alternates: { canonical: path },
     openGraph: {
@@ -59,13 +59,13 @@ export async function generateMetadata({ params }: ChannelPageProps): Promise<Me
   };
 }
 
-export default async function EditorialChannelPage({ params }: ChannelPageProps) {
+export default async function LivingSwedenChannelPage({ params }: ChannelPageProps) {
   const { channel } = await params;
   if (!isChannel(channel)) notFound();
 
   const info = CHANNEL_INFO[channel];
   const rawArticles = getArticlesByChannel(channel);
-  const articles: EditorialArticle[] = Array.isArray(rawArticles) ? rawArticles : [];
+  const articles: LivingSwedenArticle[] = Array.isArray(rawArticles) ? rawArticles : [];
 
   const badgeIcon =
     channel === 'swedish-foodie' ? (
@@ -89,7 +89,7 @@ export default async function EditorialChannelPage({ params }: ChannelPageProps)
         breadcrumbLabel={info.title}
         breadcrumbs={breadcrumbs}
         badgeIcon={badgeIcon}
-        badgeText={`Editorial · ${info.title}`}
+        badgeText={`LivingSweden · ${info.title}`}
         title={info.title}
         description={info.description}
       />
@@ -113,8 +113,8 @@ export default async function EditorialChannelPage({ params }: ChannelPageProps)
           </div>
         ) : (
           <section aria-label={`${info.title} articles`} className="space-y-5">
-            {articles.map((article: EditorialArticle) => (
-              <EditorialThumbnailCard key={article.slug} article={article} />
+            {articles.map((article: LivingSwedenArticle) => (
+              <LivingSwedenThumbnailCard key={article.slug} article={article} />
             ))}
           </section>
         )}

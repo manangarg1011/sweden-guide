@@ -1,17 +1,17 @@
 import Link from 'next/link';
 import { ArrowRight, Clock, Sparkles } from 'lucide-react';
-import type { EditorialArticle } from '@/data/editorial';
+import type { LivingSwedenArticle } from '@/data/living-sweden';
 
-interface EditorialArticleCardProps {
-  article: EditorialArticle;
+interface LivingSwedenArticleCardProps {
+  article: LivingSwedenArticle;
   layout?: 'row' | 'grid';
 }
 
-export function EditorialArticleCard({
+export function LivingSwedenArticleCard({
   article,
   layout = 'row',
-}: EditorialArticleCardProps) {
-  const href = `/editorial/${article.channel}/${article.slug}`;
+}: LivingSwedenArticleCardProps) {
+  const href = `/living-sweden/${article.channel}/${article.slug}`;
 
   return (
     <article

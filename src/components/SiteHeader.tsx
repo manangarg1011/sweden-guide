@@ -10,23 +10,23 @@ interface SiteHeaderProps {
   variant?: 'home' | 'subpage';
   /** Enable when Search and Log in buttons are ready to wire up */
   showActions?: boolean;
-  /** Hide the secondary editorial bar if a specific route opts out */
-  showEditorialBar?: boolean;
+  /** Hide the secondary living-sweden bar if a specific route opts out */
+  showLivingSwedenBar?: boolean;
   onOpenSearch?: () => void;
   onLoginClick?: () => void;
 }
 
-const EDITORIAL_CHANNELS = [
+const LIVING_SWEDEN_CHANNELS = [
   {
     slug: 'swedish-foodie',
     label: 'The Swedish Foodie',
-    href: '/editorial/swedish-foodie',
+    href: '/living-sweden/swedish-foodie',
     icon: UtensilsCrossed,
   },
   {
     slug: 'oh-thats-swedish',
     label: "Oh, That's Swedish!",
-    href: '/editorial/oh-thats-swedish',
+    href: '/living-sweden/oh-thats-swedish',
     icon: Sparkles,
   },
 ] as const;
@@ -47,7 +47,7 @@ function BrandLogo() {
 export default function SiteHeader({
   variant = 'subpage',
   showActions = false,
-  showEditorialBar = true,
+  showLivingSwedenBar = true,
   onOpenSearch,
   onLoginClick,
 }: SiteHeaderProps) {
@@ -122,18 +122,18 @@ export default function SiteHeader({
         </button>
       </div>
 
-      {/* Secondary Editorial Strip */}
-      {showEditorialBar && (
+      {/* Secondary living-sweden Strip */}
+      {showLivingSwedenBar && (
         <div className="bg-[#f8fafc] border-t border-slate-100">
           <nav
-            aria-label="Editorials"
+            aria-label="LivingSweden"
             className="max-w-6xl mx-auto px-5 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar"
           >
             <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mr-1 shrink-0">
-              Editorials
+            Living Sweden
             </span>
 
-            {EDITORIAL_CHANNELS.map((channel) => {
+            {LIVING_SWEDEN_CHANNELS.map((channel) => {
               const isActive =
                 pathname === channel.href || pathname.startsWith(`${channel.href}/`);
               const Icon = channel.icon;
@@ -173,12 +173,12 @@ export default function SiteHeader({
             </a>
           ))}
 
-          {showEditorialBar && (
+          {showLivingSwedenBar && (
             <div className="pt-2 border-t border-slate-100 flex flex-col gap-2">
               <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                Editorials
+                Living Sweden
               </span>
-              {EDITORIAL_CHANNELS.map((channel) => {
+              {LIVING_SWEDEN_CHANNELS.map((channel) => {
                 const isActive =
                   pathname === channel.href || pathname.startsWith(`${channel.href}/`);
                 const Icon = channel.icon;

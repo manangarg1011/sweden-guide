@@ -1,13 +1,13 @@
 import Link from 'next/link';
 import { ArrowRight, Clock, ImageIcon, Sparkles } from 'lucide-react';
-import type { EditorialArticle } from '@/data/editorial';
+import type { LivingSwedenArticle } from '@/data/living-sweden';
 
-interface EditorialThumbnailCardProps {
-  article: EditorialArticle;
+interface LivingSwedenThumbnailCardProps {
+  article: LivingSwedenArticle;
 }
 
-export default function EditorialThumbnailCard({ article }: EditorialThumbnailCardProps) {
-  const articleHref = `/editorial/${article.channel}/${article.slug}`;
+export default function LivingSwedenThumbnailCard({ article }: LivingSwedenThumbnailCardProps) {
+  const articleHref = `/living-sweden/${article.channel}/${article.slug}`;
 
   return (
     <article className="group bg-white rounded-2xl border border-slate-200 overflow-hidden hover:border-[#1558a6] hover:shadow-lg transition grid md:grid-cols-12">

@@ -1,6 +1,6 @@
-export type EditorialChannelSlug = 'swedish-foodie' | 'oh-thats-swedish';
+export type LivingSwedenChannelSlug = 'swedish-foodie' | 'oh-thats-swedish';
 
-export interface EditorialSection {
+export interface LivingSwedenSection {
   heading: string;
   paragraphs: string[];
   bullets?: string[];
@@ -10,9 +10,9 @@ export interface EditorialSection {
   };
 }
 
-export interface EditorialArticle {
+export interface LivingSwedenArticle {
   slug: string;
-  channel: EditorialChannelSlug;
+  channel: LivingSwedenChannelSlug;
   category: string;
   title: string;
   excerpt: string;
@@ -22,10 +22,10 @@ export interface EditorialArticle {
   publishedAt: string;
   formattedDate: string;
   readTime: string;
-  sections: EditorialSection[];
+  sections: LivingSwedenSection[];
 }
 
-export const EDITORIAL_ARTICLES: EditorialArticle[] = [
+export const LIVING_SWEDEN_ARTICLES: LivingSwedenArticle[] = [
   {
     slug: 'plate-model-tallriksmodellen',
     channel: 'swedish-foodie',
@@ -33,7 +33,7 @@ export const EDITORIAL_ARTICLES: EditorialArticle[] = [
     title: 'The Swedish Plate Model (Tallriksmodellen): Everything You Should Know',
     excerpt:
       'How this visual meal guide balances vegetables, grains, and protein across activity levels plus red-meat limits, sauces, and Matcirkeln.',
-    imageSrc: '/images/editorial/plate-model.jpg',
+    imageSrc: '/images/living-sweden/plate-model.jpg',
     imageAlt: 'Balanced Swedish lunch plate showing vegetables, grains, and protein',
     imageCaption: 'AI Generated illustrative image',
     publishedAt: '2026-12-20',
@@ -77,7 +77,7 @@ export const EDITORIAL_ARTICLES: EditorialArticle[] = [
     title: 'Pasta, Rice & Grains in Sweden: Fullkorn, Bönpasta & Nordic Alternatives',
     excerpt:
       'Compare dry-weight fiber, protein, and blood-sugar impact across vit pasta, fullkornspasta, linspasta, havreris, and matvete plus sauce traps.',
-    imageSrc: '/images/editorial/pasta-rice-grains.jpg',
+    imageSrc: '/images/living-sweden/pasta-rice-grains.jpg',
     imageAlt: 'Wholegrain pasta, legumes, and Nordic grains arranged for meal prep',
     imageCaption: 'AI Generated illustrative image',
     publishedAt: '2026-12-18',
@@ -121,7 +121,7 @@ export const EDITORIAL_ARTICLES: EditorialArticle[] = [
     title: 'What Does the Green Keyhole Symbol (Nyckelhålet) on Swedish Bread Mean?',
     excerpt:
       'How to spot healthier loaves, knäckebröd, and wraps in ICA, Coop, Hemköp, or Willys and what Nyckelhålet does not guarantee.',
-    imageSrc: '/images/editorial/keyhole-food.jpg',
+    imageSrc: '/images/living-sweden/keyhole-food.jpg',
     imageAlt: 'Sliced Swedish rye bread and crispbread on a wooden board',
     imageCaption: 'AI Generated illustrative image',
     publishedAt: '2026-12-16',
@@ -149,7 +149,7 @@ export const EDITORIAL_ARTICLES: EditorialArticle[] = [
     title: 'Decoding Dairy in Sweden: Lättmjölk, Mellanmjölk, Lantmjölk, Filmjölk & Kvarg',
     excerpt:
       'Decode milk fat tiers, Vitamin D fortification, filmjölk vs. yoghurt cultures, kvarg tubs, and laktosfri vs. mjölkfri labels.',
-    imageSrc: '/images/editorial/decoding-dairy.jpg',
+    imageSrc: '/images/living-sweden/decoding-dairy.jpg',
     imageAlt: 'Swedish milk cartons, filmjölk, and kvarg bowls on a breakfast table',
     imageCaption: 'AI Generated illustrative image',
     publishedAt: '2026-12-14',
@@ -186,7 +186,7 @@ export const EDITORIAL_ARTICLES: EditorialArticle[] = [
     title: 'Picking the Right Cooking Fat in Sweden: Smör, Bregott, Rapsolja & Margarine',
     excerpt:
       'Color-coded wrappers, saturated vs. unsaturated fats, cold-pressed vs. refined rapsolja, and shelf-edge kr/kg comparisons.',
-    imageSrc: '/images/editorial/butter-spreads-oils.jpg',
+    imageSrc: '/images/living-sweden/butter-spreads-oils.jpg',
     imageAlt: 'Butter blocks, spread tubs, and rapeseed oil bottle in a Swedish kitchen',
     imageCaption: 'AI Generated illustrative image',
     publishedAt: '2026-12-12',
@@ -218,8 +218,8 @@ export const EDITORIAL_ARTICLES: EditorialArticle[] = [
   },
 ];
 
-export function getArticlesByChannel(channel: EditorialChannelSlug): EditorialArticle[] {
-  return EDITORIAL_ARTICLES.filter((article) => article.channel === channel);
+export function getArticlesByChannel(channel: LivingSwedenChannelSlug): LivingSwedenArticle[] {
+  return LIVING_SWEDEN_ARTICLES.filter((article) => article.channel === channel);
 }
 
 function normalizeSlug(value: string): string {
@@ -231,11 +231,11 @@ function normalizeSlug(value: string): string {
 }
 
 export function getArticleBySlug(
-  channel: EditorialChannelSlug,
+  channel: LivingSwedenChannelSlug,
   slug: string
-): EditorialArticle | undefined {
+): LivingSwedenArticle | undefined {
   const target = normalizeSlug(slug);
-  return EDITORIAL_ARTICLES.find(
+  return LIVING_SWEDEN_ARTICLES.find(
     (article) =>
       article.channel === channel && normalizeSlug(article.slug) === target
   );
