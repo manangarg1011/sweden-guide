@@ -27,6 +27,178 @@ export interface LivingSwedenArticle {
 
 export const LIVING_SWEDEN_ARTICLES: LivingSwedenArticle[] = [
   {
+    slug: 'do-not-say-no-to-coffee',
+    channel: 'oh-thats-swedish',
+    category: 'Culture & Fika',
+    title: 'If a Swede Asks If You Want Coffee, Do Not Say No',
+    excerpt:
+      'Why "Ska vi ta en kaffe?" is an invitation to sit down and connect—and how to say yes even if you skip caffeine.',
+    imageSrc: '/images/living-sweden/do-not-say-no-to-coffee.jpg',
+    imageAlt: 'Two black enamel mugs and cinnamon buns on a wooden board in the snow beside a small fire',
+    imageCaption: 'AI Generated illustrative image',
+    publishedAt: '2026-12-26',
+    formattedDate: 'December 26, 2026',
+    readTime: '3 min read',
+    sections: [
+      {
+        heading: 'Say Yes First, Choose Your Drink Second',
+        paragraphs: [
+          'If a Swedish colleague, neighbor, or host asks, "Ska vi ta en kaffe?" or "Ska vi fika?", turning it down because you dislike coffee can accidentally sound like closing the door on the connection.',
+          'The local move is to say yes and grab tea, water, saft (cordial), or juice instead—sitting down together matters more than what is in the mug.',
+        ],
+      },
+      {
+        heading: 'Why Fika Is Not Just Grabbing a Coffee',
+        paragraphs: [
+          'Nobody in Sweden treats a power-walk with a paper cup as fika. Real fika is both a noun and a verb, and it is the default plan for dates, catch-ups, and family visits.',
+        ],
+        bullets: [
+          'Sit down—even for 15 minutes.',
+          'Pair it with something sweet, such as a kanelbulle, kardemummabulle, kladdkaka, or at least a biscuit.',
+          'Leave shop talk behind during protected office breaks (often around 9:30 AM and 2:30–3:00 PM).',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'the-last-piece',
+    channel: 'oh-thats-swedish',
+    category: 'Office & Table Etiquette',
+    title: 'The Sacred Physics of the Sista Biten',
+    excerpt:
+      'How Jantelagen, lagom, and recycling guilt turn the final slice of cake or cinnamon bun into a multi-hour slicing ritual.',
+    imageSrc: '/images/living-sweden/the-last-piece.jpg',
+    imageAlt: 'A halved and repeatedly sliced cinnamon bun on a ceramic platter beside coffee cups',
+    imageCaption: 'AI Generated illustrative image',
+    publishedAt: '2026-12-26',
+    formattedDate: 'December 26, 2026',
+    readTime: '4 min read',
+    sections: [
+      {
+        heading: 'Welcome to the Sista Biten',
+        paragraphs: [
+          'In a Swedish fikarum, taking the very last piece of shared food without asking can trigger quiet discomfort. Instead, colleagues repeatedly halve the remaining slice until only a postage-stamp sliver remains.',
+          'It reflects Jantelagen and lagom—along with a practical perk: whoever finishes the tray inherits the wrappers, sorting bins, and dishes.',
+        ],
+      },
+      {
+        heading: 'How to Survive It Like a Local',
+        paragraphs: [
+          'Respect the shared tray and keep communal blocks of cheese tidy.',
+        ],
+        bullets: [
+          'Respect the blade: cut a remaining bun or cake cleanly and leave the rest neatly aligned.',
+          'Ask the room—"Är det någon som vill ha sista biten?"—before taking the final bite.',
+          'Never leave a crumbling cheese-skin corner or carve a ski slope (skidbacke) into a shared block.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'the-pepparkakor-ritual',
+    channel: 'oh-thats-swedish',
+    category: 'Winter Traditions',
+    title: 'The Pepparkakor Ritual (Wishes, Blue Cheese, and Being “Kind”)',
+    excerpt:
+      'From tapping a wish in your palm to pairing ginger snaps with ädelost, raw dough confessions, and smashing the gingerbread house.',
+    imageSrc: '/images/living-sweden/pepparkakor-ritual.jpg',
+    imageAlt: 'Hands tapping a pepparkaka cookie in a palm beside blue cheese, a red tin, and glögg',
+    imageCaption: 'AI Generated illustrative image',
+    publishedAt: '2026-12-26',
+    formattedDate: 'December 26, 2026',
+    readTime: '4 min read',
+    sections: [
+      {
+        heading: 'The Wish Ritual & Folk Lore',
+        paragraphs: [
+          'Before biting into a pepparkaka, Swedes often rest it flat in one palm, make a silent wish, and tap the center. Breaking into three pieces is the classic good-luck sign—and you must keep the wish secret.',
+          'The saying "Man blir snäll av pepparkakor" traces back to warming winter spices that soothed upset stomachs and dark moods.',
+        ],
+      },
+      {
+        heading: 'Pairings, Dough & Demolition',
+        paragraphs: [
+          'December 9 marks Pepparkakans dag, and the season spans savory pairings and post-holiday cleanup.',
+        ],
+        bullets: [
+          'Ädelost shock: salty blue cheese (often with fikonmarmelad) paired with pepparkakor and glögg.',
+          'Pepparkaksdeg: chilled supermarket dough rolls are notorious for disappearing before they ever hit a baking sheet.',
+          'Pepparkakshus: assemble with caramelized sugar in December, then smash it around Tjugondag Knut (January 13).',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'why-every-window-glows',
+    channel: 'oh-thats-swedish',
+    category: 'Seasons & Home',
+    title: 'Why Every Window Glows (and the Law of Tjugondag Knut)',
+    excerpt:
+      'How adventsljusstakar and paper stars turn Swedish windows outward in winter—and why January 13 is the hard takedown deadline.',
+    imageSrc: '/images/living-sweden/why-every-window-glows.jpg',
+    imageAlt: 'A glowing paper Advent star and seven-branched wooden candlestick in a Swedish window',
+    imageCaption: 'AI Generated illustrative image',
+    publishedAt: '2026-12-26',
+    formattedDate: 'December 26, 2026',
+    readTime: '4 min read',
+    sections: [
+      {
+        heading: 'Light Facing Outward',
+        paragraphs: [
+          'Rather than pulling heavy blinds at dusk, Swedish homes often leave curtains open so a hanging adventsstjärna and a seven-branched adventsljusstake warm both the room and the sidewalk.',
+          'The electric adventsljusstake dates back to 1934 in Gothenburg, when Oskar Andersson wired lights into a wooden candleholder.',
+        ],
+      },
+      {
+        heading: 'Timing Rules: First Advent to January 13',
+        paragraphs: [
+          'Early November displays draw quiet side-eyes, while leaving lights up past Tjugondag Knut (January 13, when Christmas is danced out) breaks the collective seasonal rhythm.',
+        ],
+        bullets: [
+          'Buy the kit—plus spare bulbs—at stores like Clas Ohlson, Rusta, Granit, or IKEA.',
+          'Switch them on for Första advent and keep them glowing.',
+          'Pack the star flat and box the candlestick on January 13.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'why-the-swedish-calendar-is-ruled-by-pastries',
+    channel: 'oh-thats-swedish',
+    category: 'Calendar & Fika',
+    title: 'Why We Give Entire Calendar Days to Pastries',
+    excerpt:
+      'A newcomer guide to Fettisdagen semlor, Våffeldagen, Kanelbullens dag, and the rest of Sweden’s baked-goods calendar.',
+    imageSrc: '/images/living-sweden/pastries-calendar.jpg',
+    imageAlt: 'A semla bun filled with almond paste and whipped cream on a speckled plate',
+    imageCaption: 'AI Generated illustrative image',
+    publishedAt: '2026-12-26',
+    formattedDate: 'December 26, 2026',
+    readTime: '3 min read',
+    sections: [
+      {
+        heading: 'The Big Pastry Dates',
+        paragraphs: [
+          'Sweden pairs church history, linguistic drift, and baking promotions with dedicated dates—and supermarkets and office breakrooms will rarely let you forget them.',
+        ],
+        table: {
+          headers: ['Occasion', 'When', 'What to Expect'],
+          rows: [
+            ['Fettisdagen', 'Feb / early Mar', 'Semlor (cardamom bun, mandelmassa, cream; hetvägg debates).'],
+            ['Våffeldagen', 'March 25', 'Heart-shaped waffles from Vårfrudagen pronunciation drift.'],
+            ['Kanelbullens dag', 'October 4', 'Created in 1999 by Hembakningsrådet; crates of cinnamon buns.'],
+          ],
+        },
+      },
+      {
+        heading: 'Honorable Mentions',
+        paragraphs: [
+          'Keep an eye out for Prinsesstårtans vecka in late September and Kladdkakans dag on November 7.',
+        ],
+      },
+    ],
+  },
+  {
     slug: 'plate-model-tallriksmodellen',
     channel: 'swedish-foodie',
     category: 'Nutrition & Meals',
