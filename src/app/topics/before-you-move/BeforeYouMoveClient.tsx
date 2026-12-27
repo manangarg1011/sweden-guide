@@ -5,17 +5,13 @@ import Link from 'next/link';
 import {
   ArrowRight,
   ArrowLeft,
-  Compass,
   ExternalLink,
   FileText,
   Landmark,
   Sparkles,
 } from 'lucide-react';
-import SiteHeader from '@/components/SiteHeader';
-import TopicHero from '@/components/TopicHero';
 import StageTimeline, { type TimelinePhase } from '@/components/StageTimeline';
 import ProgressChecklist, { type ChecklistItem } from '@/components/ProgressChecklist';
-import { TopicPageFooter } from '@/components/TopicPageFooter';
 import CollapsibleSection from '@/components/CollapsibleSection';
 import TabSwitcher, { type TabOption } from '@/components/TabSwitcher';
 
@@ -131,135 +127,122 @@ export function BeforeYouMoveClient() {
   const activePathway = pathwayDetails[applicantType];
 
   return (
-    <div className="min-h-screen bg-[#f8fafc] text-slate-900 font-sans">
-      <SiteHeader variant="subpage" />
-
-      <TopicHero
-        breadcrumbLabel="Before you move"
-        badgeIcon={<Compass size={15} />}
-        badgeText="Stage 01 · Preparation"
-        title="Before you move to Sweden"
-        description="Get your permits, civil documents, temporary housing, and financial buffer sorted before you board your flight—so your first weeks in Sweden go smoothly."
-      />
-
-      <main className="max-w-6xl mx-auto px-5 py-14 space-y-6">
+    <main className="max-w-6xl mx-auto px-5 py-14 space-y-6">
       <Link
-          href="/"
-          className="inline-flex items-center gap-2 text-sm font-semibold text-blue-700 hover:underline"
-        >
-          <ArrowLeft size={16} /> Back to home
-        </Link>
-        {/* 1. Open by default */}
-        <CollapsibleSection
-          eyebrow="Tailor your checklist"
-          title="1. Check your entry & permit pathway"
-          summary="Switch between Non-EU/EEA and EU/EEA requirements."
-          defaultOpen
-        >
-          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-6 border-b border-slate-100">
-            <p className="text-sm text-slate-600">Select your citizenship pathway:</p>
-            <TabSwitcher
-              ariaLabel="Applicant citizenship pathway"
-              variant="pill"
-              options={applicantOptions}
-              value={applicantType}
-              onChange={setApplicantType}
-              className="self-start"
+        href="/"
+        className="inline-flex items-center gap-2 text-sm font-semibold text-blue-700 hover:underline"
+      >
+        <ArrowLeft size={16} /> Back to home
+      </Link>
+
+      {/* 1. Open by default */}
+      <CollapsibleSection
+        eyebrow="Tailor your checklist"
+        title="1. Check your entry & permit pathway"
+        summary="Switch between Non-EU/EEA and EU/EEA requirements."
+        defaultOpen
+      >
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-6 border-b border-slate-100">
+          <p className="text-sm text-slate-600">Select your citizenship pathway:</p>
+          <TabSwitcher
+            ariaLabel="Applicant citizenship pathway"
+            variant="pill"
+            options={applicantOptions}
+            value={applicantType}
+            onChange={setApplicantType}
+            className="self-start"
+          />
+        </div>
+
+        <div className="mt-7 grid lg:grid-cols-3 gap-8 items-start">
+          <div className="lg:col-span-2 space-y-4">
+            <span className="inline-block rounded-full bg-blue-50 text-blue-700 px-3 py-1 text-xs font-semibold">
+              {activePathway.badge}
+            </span>
+            <h3 className="text-xl font-bold">{activePathway.title}</h3>
+            <p className="text-slate-600 leading-relaxed">{activePathway.summary}</p>
+            <ul className="space-y-3 pt-2">
+              {activePathway.keySteps.map((step, idx) => (
+                <li key={step} className="flex items-start gap-3 text-sm text-slate-700">
+                  <span className="w-6 h-6 rounded-full bg-blue-100 text-blue-800 font-bold text-xs grid place-items-center flex-shrink-0 mt-0.5">
+                    {idx + 1}
+                  </span>
+                  <span>{step}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="bg-[#edf4fb] rounded-2xl p-6 border border-blue-100 space-y-4">
+            <div className="flex items-center gap-2 text-blue-800 font-bold text-sm">
+              <Landmark size={18} /> Official Swedish Source
+            </div>
+            <p className="text-xs text-slate-600 leading-relaxed">
+              Immigration rules and salary thresholds change periodically. Always confirm current requirements directly with the responsible Swedish agency.
+            </p>
+            <a
+              href={activePathway.authorityUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-sm font-bold text-blue-700 hover:underline"
+            >
+              {activePathway.authorityLabel} <ExternalLink size={15} />
+            </a>
+          </div>
+        </div>
+      </CollapsibleSection>
+
+      {/* 2. Collapsed by default */}
+      <CollapsibleSection
+        title="2. Recommended preparation timeline"
+        summary="3–6 months out, 1–2 months out, and final 2 weeks."
+      >
+        <StageTimeline phases={timelinePhases} />
+      </CollapsibleSection>
+
+      {/* 3. Collapsed by default */}
+      <CollapsibleSection
+        title="3. Pre-departure document bag & notes"
+        summary="Interactive checklist plus mailbox and next-step guidance."
+      >
+        <div className="grid lg:grid-cols-5 gap-8 items-start">
+          <div className="lg:col-span-3">
+            <ProgressChecklist
+              heading="Pre-departure document bag"
+              subtitle="Click items as you pack them in your carry-on folder."
+              items={preDepartureChecklist}
+              defaultCheckedIds={['passport']}
             />
           </div>
 
-          <div className="mt-7 grid lg:grid-cols-3 gap-8 items-start">
-            <div className="lg:col-span-2 space-y-4">
-              <span className="inline-block rounded-full bg-blue-50 text-blue-700 px-3 py-1 text-xs font-semibold">
-                {activePathway.badge}
-              </span>
-              <h3 className="text-xl font-bold">{activePathway.title}</h3>
-              <p className="text-slate-600 leading-relaxed">{activePathway.summary}</p>
-              <ul className="space-y-3 pt-2">
-                {activePathway.keySteps.map((step, idx) => (
-                  <li key={step} className="flex items-start gap-3 text-sm text-slate-700">
-                    <span className="w-6 h-6 rounded-full bg-blue-100 text-blue-800 font-bold text-xs grid place-items-center flex-shrink-0 mt-0.5">
-                      {idx + 1}
-                    </span>
-                    <span>{step}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="bg-[#edf4fb] rounded-2xl p-6 border border-blue-100 space-y-4">
-              <div className="flex items-center gap-2 text-blue-800 font-bold text-sm">
-                <Landmark size={18} /> Official Swedish Source
+          <div className="lg:col-span-2 space-y-6">
+            <div className="bg-[#102b4c] text-white rounded-3xl p-7 space-y-4">
+              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#f7ce55]">
+                <Sparkles size={15} /> Good to know
               </div>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                Immigration rules and salary thresholds change periodically. Always confirm current requirements directly with the responsible Swedish agency.
+              <h3 className="text-xl font-bold">Why your initial address matters</h3>
+              <p className="text-sm text-blue-100 leading-relaxed">
+                Sweden relies heavily on physical registered mail for your <em>personnummer</em> confirmation and initial bank credentials before you get Mobile BankID. Make sure your name is on the mailbox or listed as a <em>c/o</em> recipient.
               </p>
-              <a
-                href={activePathway.authorityUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-sm font-bold text-blue-700 hover:underline"
+            </div>
+
+            <div className="bg-white rounded-3xl border border-slate-200 p-7 space-y-4">
+              <div className="flex items-center gap-2 font-bold text-slate-900">
+                <FileText size={18} className="text-blue-700" /> Next up in your journey
+              </div>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Once you have your arrival folder ready, explore how housing contracts and population registration work in your first 30 days.
+              </p>
+              <Link
+                href="/topics/housing"
+                className="inline-flex items-center gap-2 bg-[#1558a6] text-white rounded-full px-5 py-2.5 text-sm font-semibold hover:bg-blue-800 transition"
               >
-                {activePathway.authorityLabel} <ExternalLink size={15} />
-              </a>
+                Explore housing guide <ArrowRight size={16} />
+              </Link>
             </div>
           </div>
-        </CollapsibleSection>
-
-        {/* 2. Collapsed by default */}
-        <CollapsibleSection
-          title="2. Recommended preparation timeline"
-          summary="3–6 months out, 1–2 months out, and final 2 weeks."
-        >
-          <StageTimeline phases={timelinePhases} />
-        </CollapsibleSection>
-
-        {/* 3. Collapsed by default */}
-        <CollapsibleSection
-          title="3. Pre-departure document bag & notes"
-          summary="Interactive checklist plus mailbox and next-step guidance."
-        >
-          <div className="grid lg:grid-cols-5 gap-8 items-start">
-            <div className="lg:col-span-3">
-              <ProgressChecklist
-                heading="Pre-departure document bag"
-                subtitle="Click items as you pack them in your carry-on folder."
-                items={preDepartureChecklist}
-                defaultCheckedIds={['passport']}
-              />
-            </div>
-
-            <div className="lg:col-span-2 space-y-6">
-              <div className="bg-[#102b4c] text-white rounded-3xl p-7 space-y-4">
-                <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#f7ce55]">
-                  <Sparkles size={15} /> Good to know
-                </div>
-                <h3 className="text-xl font-bold">Why your initial address matters</h3>
-                <p className="text-sm text-blue-100 leading-relaxed">
-                  Sweden relies heavily on physical registered mail for your <em>personnummer</em> confirmation and initial bank credentials before you get Mobile BankID. Make sure your name is on the mailbox or listed as a <em>c/o</em> recipient.
-                </p>
-              </div>
-
-              <div className="bg-white rounded-3xl border border-slate-200 p-7 space-y-4">
-                <div className="flex items-center gap-2 font-bold text-slate-900">
-                  <FileText size={18} className="text-blue-700" /> Next up in your journey
-                </div>
-                <p className="text-sm text-slate-600 leading-relaxed">
-                  Once you have your arrival folder ready, explore how housing contracts and population registration work in your first 30 days.
-                </p>
-                <Link
-                  href="/topics/housing"
-                  className="inline-flex items-center gap-2 bg-[#1558a6] text-white rounded-full px-5 py-2.5 text-sm font-semibold hover:bg-blue-800 transition"
-                >
-                  Explore housing guide <ArrowRight size={16} />
-                </Link>
-              </div>
-            </div>
-          </div>
-        </CollapsibleSection>
-      </main>
-
-      <TopicPageFooter />
-    </div>
+        </div>
+      </CollapsibleSection>
+    </main>
   );
 }

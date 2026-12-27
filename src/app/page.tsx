@@ -38,7 +38,7 @@ const topics = [
     desc: 'Permits, documents and planning your arrival.',
     icon: Compass,
     color: 'bg-blue-50 text-blue-700',
-    href: '/topics/before-you-move',
+    href: '/topics/before-you-move?from=topics',
   },
   {
     title: 'Housing',
@@ -89,7 +89,7 @@ const starterStages = [
     stage: '01',
     title: 'Before arrival',
     desc: 'Understand permits, documents, and how to plan your move.',
-    href: '/topics/before-you-move',
+    href: '/topics/before-you-move?from=first-steps',
     icon: Compass,
     color: 'bg-blue-50 text-blue-700',
   },
@@ -153,7 +153,7 @@ export default function HomePage() {
               </p>
               <div className="flex flex-wrap gap-3 mt-9">
                 <Link
-                  href="/topics/before-you-move"
+                  href="/topics/before-you-move?from=hero"
                   className="bg-[#f7ce55] hover:bg-yellow-300 text-slate-950 rounded-full px-7 py-3.5 font-bold flex items-center gap-2 transition"
                 >
                   Start: Before you move <ArrowRight size={18} />
