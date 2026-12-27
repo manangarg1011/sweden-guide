@@ -205,7 +205,7 @@ const officialSources = [
       ['BankID (Official Info & How to Get It)', 'https://www.bankid.com/en/individuals/get-bankid'],
       [
         'Polisen — SverigeID (State e-ID)',
-        'https://polisen.se/aktuellt/nyheter/nationell/2026/december/idag-lanserar-polismyndigheten-den-statliga-e-legitimationen-sverigeid/',
+        'https://polisen.se/tjanster-tillstand/pass-och-nationellt-id-kort/statlig-e-legitimation-sverigeid-support/',
       ],
       ['Freja eID (Alternative Digital ID)', 'https://frejaeid.com/en/home'],
       ['Swish (Official Site)', 'https://www.swish.nu/'],
@@ -418,7 +418,7 @@ export function WorkAndMoneyClient() {
               <div className="rounded-xl bg-blue-50 border border-blue-200 p-4 text-xs text-slate-700 space-y-1">
                 <div className="font-bold text-blue-950">2027 Rollout — SverigeID</div>
                 <p>
-                  Polisen’s <strong>SverigeID</strong> (launched December 2026 as a Level 4 state e-ID tied to a physical ID card) continues expanding across agencies in <strong>2027</strong>. It complements rather than replaces BankID for banking and Swish.
+                  Polisen’s <strong>SverigeID</strong> (launched December 2026 as a Level 4 state e-ID tied to a physical ID card, starting on Police <em>Mina sidor</em>) continues expanding across agencies in <strong>2027</strong>. It complements rather than replaces BankID for banking and Swish.
                 </p>
               </div>
               <div className="rounded-xl bg-slate-50 border border-slate-200 p-4 text-xs text-slate-600">
