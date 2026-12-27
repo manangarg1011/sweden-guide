@@ -20,16 +20,16 @@ import StatusBadge, { type StatusVariant } from '@/components/StatusBadge';
 import { TopicPageFooter } from '@/components/TopicPageFooter';
 
 export const metadata: Metadata = {
-  title: 'Nowyouknow — Moving & Living in Sweden (2026–2027 Guide)',
+  title: 'Nowyouknow — Moving & Living in Sweden (2027 Guide)',
   description:
-    'Practical 2026–2027 guides and tools for permits, housing, first 30 days, healthcare, family, education, and work & money in Sweden.',
+    'Practical 2027 guides and tools for permits, housing, first 30 days, healthcare, family, education, and work & money in Sweden.',
   alternates: {
     canonical: '/',
   },
   openGraph: {
-    title: 'Nowyouknow — Moving & Living in Sweden (2026–2027 Guide)',
+    title: 'Nowyouknow — Moving & Living in Sweden (2027 Guide)',
     description:
-      'Practical 2026–2027 guides and tools for permits, housing, first 30 days, healthcare, family, education, and work & money in Sweden.',
+      'Practical 2027 guides and tools for permits, housing, first 30 days, healthcare, family, education, and work & money in Sweden.',
     url: '/',
   },
 };

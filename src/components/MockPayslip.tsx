@@ -1,8 +1,9 @@
 'use client';
 
-import { useMemo, useState } from 'react';
-import { FileText, Info, Receipt } from 'lucide-react';
+import { useMemo } from 'react';
+import { FileText, Info, Receipt, RotateCcw } from 'lucide-react';
 import TabSwitcher, { type TabOption } from '@/components/TabSwitcher';
+import { useLocalStorageState } from '@/hooks/useLocalStorageState';
 
 type HighlightKey =
   | 'bruttolon'
@@ -12,6 +13,26 @@ type HighlightKey =
   | 'semesterdagar';
 
 type SupplementRate = '0.43' | '0.8';
+
+interface MockPayslipState {
+  grossSalary: number;
+  taxTable: number;
+  vacationAllowance: number;
+  vacationDaysTaken: number;
+  supplementRate: SupplementRate;
+  activeKey: HighlightKey;
+}
+
+const STORAGE_KEY = 'work-and-money:mock-payslip';
+
+const DEFAULT_STATE: MockPayslipState = {
+  grossSalary: 45000,
+  taxTable: 33,
+  vacationAllowance: 30,
+  vacationDaysTaken: 2,
+  supplementRate: '0.43',
+  activeKey: 'bruttolon',
+};
 
 const supplementOptions: readonly TabOption<SupplementRate>[] = [
   { value: '0.43', label: '0.43% / day (Unionen style)' },
@@ -58,12 +79,19 @@ const formatKr = (n: number) =>
   `${Math.round(n).toLocaleString('sv-SE').replace(/\u00a0/g, ' ')} kr`;
 
 export default function MockPayslip() {
-  const [grossSalary, setGrossSalary] = useState<number>(45000);
-  const [taxTable, setTaxTable] = useState<number>(33);
-  const [vacationAllowance, setVacationAllowance] = useState<number>(30);
-  const [vacationDaysTaken, setVacationDaysTaken] = useState<number>(2);
-  const [supplementRate, setSupplementRate] = useState<SupplementRate>('0.43');
-  const [activeKey, setActiveKey] = useState<HighlightKey>('bruttolon');
+  const [form, setForm, resetForm] = useLocalStorageState<MockPayslipState>(
+    STORAGE_KEY,
+    DEFAULT_STATE
+  );
+
+  const {
+    grossSalary,
+    taxTable,
+    vacationAllowance,
+    vacationDaysTaken,
+    supplementRate,
+    activeKey,
+  } = form;
 
   const clampedDaysTaken = Math.min(vacationDaysTaken, vacationAllowance);
 
@@ -114,13 +142,24 @@ export default function MockPayslip() {
             </p>
           </div>
         </div>
-        <TabSwitcher
-          ariaLabel="Vacation supplement rate"
-          variant="pill"
-          options={supplementOptions}
-          value={supplementRate}
-          onChange={setSupplementRate}
-        />
+        <div className="flex flex-wrap items-center gap-2.5">
+          <TabSwitcher
+            ariaLabel="Vacation supplement rate"
+            variant="pill"
+            options={supplementOptions}
+            value={supplementRate}
+            onChange={(nextRate) =>
+              setForm((prev) => ({ ...prev, supplementRate: nextRate }))
+            }
+          />
+          <button
+            type="button"
+            onClick={resetForm}
+            className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition-colors"
+          >
+            <RotateCcw size={13} /> Reset
+          </button>
+        </div>
       </div>
 
       {/* Controls */}
@@ -137,7 +176,9 @@ export default function MockPayslip() {
             max={95000}
             step={1000}
             value={grossSalary}
-            onChange={(e) => setGrossSalary(Number(e.target.value))}
+            onChange={(e) =>
+              setForm((prev) => ({ ...prev, grossSalary: Number(e.target.value) }))
+            }
             className="w-full accent-[#1558a6]"
           />
         </div>
@@ -154,7 +195,9 @@ export default function MockPayslip() {
             max={36}
             step={1}
             value={taxTable}
-            onChange={(e) => setTaxTable(Number(e.target.value))}
+            onChange={(e) =>
+              setForm((prev) => ({ ...prev, taxTable: Number(e.target.value) }))
+            }
             className="w-full accent-[#1558a6]"
           />
         </div>
@@ -173,8 +216,11 @@ export default function MockPayslip() {
             value={vacationAllowance}
             onChange={(e) => {
               const nextAllowance = Number(e.target.value);
-              setVacationAllowance(nextAllowance);
-              setVacationDaysTaken((prev) => Math.min(prev, nextAllowance));
+              setForm((prev) => ({
+                ...prev,
+                vacationAllowance: nextAllowance,
+                vacationDaysTaken: Math.min(prev.vacationDaysTaken, nextAllowance),
+              }));
             }}
             className="w-full accent-[#1558a6]"
           />
@@ -192,7 +238,12 @@ export default function MockPayslip() {
             max={vacationAllowance}
             step={1}
             value={clampedDaysTaken}
-            onChange={(e) => setVacationDaysTaken(Number(e.target.value))}
+            onChange={(e) =>
+              setForm((prev) => ({
+                ...prev,
+                vacationDaysTaken: Number(e.target.value),
+              }))
+            }
             className="w-full accent-[#1558a6]"
           />
         </div>
@@ -209,14 +260,20 @@ export default function MockPayslip() {
           </div>
 
           <div className="p-4 space-y-1">
-            <button type="button" onClick={() => setActiveKey('bruttolon')} className={rowClass('bruttolon')}>
+            <button
+              type="button"
+              onClick={() => setForm((prev) => ({ ...prev, activeKey: 'bruttolon' }))}
+              className={rowClass('bruttolon')}
+            >
               <span className="font-semibold text-slate-900">Månadslön (Bruttolön)</span>
               <span className="font-semibold tabular-nums">{formatKr(grossSalary)}</span>
             </button>
 
             <button
               type="button"
-              onClick={() => setActiveKey('semestertillagg')}
+              onClick={() =>
+                setForm((prev) => ({ ...prev, activeKey: 'semestertillagg' }))
+              }
               className={rowClass('semestertillagg')}
             >
               <span>
@@ -232,7 +289,9 @@ export default function MockPayslip() {
 
             <button
               type="button"
-              onClick={() => setActiveKey('preliminarskatt')}
+              onClick={() =>
+                setForm((prev) => ({ ...prev, activeKey: 'preliminarskatt' }))
+              }
               className={rowClass('preliminarskatt')}
             >
               <span>
@@ -249,7 +308,7 @@ export default function MockPayslip() {
             <div className="pt-2 border-t border-slate-200">
               <button
                 type="button"
-                onClick={() => setActiveKey('nettolon')}
+                onClick={() => setForm((prev) => ({ ...prev, activeKey: 'nettolon' }))}
                 className="w-full flex items-center justify-between px-3 py-3 rounded-xl text-left border bg-emerald-50/70 border-emerald-200"
               >
                 <span>
@@ -265,7 +324,9 @@ export default function MockPayslip() {
 
           <button
             type="button"
-            onClick={() => setActiveKey('semesterdagar')}
+            onClick={() =>
+              setForm((prev) => ({ ...prev, activeKey: 'semesterdagar' }))
+            }
             className="w-full px-5 py-3 border-t border-slate-100 bg-slate-50/80 flex flex-wrap items-center justify-between gap-2 text-xs text-left"
           >
             <span className="font-bold text-slate-800">Semesterdagar kvar:</span>

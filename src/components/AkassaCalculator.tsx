@@ -1,10 +1,27 @@
 'use client';
 
-import { useMemo, useState } from 'react';
-import { Calculator, AlertCircle, CheckCircle2, Info } from 'lucide-react';
+import { useMemo } from 'react';
+import { Calculator, AlertCircle, CheckCircle2, Info, RotateCcw } from 'lucide-react';
 import TabSwitcher, { type TabOption } from '@/components/TabSwitcher';
+import { useLocalStorageState } from '@/hooks/useLocalStorageState';
 
 type MembershipTier = '12plus' | '6to11' | '0to5';
+
+interface AkassaFormState {
+  monthlySalary: number;
+  monthsWorked: number;
+  membershipTier: MembershipTier;
+  consecutiveFour: boolean;
+}
+
+const STORAGE_KEY = 'work-and-money:akassa-calculator';
+
+const DEFAULT_STATE: AkassaFormState = {
+  monthlySalary: 38000,
+  monthsWorked: 12,
+  membershipTier: '12plus',
+  consecutiveFour: true,
+};
 
 const membershipOptions: readonly TabOption<MembershipTier>[] = [
   { value: '12plus', label: '12+ months (80%)' },
@@ -30,10 +47,12 @@ const formatSEK = (amount: number) =>
   }).format(Math.round(amount));
 
 export default function AkassaCalculator() {
-  const [monthlySalary, setMonthlySalary] = useState<number>(38000);
-  const [monthsWorked, setMonthsWorked] = useState<number>(12);
-  const [membershipTier, setMembershipTier] = useState<MembershipTier>('12plus');
-  const [consecutiveFour, setConsecutiveFour] = useState<boolean>(true);
+  const [form, setForm, resetForm] = useLocalStorageState<AkassaFormState>(
+    STORAGE_KEY,
+    DEFAULT_STATE
+  );
+
+  const { monthlySalary, monthsWorked, membershipTier, consecutiveFour } = form;
 
   const result = useMemo(() => {
     const total12MonthIncome = monthlySalary * monthsWorked;
@@ -91,18 +110,26 @@ export default function AkassaCalculator() {
 
   return (
     <div className="rounded-3xl border border-slate-200 bg-slate-50/70 p-6 md:p-7 space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-4 border-b border-slate-200">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 border-b border-slate-200">
         <div className="flex items-center gap-2.5">
           <span className="w-9 h-9 rounded-xl bg-blue-100 text-blue-700 grid place-items-center shrink-0">
             <Calculator size={18} />
           </span>
           <div>
-            <h4 className="font-bold text-slate-900">A-kassa Benefit Estimator (2026 Rules)</h4>
+            <h4 className="font-bold text-slate-900">A-kassa Benefit Estimator (2027 Rules)</h4>
             <p className="text-xs text-slate-600">
               Before-tax monthly estimate based on the SEK 34,000 income ceiling.
             </p>
           </div>
         </div>
+
+        <button
+          type="button"
+          onClick={resetForm}
+          className="inline-flex items-center gap-1.5 self-start sm:self-auto rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition-colors"
+        >
+          <RotateCcw size={13} /> Reset
+        </button>
       </div>
 
       {/* Controls */}
@@ -121,7 +148,9 @@ export default function AkassaCalculator() {
             max={75000}
             step={500}
             value={monthlySalary}
-            onChange={(e) => setMonthlySalary(Number(e.target.value))}
+            onChange={(e) =>
+              setForm((prev) => ({ ...prev, monthlySalary: Number(e.target.value) }))
+            }
             className="w-full accent-[#1558a6]"
           />
           <div className="flex justify-between text-[11px] text-slate-500">
@@ -145,7 +174,9 @@ export default function AkassaCalculator() {
             max={12}
             step={1}
             value={monthsWorked}
-            onChange={(e) => setMonthsWorked(Number(e.target.value))}
+            onChange={(e) =>
+              setForm((prev) => ({ ...prev, monthsWorked: Number(e.target.value) }))
+            }
             className="w-full accent-[#1558a6]"
           />
           <div className="flex justify-between text-[11px] text-slate-500">
@@ -163,7 +194,9 @@ export default function AkassaCalculator() {
           variant="pill"
           options={membershipOptions}
           value={membershipTier}
-          onChange={setMembershipTier}
+          onChange={(nextTier) =>
+            setForm((prev) => ({ ...prev, membershipTier: nextTier }))
+          }
           className="w-fit"
         />
       </div>
@@ -173,7 +206,9 @@ export default function AkassaCalculator() {
           <input
             type="checkbox"
             checked={consecutiveFour}
-            onChange={(e) => setConsecutiveFour(e.target.checked)}
+            onChange={(e) =>
+              setForm((prev) => ({ ...prev, consecutiveFour: e.target.checked }))
+            }
             className="rounded border-slate-300 text-blue-700 focus:ring-blue-300"
           />
           These 4+ months were consecutive (for the 66-day alternative rule)

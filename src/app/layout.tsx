@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     template: '%s | Nowyouknow',
   },
   description:
-    'Practical 2026 guides and calculators for banking, BankID, housing, healthcare, A-kassa, and ISK investing in Sweden.',
+    'Practical 2027 guides and calculators for banking, BankID, housing, healthcare, A-kassa, and ISK investing in Sweden.',
   openGraph: {
     type: 'website',
     siteName: 'Nowyouknow',

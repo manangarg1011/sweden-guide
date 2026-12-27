@@ -9,6 +9,7 @@ interface CollapsibleSectionProps {
   title: string;
   summary?: string;
   defaultOpen?: boolean;
+  keepMounted?: boolean;
   collapsedLabel?: string;
   expandedLabel?: string;
   children: ReactNode;
@@ -20,11 +21,15 @@ export default function CollapsibleSection({
   title,
   summary,
   defaultOpen = false,
+  keepMounted = false,
   collapsedLabel = 'Know more',
   expandedLabel = 'Show less',
   children,
 }: CollapsibleSectionProps) {
   const [isOpen, setIsOpen] = useState(defaultOpen);
+
+  const panelClassName =
+    'px-7 md:px-10 pb-8 md:pb-10 pt-4 border-t border-slate-100';
 
   return (
     <section
@@ -64,10 +69,15 @@ export default function CollapsibleSection({
         </div>
       </button>
 
-      {isOpen && (
-        <div className="px-7 md:px-10 pb-8 md:pb-10 pt-4 border-t border-slate-100">
+      {keepMounted ? (
+        <div
+          className={isOpen ? panelClassName : 'hidden'}
+          aria-hidden={!isOpen}
+        >
           {children}
         </div>
+      ) : (
+        isOpen && <div className={panelClassName}>{children}</div>
       )}
     </section>
   );
