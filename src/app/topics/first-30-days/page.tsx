@@ -1,12 +1,17 @@
 import { CalendarCheck } from 'lucide-react';
 import { createTopicMetadata } from '@/lib/seo';
 import SiteHeader from '@/components/SiteHeader';
-import TopicHero from '@/components/TopicHero';
+import TopicHero, { type TopicBreadcrumbItem } from '@/components/TopicHero';
 import { TopicPageFooter } from '@/components/TopicPageFooter';
 import { First30DaysClient } from './First30DaysClient';
 
+const FIRST_STEPS_BREADCRUMBS: readonly TopicBreadcrumbItem[] = [
+  { label: 'Home', href: '/' },
+  { label: 'First Steps', href: '/#first-steps' },
+];
+
 export const metadata = createTopicMetadata({
-  title: 'First 30 Days in Sweden (2026 Arrival Guide)',
+  title: 'First 30 Days in Sweden (2027 Arrival Guide)',
   description:
     'Step-by-step guide to the Swedish setup chain: housing & address, personnummer, Swedish ID card, bank account, BankID, Swish, and Kivra.',
   path: '/topics/first-30-days',
@@ -19,6 +24,7 @@ export default function First30DaysPage() {
 
       <TopicHero
         breadcrumbLabel="First 30 days"
+        breadcrumbs={FIRST_STEPS_BREADCRUMBS}
         badgeIcon={<CalendarCheck size={15} />}
         badgeText="Stage 02 · Arrival"
         title="First 30 Days in Sweden"
