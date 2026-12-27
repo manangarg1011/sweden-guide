@@ -18,7 +18,6 @@ const BREADCRUMBS_BY_SOURCE: Record<EntrySource, readonly TopicBreadcrumbItem[]>
   ],
   hero: [
     { label: 'Home', href: '/' },
-    { label: 'Overview', href: '/#top' },
   ],
 };
 
@@ -55,7 +54,7 @@ export default async function BeforeYouMovePage({
         badgeIcon={<Compass size={15} />}
         badgeText="Stage 01 · Preparation"
         title="Before you move to Sweden"
-        description="Get your permits, civil documents, temporary housing, and financial buffer sorted before you board your flight—so your first weeks in Sweden go smoothly."
+        description="Get your permits, civil documents, temporary housing, and financial buffer sorted before you board your flight so your first weeks in Sweden go smoothly."
       />
 
       <BeforeYouMoveClient />
