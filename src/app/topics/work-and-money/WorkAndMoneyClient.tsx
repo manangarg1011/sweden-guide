@@ -217,7 +217,7 @@ const officialSources = [
   {
     group: 'International Transfers & Investing',
     links: [
-      ['Wise (International Money Transfers)', 'https://wise.com/gb/send-money/'],
+      ['Wise (International Money Transfers)', 'https://wise.com/'],
       ['Remitly (International Money Transfers)', 'https://www.remitly.com/'],
       ['Avanza (ISK & Investing Overview)', 'https://www.avanza.se/'],
       ['Nordnet (Investing & Savings)', 'https://www.nordnet.se/'],
@@ -226,10 +226,7 @@ const officialSources = [
   {
     group: 'Taxes, Credit Records & Pensions',
     links: [
-      [
-        'Skatteverket (Declaring Taxes & ISK)',
-        'https://www.skatteverket.se/privat/skatter/vardepapper/investeringssparkontoisk.4.5fc8c94513259a4ba1d800037851.html',
-      ],
+      ['Skatteverket (Taxes & ISK)', 'https://www.skatteverket.se/'],
       ['Kronofogden (Betalningsanmärkning)', 'https://kronofogden.se/'],
       ['Pensionsmyndigheten (Swedish Pensions Agency)', 'https://www.pensionsmyndigheten.se/'],
     ],
@@ -239,7 +236,7 @@ const officialSources = [
     links: [
       ['Sveriges a-kassor (Unemployment Benefits & Current Rules)', 'https://www.sverigesakassor.se/'],
       ['Fackförbundet ST (Anställningsformer)', 'https://st.org/'],
-      ['Revea (Summary of Sweden’s Employment Protection Act / LAS)', 'https://revea.se/'],
+      ['Arbetsdomstolen (Labor Court & Case Law)', 'https://www.arbetsdomstolen.se/'],
       ['Konsumenternas (Home Insurance Guide)', 'https://www.konsumenternas.se/'],
       ['Polisen (Protect Yourself Against Fraud)', 'https://polisen.se/en/'],
     ],
