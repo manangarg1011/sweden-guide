@@ -11,12 +11,10 @@ import {
   Compass,
   BookOpen,
   ShieldCheck,
-  Clock,
   CalendarCheck,
   Users,
 } from 'lucide-react';
 import SiteHeader from '@/components/SiteHeader';
-import StatusBadge, { type StatusVariant } from '@/components/StatusBadge';
 import { TopicPageFooter } from '@/components/TopicPageFooter';
 
 export const metadata: Metadata = {
@@ -41,7 +39,6 @@ const topics = [
     icon: Compass,
     color: 'bg-blue-50 text-blue-700',
     href: '/topics/before-you-move',
-    status: 'available' as StatusVariant,
   },
   {
     title: 'Housing',
@@ -49,7 +46,6 @@ const topics = [
     icon: Home,
     color: 'bg-amber-50 text-amber-700',
     href: '/topics/housing',
-    status: 'available' as StatusVariant,
   },
   {
     title: 'Work & money',
@@ -57,7 +53,6 @@ const topics = [
     icon: BriefcaseBusiness,
     color: 'bg-green-50 text-green-700',
     href: '/topics/work-and-money',
-    status: 'available' as StatusVariant,
   },
   {
     title: 'Healthcare',
@@ -65,7 +60,6 @@ const topics = [
     icon: HeartPulse,
     color: 'bg-rose-50 text-rose-700',
     href: '/topics/healthcare',
-    status: 'available' as StatusVariant,
   },
   {
     title: 'Family',
@@ -73,7 +67,6 @@ const topics = [
     icon: Users,
     color: 'bg-purple-50 text-purple-700',
     href: '/topics/family',
-    status: 'available' as StatusVariant,
   },
   {
     title: 'Education',
@@ -81,7 +74,6 @@ const topics = [
     icon: GraduationCap,
     color: 'bg-indigo-50 text-indigo-700',
     href: '/topics/education',
-    status: 'available' as StatusVariant,
   },
   {
     title: 'Laws & rights',
@@ -89,7 +81,6 @@ const topics = [
     icon: Landmark,
     color: 'bg-slate-100 text-slate-700',
     href: '/topics/laws-and-rights',
-    status: 'available' as StatusVariant,
   },
 ];
 
@@ -118,7 +109,6 @@ const guides = [
     title: 'Understanding personnummer',
     desc: 'What a Swedish personal identity number is and where to find official guidance.',
     time: '5 min read',
-    status: 'available' as StatusVariant,
     href: '/topics/personnummer',
   },
   {
@@ -126,41 +116,20 @@ const guides = [
     title: 'Banking, BankID and Swish',
     desc: 'Get familiar with the services you will hear about most.',
     time: '4 min read',
-    status: 'available' as StatusVariant,
     href: '/topics/banking-bankid-swish',
   },
   {
     category: 'Money & taxes',
     title: 'Taxes, ISK & A-kassa basics',
-    desc: 'A plain-English overview of 2026–2027 tax thresholds, ISK rules, and unemployment cover.',
+    desc: 'A plain-English overview of 2027 tax thresholds, ISK rules, and unemployment cover.',
     time: '6 min read',
-    status: 'coming-soon' as StatusVariant,
-    href: null,
+    href: '/topics/taxes-isk-akassa',
   },
 ];
 
 export default function HomePage() {
   return (
     <div className="min-h-screen bg-[#f8fafc] text-slate-900 font-sans">
-      {/* Work-in-Progress Announcement Bar */}
-      <div className="bg-[#0b376c] text-blue-100 text-xs py-2.5 px-5 border-b border-white/10">
-        <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-[#f7ce55] animate-pulse" />
-            <span>
-              <strong className="text-white">Early preview:</strong> We are actively building out our static topic guides.{' '}
-              <Link
-                href="/topics/before-you-move"
-                className="underline text-[#f7ce55] hover:text-yellow-200 font-medium"
-              >
-                Start with &ldquo;Before you move&rdquo; →
-              </Link>
-            </span>
-          </span>
-          <span className="text-blue-200/80 hidden sm:inline">More topics &amp; accounts coming soon</span>
-        </div>
-      </div>
-
       {/* Header */}
       <SiteHeader variant="home" />
 
@@ -243,57 +212,32 @@ export default function HomePage() {
                 Everything you need, organized simply.
               </h2>
               <p className="text-slate-600 mt-3 max-w-2xl">
-                We are publishing topic guides step by step. Start with <strong>Before you move</strong> today while the final section is being prepared.
+                Browse core topic guides across arrival, housing, work, healthcare, family, education, and rights.
               </p>
             </div>
           </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {topics.map((t) => {
-              const isAvailable = t.status === 'available';
-
-              const cardContent = (
-                <>
-                  <div className="flex items-start justify-between gap-3">
-                    <span className={`w-12 h-12 rounded-xl grid place-items-center ${t.color}`}>
-                      <t.icon size={24} />
-                    </span>
-
-                    <StatusBadge status={t.status} />
-                  </div>
-
-                  <h3 className="font-bold text-xl mt-6">{t.title}</h3>
-                  <p className="text-slate-600 text-sm leading-relaxed mt-2 min-h-12">{t.desc}</p>
-
-                  {isAvailable ? (
-                    <span className="mt-5 inline-flex items-center gap-2 text-blue-700 text-sm font-semibold">
-                      Open topic guide <ArrowRight size={15} className="group-hover:translate-x-1 transition" />
-                    </span>
-                  ) : (
-                    <span className="mt-5 inline-flex items-center gap-2 text-slate-400 text-sm font-medium">
-                      Page in progress
-                    </span>
-                  )}
-                </>
-              );
-
-              return isAvailable ? (
-                <Link
-                  href={t.href}
-                  key={t.title}
-                  className="bg-white border-2 border-blue-200 rounded-2xl p-7 hover:border-blue-400 hover:shadow-lg transition group"
-                >
-                  {cardContent}
-                </Link>
-              ) : (
-                <div
-                  key={t.title}
-                  className="bg-white/80 border border-slate-200 rounded-2xl p-7 opacity-90"
-                >
-                  {cardContent}
+            {topics.map((t) => (
+              <Link
+                href={t.href}
+                key={t.title}
+                className="bg-white border-2 border-blue-200 rounded-2xl p-7 hover:border-blue-400 hover:shadow-lg transition group"
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <span className={`w-12 h-12 rounded-xl grid place-items-center ${t.color}`}>
+                    <t.icon size={24} />
+                  </span>
                 </div>
-              );
-            })}
+
+                <h3 className="font-bold text-xl mt-6">{t.title}</h3>
+                <p className="text-slate-600 text-sm leading-relaxed mt-2 min-h-12">{t.desc}</p>
+
+                <span className="mt-5 inline-flex items-center gap-2 text-blue-700 text-sm font-semibold">
+                  Open topic guide <ArrowRight size={15} className="group-hover:translate-x-1 transition" />
+                </span>
+              </Link>
+            ))}
           </div>
         </section>
 
@@ -354,45 +298,28 @@ export default function HomePage() {
           </div>
 
           <div className="grid md:grid-cols-3 gap-5">
-            {guides.map((g) => {
-              const isAvailable = g.status === 'available';
-              const cardBody = (
-                <>
-                  <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="flex items-center gap-2 text-blue-700 text-sm font-semibold">
-                        <BookOpen size={16} />
-                        {g.category}
-                      </span>
-                      <StatusBadge status={g.status} />
-                    </div>
-                    <h3 className="text-xl font-bold mt-5">{g.title}</h3>
-                    <p className="text-slate-600 text-sm leading-relaxed mt-3">{g.desc}</p>
+            {guides.map((g) => (
+              <Link
+                key={g.title}
+                href={g.href}
+                className="bg-white rounded-2xl border-2 border-blue-200 p-7 flex flex-col justify-between hover:border-blue-400 hover:shadow-lg transition"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="flex items-center gap-2 text-blue-700 text-sm font-semibold">
+                      <BookOpen size={16} />
+                      {g.category}
+                    </span>
                   </div>
-                  <div className="mt-7 pt-5 border-t border-slate-100 text-xs text-slate-500 flex justify-between">
-                    <span>{g.time}</span>
-                    <span>{isAvailable ? 'Open guide →' : 'Publishing soon'}</span>
-                  </div>
-                </>
-              );
-
-              return g.href ? (
-                <Link
-                  key={g.title}
-                  href={g.href}
-                  className="bg-white rounded-2xl border-2 border-blue-200 p-7 flex flex-col justify-between hover:border-blue-400 hover:shadow-lg transition"
-                >
-                  {cardBody}
-                </Link>
-              ) : (
-                <article
-                  key={g.title}
-                  className="bg-white rounded-2xl border border-slate-200 p-7 flex flex-col justify-between"
-                >
-                  {cardBody}
-                </article>
-              );
-            })}
+                  <h3 className="text-xl font-bold mt-5">{g.title}</h3>
+                  <p className="text-slate-600 text-sm leading-relaxed mt-3">{g.desc}</p>
+                </div>
+                <div className="mt-7 pt-5 border-t border-slate-100 text-xs text-slate-500 flex justify-between">
+                  <span>{g.time}</span>
+                  <span>Open guide →</span>
+                </div>
+              </Link>
+            ))}
           </div>
         </section>
 

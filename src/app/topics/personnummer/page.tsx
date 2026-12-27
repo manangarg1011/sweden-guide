@@ -1,9 +1,14 @@
 import { Fingerprint } from 'lucide-react';
 import { createTopicMetadata } from '@/lib/seo';
 import SiteHeader from '@/components/SiteHeader';
-import TopicHero from '@/components/TopicHero';
+import TopicHero, { type TopicBreadcrumbItem } from '@/components/TopicHero';
 import { TopicPageFooter } from '@/components/TopicPageFooter';
 import { PersonnummerClient } from './PersonnummerClient';
+
+const GUIDE_BREADCRUMBS: readonly TopicBreadcrumbItem[] = [
+  { label: 'Home', href: '/' },
+  { label: 'Deep-dive guides', href: '/#guides' },
+];
 
 export const metadata = createTopicMetadata({
   title: 'Understanding Personnummer in Sweden (2026 Guide)',
@@ -19,6 +24,7 @@ export default function PersonnummerPage() {
 
       <TopicHero
         breadcrumbLabel="Personnummer"
+        breadcrumbs={GUIDE_BREADCRUMBS}
         badgeIcon={<Fingerprint size={15} />}
         badgeText="Deep-Dive Guide · 2026 Edition"
         title="Understanding Personnummer"

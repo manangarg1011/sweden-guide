@@ -14,10 +14,7 @@ import {
   ShieldCheck,
   Smartphone,
 } from 'lucide-react';
-import SiteHeader from '@/components/SiteHeader';
-import TopicHero from '@/components/TopicHero';
 import ProgressChecklist, { type ChecklistItem } from '@/components/ProgressChecklist';
-import { TopicPageFooter } from '@/components/TopicPageFooter';
 import CollapsibleSection from '@/components/CollapsibleSection';
 import TabSwitcher, { type TabOption } from '@/components/TabSwitcher';
 
@@ -214,226 +211,212 @@ export default function BankingBankIdSwishClient() {
   const currentUseCase = useCaseDetails[activeUseCase];
 
   return (
-    <div className="min-h-screen bg-[#f8fafc] text-slate-900 font-sans">
-      <SiteHeader variant="subpage" />
+    <main className="max-w-6xl mx-auto px-5 py-10 space-y-6">
+      <Link
+        href="/"
+        className="inline-flex items-center gap-2 text-sm font-semibold text-blue-700 hover:underline"
+      >
+        <ArrowLeft size={16} /> Back to home
+      </Link>
 
-      <TopicHero
-        breadcrumbLabel="Banking, BankID & Swish"
-        badgeIcon={<ShieldCheck size={15} />}
-        badgeText="Deep-Dive Guide · 2026 Edition"
-        title="Banking, BankID & Swish in Sweden"
-        description="How Swedish bank accounts, Mobile BankID, SverigeID, and Swish work together—setup order, 2026 safety features, Riksbank cash advice, and scams to avoid."
-      />
+      {/* Section 1: The Everyday Trio */}
+      <CollapsibleSection
+        eyebrow="The essentials"
+        title="1. What Are They? (The Everyday Trio)"
+        summary="Compare your Swedish bank account, BankID / SverigeID, and Swish."
+        defaultOpen
+      >
+        <TabSwitcher
+          ariaLabel="Swedish banking essentials"
+          variant="pill"
+          options={trioOptions}
+          value={activeTrio}
+          onChange={setActiveTrio}
+          className="mb-6"
+        />
 
-      <main className="max-w-6xl mx-auto px-5 py-10 space-y-6">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-2 text-sm font-semibold text-blue-700 hover:underline"
-        >
-          <ArrowLeft size={16} /> Back to home
-        </Link>
+        <div className="space-y-4">
+          <span className="inline-block rounded-full bg-blue-50 text-blue-700 px-3 py-1 text-xs font-semibold">
+            {currentTrio.badge}
+          </span>
+          <h3 className="text-xl font-bold text-slate-900">{currentTrio.title}</h3>
+          <p className="text-sm text-slate-600 leading-relaxed">{currentTrio.summary}</p>
+          <ul className="space-y-2.5 text-sm text-slate-700">
+            {currentTrio.points.map((pt) => (
+              <li key={pt} className="flex items-start gap-2.5">
+                <FileCheck2 size={16} className="text-blue-700 shrink-0 mt-0.5" />
+                <span>{pt}</span>
+              </li>
+            ))}
+          </ul>
+          {currentTrio.calloutText && (
+            <div
+              className={`rounded-xl p-4 text-sm border ${
+                currentTrio.calloutTone === 'amber'
+                  ? 'bg-amber-50 border-amber-200 text-amber-950'
+                  : 'bg-[#edf4fb] border-blue-100 text-slate-700'
+              }`}
+            >
+              <strong className={currentTrio.calloutTone === 'amber' ? 'text-amber-900' : 'text-blue-900'}>
+                {currentTrio.calloutTitle}:
+              </strong>{' '}
+              {currentTrio.calloutText}
+            </div>
+          )}
+        </div>
+      </CollapsibleSection>
 
-        {/* Section 1: The Everyday Trio */}
-        <CollapsibleSection
-          eyebrow="The essentials"
-          title="1. What Are They? (The Everyday Trio)"
-          summary="Compare your Swedish bank account, BankID / SverigeID, and Swish."
-          defaultOpen
-        >
-          <TabSwitcher
-            ariaLabel="Swedish banking essentials"
-            variant="pill"
-            options={trioOptions}
-            value={activeTrio}
-            onChange={setActiveTrio}
-            className="mb-6"
-          />
+      {/* Section 2: Setup Order */}
+      <CollapsibleSection
+        eyebrow="Step-by-step"
+        title="2. How to Get Set Up (In Order)"
+        summary="Each tool depends on the one before it—follow this exact 5-step sequence."
+      >
+        <ol className="space-y-3">
+          {setupSteps.map((s) => (
+            <li
+              key={s.step}
+              className="flex items-start gap-4 rounded-2xl border border-slate-200 p-4"
+            >
+              <span className="flex-shrink-0 w-9 h-9 rounded-xl bg-blue-100 text-blue-800 grid place-items-center font-bold text-xs">
+                {s.step}
+              </span>
+              <div>
+                <h3 className="font-bold text-sm text-slate-900">{s.title}</h3>
+                <p className="text-xs text-slate-600 leading-relaxed mt-1">{s.desc}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </CollapsibleSection>
 
-          <div className="space-y-4">
+      {/* Section 3: Everyday Use & Cash Preparedness */}
+      <CollapsibleSection
+        eyebrow="Everyday life"
+        title="3. Where You Use Them & Cash Preparedness (2026)"
+        summary="Daily BankID and Swish scenarios plus Sveriges Riksbank’s updated cash advice."
+      >
+        <TabSwitcher
+          ariaLabel="Everyday usage"
+          variant="pill"
+          options={useCaseOptions}
+          value={activeUseCase}
+          onChange={setActiveUseCase}
+          className="mb-6"
+        />
+
+        <div className="grid lg:grid-cols-3 gap-6 items-start">
+          <div className="lg:col-span-2 space-y-3">
             <span className="inline-block rounded-full bg-blue-50 text-blue-700 px-3 py-1 text-xs font-semibold">
-              {currentTrio.badge}
+              {currentUseCase.badge}
             </span>
-            <h3 className="text-xl font-bold text-slate-900">{currentTrio.title}</h3>
-            <p className="text-sm text-slate-600 leading-relaxed">{currentTrio.summary}</p>
+            <h3 className="text-xl font-bold text-slate-900">{currentUseCase.title}</h3>
             <ul className="space-y-2.5 text-sm text-slate-700">
-              {currentTrio.points.map((pt) => (
+              {currentUseCase.points.map((pt) => (
                 <li key={pt} className="flex items-start gap-2.5">
-                  <FileCheck2 size={16} className="text-blue-700 shrink-0 mt-0.5" />
+                  <CheckCircle2 size={16} className="text-blue-700 shrink-0 mt-0.5" />
                   <span>{pt}</span>
                 </li>
               ))}
             </ul>
-            {currentTrio.calloutText && (
-              <div
-                className={`rounded-xl p-4 text-sm border ${
-                  currentTrio.calloutTone === 'amber'
-                    ? 'bg-amber-50 border-amber-200 text-amber-950'
-                    : 'bg-[#edf4fb] border-blue-100 text-slate-700'
-                }`}
-              >
-                <strong className={currentTrio.calloutTone === 'amber' ? 'text-amber-900' : 'text-blue-900'}>
-                  {currentTrio.calloutTitle}:
-                </strong>{' '}
-                {currentTrio.calloutText}
-              </div>
-            )}
           </div>
-        </CollapsibleSection>
 
-        {/* Section 2: Setup Order */}
-        <CollapsibleSection
-          eyebrow="Step-by-step"
-          title="2. How to Get Set Up (In Order)"
-          summary="Each tool depends on the one before it—follow this exact 5-step sequence."
-        >
-          <ol className="space-y-3">
-            {setupSteps.map((s) => (
-              <li
-                key={s.step}
-                className="flex items-start gap-4 rounded-2xl border border-slate-200 p-4"
-              >
-                <span className="flex-shrink-0 w-9 h-9 rounded-xl bg-blue-100 text-blue-800 grid place-items-center font-bold text-xs">
-                  {s.step}
-                </span>
-                <div>
-                  <h3 className="font-bold text-sm text-slate-900">{s.title}</h3>
-                  <p className="text-xs text-slate-600 leading-relaxed mt-1">{s.desc}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </CollapsibleSection>
+          <div className="bg-[#edf4fb] rounded-2xl p-6 border border-blue-100 space-y-3">
+            <div className="flex items-center gap-2 text-blue-900 font-bold text-sm">
+              <Banknote size={18} /> Riksbank 2026 Advice
+            </div>
+            <p className="text-xs text-slate-700 leading-relaxed">
+              Keep <strong>SEK 1,000 in cash per adult</strong> in mixed denominations (roughly a week of essentials), hold at least <strong>two cards from different networks</strong> (e.g., Visa &amp; Mastercard) plus Swish, and keep physical cards and PINs handy for offline chip payments.
+            </p>
+          </div>
+        </div>
+      </CollapsibleSection>
 
-        {/* Section 3: Everyday Use & Cash Preparedness */}
-        <CollapsibleSection
-          eyebrow="Everyday life"
-          title="3. Where You Use Them & Cash Preparedness (2026)"
-          summary="Daily BankID and Swish scenarios plus Sveriges Riksbank’s updated cash advice."
-        >
-          <TabSwitcher
-            ariaLabel="Everyday usage"
-            variant="pill"
-            options={useCaseOptions}
-            value={activeUseCase}
-            onChange={setActiveUseCase}
-            className="mb-6"
-          />
+      {/* Section 4: Safety Features */}
+      <CollapsibleSection
+        eyebrow="Built-in protection"
+        title="4. Safety Features (Including 2026 Updates)"
+        summary="Joint Swish blocking, animated QR codes, biometric approval, and Finansinspektionen oversight."
+      >
+        <div className="grid md:grid-cols-2 gap-4">
+          {[
+            [
+              'Biometric & PIN verification',
+              'Every BankID login or Swish payment requires explicit approval inside the app (Face ID, fingerprint, or personal security code).',
+            ],
+            [
+              'Swish Joint Blocking Function (Jan 2026)',
+              'Introduced in mid-January 2026 across all Swish Private banks: users who misuse Swish for fraud can be blocked from sending and receiving across the entire network.',
+            ],
+            [
+              'Supervision & monitoring',
+              'Getswish operates under Finansinspektionen supervision and must monitor transactions and report suspected criminal activity or money laundering.',
+            ],
+            [
+              'Adjustable Swish limits & animated QR',
+              'Set conservative daily limits in your bank app, and scan moving QR codes on desktop logins to block remote hijacking.',
+            ],
+          ].map(([title, desc]) => (
+            <div key={title} className="rounded-2xl border border-slate-200 p-5 space-y-2">
+              <h3 className="font-bold text-sm text-slate-900 flex items-center gap-2">
+                <Lock size={16} className="text-blue-700 shrink-0" />
+                {title}
+              </h3>
+              <p className="text-xs text-slate-600 leading-relaxed">{desc}</p>
+            </div>
+          ))}
+        </div>
+      </CollapsibleSection>
 
-          <div className="grid lg:grid-cols-3 gap-6 items-start">
-            <div className="lg:col-span-2 space-y-3">
-              <span className="inline-block rounded-full bg-blue-50 text-blue-700 px-3 py-1 text-xs font-semibold">
-                {currentUseCase.badge}
-              </span>
-              <h3 className="text-xl font-bold text-slate-900">{currentUseCase.title}</h3>
-              <ul className="space-y-2.5 text-sm text-slate-700">
-                {currentUseCase.points.map((pt) => (
-                  <li key={pt} className="flex items-start gap-2.5">
-                    <CheckCircle2 size={16} className="text-blue-700 shrink-0 mt-0.5" />
-                    <span>{pt}</span>
-                  </li>
+      {/* Section 5: Checklist & Watch-Outs */}
+      <CollapsibleSection
+        eyebrow="Action plan"
+        title="5. Setup Checklist, Scams & Official Sources"
+        summary="Track your setup progress and memorize the five golden anti-scam rules."
+      >
+        <div className="grid lg:grid-cols-5 gap-8 items-start">
+          <div className="lg:col-span-3">
+            <ProgressChecklist
+              heading="BankID & Swish setup checklist"
+              subtitle="Tick off each step as you complete it in Sweden."
+              items={bankingChecklist}
+            />
+          </div>
+
+          <div className="lg:col-span-2 space-y-5">
+            <div className="bg-amber-50 border border-amber-200 rounded-3xl p-6 space-y-3">
+              <div className="flex items-center gap-2 text-amber-900 font-bold text-sm">
+                <AlertTriangle size={18} /> Five Golden Anti-Scam Rules
+              </div>
+              <ul className="space-y-2 text-xs text-amber-950 leading-relaxed">
+                {goldenRules.map((rule) => (
+                  <li key={rule}>• {rule}</li>
                 ))}
               </ul>
             </div>
 
-            <div className="bg-[#edf4fb] rounded-2xl p-6 border border-blue-100 space-y-3">
-              <div className="flex items-center gap-2 text-blue-900 font-bold text-sm">
-                <Banknote size={18} /> Riksbank 2026 Advice
+            <div className="bg-white border border-slate-200 rounded-3xl p-6 space-y-3">
+              <div className="flex items-center gap-2 text-slate-900 font-bold text-sm">
+                <Landmark size={17} className="text-blue-700" /> Official Swedish Sources
               </div>
-              <p className="text-xs text-slate-700 leading-relaxed">
-                Keep <strong>SEK 1,000 in cash per adult</strong> in mixed denominations (roughly a week of essentials), hold at least <strong>two cards from different networks</strong> (e.g., Visa &amp; Mastercard) plus Swish, and keep physical cards and PINs handy for offline chip payments.
-              </p>
+              <ul className="space-y-2 text-xs">
+                {sources.map((src) => (
+                  <li key={src.url}>
+                    <a
+                      href={src.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-blue-700 hover:underline"
+                    >
+                      {src.label} <ExternalLink size={12} />
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
-        </CollapsibleSection>
-
-        {/* Section 4: Safety Features */}
-        <CollapsibleSection
-          eyebrow="Built-in protection"
-          title="4. Safety Features (Including 2026 Updates)"
-          summary="Joint Swish blocking, animated QR codes, biometric approval, and Finansinspektionen oversight."
-        >
-          <div className="grid md:grid-cols-2 gap-4">
-            {[
-              [
-                'Biometric & PIN verification',
-                'Every BankID login or Swish payment requires explicit approval inside the app (Face ID, fingerprint, or personal security code).',
-              ],
-              [
-                'Swish Joint Blocking Function (Jan 2026)',
-                'Introduced in mid-January 2026 across all Swish Private banks: users who misuse Swish for fraud can be blocked from sending and receiving across the entire network.',
-              ],
-              [
-                'Supervision & monitoring',
-                'Getswish operates under Finansinspektionen supervision and must monitor transactions and report suspected criminal activity or money laundering.',
-              ],
-              [
-                'Adjustable Swish limits & animated QR',
-                'Set conservative daily limits in your bank app, and scan moving QR codes on desktop logins to block remote hijacking.',
-              ],
-            ].map(([title, desc]) => (
-              <div key={title} className="rounded-2xl border border-slate-200 p-5 space-y-2">
-                <h3 className="font-bold text-sm text-slate-900 flex items-center gap-2">
-                  <Lock size={16} className="text-blue-700 shrink-0" />
-                  {title}
-                </h3>
-                <p className="text-xs text-slate-600 leading-relaxed">{desc}</p>
-              </div>
-            ))}
-          </div>
-        </CollapsibleSection>
-
-        {/* Section 5: Checklist & Watch-Outs */}
-        <CollapsibleSection
-          eyebrow="Action plan"
-          title="5. Setup Checklist, Scams & Official Sources"
-          summary="Track your setup progress and memorize the five golden anti-scam rules."
-        >
-          <div className="grid lg:grid-cols-5 gap-8 items-start">
-            <div className="lg:col-span-3">
-              <ProgressChecklist
-                heading="BankID & Swish setup checklist"
-                subtitle="Tick off each step as you complete it in Sweden."
-                items={bankingChecklist}
-              />
-            </div>
-
-            <div className="lg:col-span-2 space-y-5">
-              <div className="bg-amber-50 border border-amber-200 rounded-3xl p-6 space-y-3">
-                <div className="flex items-center gap-2 text-amber-900 font-bold text-sm">
-                  <AlertTriangle size={18} /> Five Golden Anti-Scam Rules
-                </div>
-                <ul className="space-y-2 text-xs text-amber-950 leading-relaxed">
-                  {goldenRules.map((rule) => (
-                    <li key={rule}>• {rule}</li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="bg-white border border-slate-200 rounded-3xl p-6 space-y-3">
-                <div className="flex items-center gap-2 text-slate-900 font-bold text-sm">
-                  <Landmark size={17} className="text-blue-700" /> Official Swedish Sources
-                </div>
-                <ul className="space-y-2 text-xs">
-                  {sources.map((src) => (
-                    <li key={src.url}>
-                      <a
-                        href={src.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-blue-700 hover:underline"
-                      >
-                        {src.label} <ExternalLink size={12} />
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </div>
-        </CollapsibleSection>
-      </main>
-
-      <TopicPageFooter />
-    </div>
+        </div>
+      </CollapsibleSection>
+    </main>
   );
 }
