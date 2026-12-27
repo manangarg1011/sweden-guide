@@ -27,7 +27,7 @@ export default function BankingBankIdSwishPage() {
         breadcrumbLabel="Banking, BankID & Swish"
         breadcrumbs={GUIDE_BREADCRUMBS}
         badgeIcon={<ShieldCheck size={15} />}
-        badgeText="Deep-Dive Guide · 2026 Edition"
+        badgeText="Deep-Dive Guide · 2027 Edition"
         title="Banking, BankID & Swish in Sweden"
         description="How Swedish bank accounts, Mobile BankID, SverigeID, and Swish work together—setup order, 2026 safety features, Riksbank cash advice, and scams to avoid."
       />

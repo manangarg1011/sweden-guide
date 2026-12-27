@@ -26,7 +26,7 @@ export default function PersonnummerPage() {
         breadcrumbLabel="Personnummer"
         breadcrumbs={GUIDE_BREADCRUMBS}
         badgeIcon={<Fingerprint size={15} />}
-        badgeText="Deep-Dive Guide · 2026 Edition"
+        badgeText="Deep-Dive Guide · 2027 Edition"
         title="Understanding Personnummer"
         description="How Sweden’s personal identity number works, how to apply through Skatteverket, 2026 identity-check & Polisen ID/SverigeID rules, and what it unlocks."
       />
