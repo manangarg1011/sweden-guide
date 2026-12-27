@@ -91,12 +91,12 @@ const applySteps = [
   {
     step: '03',
     title: 'Book an in-person identity check (Statens servicecenter)',
-    desc: 'Every applicant—including children—must attend in person with originals. From 1 December 2026, Skatteverket may collect fingerprints and a facial image for verification and must immediately destroy them once verified.',
+    desc: 'Every applicant—including children—must attend in person with originals. Under the biometric identity-check rules active since December 2026, Skatteverket may verify identity using fingerprints and a facial image and must delete them once verified.',
   },
   {
     step: '04',
     title: 'Label your door/mailbox & wait for post',
-    desc: 'Put your name on the door and mailbox right away so decisions are not returned. Assignment to a case officer has recently run around 5–6 weeks, longer if extra docs are requested.',
+    desc: 'Put your name on the door and mailbox right away so decisions are not returned. Processing times vary by workload and whether extra documents are requested.',
   },
 ];
 
@@ -118,8 +118,8 @@ const personnummerChecklist: ChecklistItem[] = [
   },
   {
     id: 'polisen-id-card',
-    label: 'Book a Polisen ID card appointment (114 14) for registered non-citizens 9+',
-    note: 'SEK 500 fee at the station; includes SverigeID (Level 4). Legacy Skatteverket ID card applications close 31 January 2027.',
+    label: 'Book a Polisen ID card appointment (114 14) for registered non-citizens',
+    note: 'SEK 500 fee at participating police stations; includes SverigeID (Level 4). Skatteverket ID card applications close at the end of January 2027 (final application date 29 January 2027 at remaining offices).',
   },
   {
     id: 'unlock-ecosystem',
@@ -149,12 +149,12 @@ const sources = [
     url: 'https://www7.skatteverket.se/portal/flytta-till-sverige/',
   },
   {
-    label: 'Skatteverket — Swedish Tax Agency ID Cards',
-    url: 'https://www.skatteverket.se/servicelankar/otherlanguages/englishengelska/individualsandemployees/livinginsweden/swedishtaxagencyidentitycards.4.7da1d2e118be03f8e4f30bb.html',
+    label: 'Skatteverket — ID Cards & 2027 Phase-Out Schedule',
+    url: 'https://www.skatteverket.se/privat/folkbokforing/skatteverketsidkort.4.7dd11e17188c71ebf173c4c.html',
   },
   {
-    label: 'Polisen — ID Card for Non-Citizens Registered in Sweden',
-    url: 'https://polisen.se/en/services-and-permits/id-cards-for-non-citizens-registered-in-the-swedish-population-register/',
+    label: 'Polisen — ID Card for Registered Non-Citizens (SverigeID)',
+    url: 'https://polisen.se/tjanster-tillstand/pass-och-nationellt-id-kort/id-kort-for-folkbokforda-utan-svenskt-medborgarskap/',
   },
   {
     label: 'Sveriges Riksbank — Public Payment Preparedness',
@@ -258,8 +258,8 @@ export function PersonnummerClient() {
 
       <CollapsibleSection
         eyebrow="Application"
-        title="3. How to Apply Step-by-Step (2026 Checks)"
-        summary="Online notification, document prep, biometric ID check cleanup, and postal decision."
+        title="3. How to Apply Step-by-Step (2027 Guide)"
+        summary="Online notification, document prep, biometric ID checks, and postal decision."
       >
         <ol className="space-y-3">
           {applySteps.map((s) => (
@@ -279,15 +279,15 @@ export function PersonnummerClient() {
       <CollapsibleSection
         eyebrow="After approval"
         title="4. What It Unlocks, Polisen ID / SverigeID & Safety"
-        summary="Updated non-citizen ID card rules (Dec 2026), BankID card catch, Riksbank cash, and scams."
+        summary="Polisen non-citizen ID card & SverigeID rollout, Skatteverket phase-out, cash advice, and scams."
       >
         <div className="grid lg:grid-cols-2 gap-6 mb-6">
           <div className="rounded-2xl border border-slate-200 p-6 space-y-3">
             <h3 className="font-bold text-slate-900 flex items-center gap-2">
-              <IdCard size={18} className="text-blue-700" /> Polisen ID Card &amp; SverigeID (Dec 2026)
+              <IdCard size={18} className="text-blue-700" /> Polisen ID Card &amp; SverigeID (2027)
             </h3>
             <p className="text-xs text-slate-600 leading-relaxed">
-              Registered non-citizens aged 9+ now apply for their physical ID card through <strong>Polisen</strong> (call <strong>114 14</strong>; <strong>SEK 500</strong> at the station). It includes <strong>SverigeID</strong> (assurance Level 4), which supplements BankID and is not a travel document. Skatteverket’s legacy ID card applications close <strong>31 January 2027</strong>.
+              Registered non-citizens apply for their physical ID card through <strong>Polisen</strong> (call <strong>114 14</strong>; <strong>SEK 500</strong> at participating stations). It includes <strong>SverigeID</strong> (assurance Level 4), which supplements BankID and is not a travel document. Skatteverket’s legacy ID card applications close in January 2027 (final application date 29 January 2027 at remaining offices; pickup rules tighten from 1 April 2027).
             </p>
             <p className="text-xs text-slate-600 leading-relaxed">
               <strong>BankID Digital ID Card catch:</strong> Only Swedish passports or national ID cards activate it in-app—keep carrying your physical ID card.
@@ -299,7 +299,7 @@ export function PersonnummerClient() {
               <ShieldAlert size={18} className="text-amber-700" /> Daily Ecosystem &amp; Anti-Scam Rules
             </h3>
             <ul className="space-y-2 text-xs text-slate-700">
-              <li>• Unlocks <strong>Bank account, BankID, Swish, Kivra, 1177 vårdcentral</strong> (GP visits often SEK 200–300), and free <strong>SFI</strong>.</li>
+              <li>• Unlocks <strong>Bank account, BankID, Swish, Kivra, 1177 vårdcentral</strong>, and free <strong>SFI</strong>.</li>
               <li>• <strong>Riksbank backup:</strong> Keep <strong>SEK 1,000</strong> in mixed cash per adult, multiple cards, and physical PINs handy.</li>
               <li>• <strong>Report moves within 1 week</strong> to Skatteverket; save your bank’s 24/7 <em>spärrnummer</em>; never approve BankID for unsolicited calls or texts.</li>
             </ul>
@@ -309,9 +309,9 @@ export function PersonnummerClient() {
         <div className="grid lg:grid-cols-5 gap-8 items-start">
           <div className="lg:col-span-3 space-y-6">
             <ProgressChecklist
-                heading="Personnummer & ID checklist"
-                subtitle="Progress is saved automatically in your browser."
-                items={personnummerChecklist}
+              heading="Personnummer & ID checklist"
+              subtitle="Progress is saved automatically in your browser."
+              items={personnummerChecklist}
             />
             <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 space-y-3">
               <h3 className="font-bold text-slate-900 text-sm flex items-center gap-2">

@@ -62,12 +62,12 @@ const trioDetails: Record<
       'BankID is Sweden’s primary e-ID app. Instead of usernames, passwords, or wet-ink signatures, you approve logins and contracts in the app using Face ID, fingerprint, or a 6-digit PIN.',
     points: [
       'Digital ID Card catch: The Digital ID card inside the BankID app can only be activated with a valid Swedish passport or Swedish national ID card. Foreign passports, Swedish driving licences, and Skatteverket ID cards do not work—keep carrying your physical ID for pharmacies, post offices, and Systembolaget.',
-      'SverigeID (launched 1 December 2026): Polisen introduced a state-issued e-ID embedded in the new Police ID card (SEK 500 for registered non-citizens, booked by calling 114 14). It holds assurance Level 4 (Sweden’s highest) and works for Police Mina sidor, with more agencies joining in 2027.',
+      'SverigeID (live since December 2026): Polisen issues a state e-ID on the non-citizen ID card (SEK 500, booked via 114 14). It holds assurance Level 4 and expands across more agencies in 2027.',
       'SverigeID supplements—and does not replace—BankID. You still need BankID for online banking, Swish, and private companies.',
     ],
-    calloutTitle: '2026 Update: SverigeID vs. BankID',
+    calloutTitle: '2027 Transition: SverigeID & ID Card Cutoff',
     calloutText:
-      'SverigeID is Sweden’s first step toward the EU digital wallet launching in 2029. If you apply for a Swedish non-citizen ID card from Polisen, note that Skatteverket’s final day for ID card applications is 29 January 2027.',
+      'SverigeID is Sweden’s step toward the EU digital wallet roadmap (2029). Skatteverket’s legacy ID card applications close at the end of January 2027 (final application date 29 January 2027 at remaining offices).',
     calloutTone: 'blue',
   },
   swish: {
@@ -76,7 +76,7 @@ const trioDetails: Record<
     summary:
       'Swish links your Swedish mobile phone number directly to your bank account. Funds move between accounts within seconds—24/7, including weekends and public holidays.',
     points: [
-      'Created as a collaboration between Sweden’s largest banks and used by roughly 8.7 million people and 300,000 businesses.',
+      'Created as a collaboration between Sweden’s largest banks and used by nearly 9 million people and around 300,000 businesses.',
       'You set your own daily/weekly spending limit inside your bank app (often starting around SEK 5,000–15,000) and can temporarily raise it for bigger purchases.',
       'Connects directly inside your banking app and verifies with Mobile BankID.',
     ],
@@ -120,7 +120,7 @@ const setupSteps = [
   {
     step: '02',
     title: 'Get a Swedish physical ID card from Polisen',
-    desc: 'Book an appointment by calling 114 14 (from 1 December 2026, Polisen issues the non-citizen ID card with SverigeID for SEK 500). A personnummer letter alone is not valid photo ID.',
+    desc: 'Book an appointment by calling 114 14 (Polisen issues the non-citizen ID card with SverigeID for SEK 500). A personnummer letter alone is not valid photo ID.',
   },
   {
     step: '03',
@@ -148,7 +148,7 @@ const bankingChecklist: ChecklistItem[] = [
   {
     id: 'physical-id',
     label: 'Get a Swedish physical ID card from Polisen',
-    note: 'Issued at 33 selected police stations (SEK 500, includes SverigeID; book via 114 14).',
+    note: 'Issued at participating police stations (SEK 500, includes SverigeID; book via 114 14).',
   },
   {
     id: 'bank-account',
@@ -182,23 +182,23 @@ const goldenRules = [
 
 const sources = [
   {
-    label: 'Polisen — Launch of Sweden’s State e-ID (SverigeID, Dec 2026)',
+    label: 'Polisen — State e-ID (SverigeID) Launch & Info',
     url: 'https://polisen.se/aktuellt/nyheter/nationell/2026/december/idag-lanserar-polismyndigheten-den-statliga-e-legitimationen-sverigeid/',
   },
   {
-    label: 'Polisen — SverigeID Guide (How to Apply, Activate & Use)',
+    label: 'Polisen — SverigeID Support Guide',
     url: 'https://polisen.se/tjanster-tillstand/pass-och-nationellt-id-kort/statlig-e-legitimation-sverigeid-support/',
   },
   {
-    label: 'BankID — Activate Your Digital ID Card (Eligibility Rules)',
+    label: 'BankID — Activate Your Digital ID Card',
     url: 'https://support.bankid.com/en/use-mobile-bankid/digital-id-card',
   },
   {
-    label: 'Swish — Joint Blocking Function Against Fraud (Jan 2026)',
+    label: 'Swish — Joint Blocking Function Against Fraud',
     url: 'https://www.swish.nu/newsroom/news/swish-strengthens-protection-against-fraud-introduces-a-joint-blocking',
   },
   {
-    label: 'Sveriges Riksbank — Public Payment Preparedness (2026)',
+    label: 'Sveriges Riksbank — Public Payment Preparedness',
     url: 'https://www.riksbank.se/en-gb/press-and-published/notices-and-press-releases/press-releases/2026/new-recommendations-for-public-payment-preparedness/',
   },
 ];
@@ -293,8 +293,8 @@ export default function BankingBankIdSwishClient() {
       {/* Section 3: Everyday Use & Cash Preparedness */}
       <CollapsibleSection
         eyebrow="Everyday life"
-        title="3. Where You Use Them & Cash Preparedness (2026)"
-        summary="Daily BankID and Swish scenarios plus Sveriges Riksbank’s updated cash advice."
+        title="3. Where You Use Them & Cash Preparedness (2027)"
+        summary="Daily BankID and Swish scenarios plus Sveriges Riksbank’s cash-preparedness guidance."
       >
         <TabSwitcher
           ariaLabel="Everyday usage"
@@ -323,7 +323,7 @@ export default function BankingBankIdSwishClient() {
 
           <div className="bg-[#edf4fb] rounded-2xl p-6 border border-blue-100 space-y-3">
             <div className="flex items-center gap-2 text-blue-900 font-bold text-sm">
-              <Banknote size={18} /> Riksbank 2026 Advice
+              <Banknote size={18} /> Riksbank Guidance
             </div>
             <p className="text-xs text-slate-700 leading-relaxed">
               Keep <strong>SEK 1,000 in cash per adult</strong> in mixed denominations (roughly a week of essentials), hold at least <strong>two cards from different networks</strong> (e.g., Visa &amp; Mastercard) plus Swish, and keep physical cards and PINs handy for offline chip payments.
@@ -335,8 +335,8 @@ export default function BankingBankIdSwishClient() {
       {/* Section 4: Safety Features */}
       <CollapsibleSection
         eyebrow="Built-in protection"
-        title="4. Safety Features (Including 2026 Updates)"
-        summary="Joint Swish blocking, animated QR codes, biometric approval, and Finansinspektionen oversight."
+        title="4. Safety Features & Fraud Controls (2027)"
+        summary="Network-wide Swish blocking, animated QR codes, biometric approval, and Finansinspektionen oversight."
       >
         <div className="grid md:grid-cols-2 gap-4">
           {[
@@ -345,8 +345,8 @@ export default function BankingBankIdSwishClient() {
               'Every BankID login or Swish payment requires explicit approval inside the app (Face ID, fingerprint, or personal security code).',
             ],
             [
-              'Swish Joint Blocking Function (Jan 2026)',
-              'Introduced in mid-January 2026 across all Swish Private banks: users who misuse Swish for fraud can be blocked from sending and receiving across the entire network.',
+              'Swish Joint Blocking Function',
+              'Active across Swish Private banks: users who misuse Swish for fraud can be blocked from sending and receiving across the entire network.',
             ],
             [
               'Supervision & monitoring',
