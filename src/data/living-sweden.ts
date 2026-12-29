@@ -30,7 +30,7 @@ export const LIVING_SWEDEN_ARTICLES: LivingSwedenArticle[] = [
     slug: 'do-not-say-no-to-coffee',
     channel: 'oh-thats-swedish',
     category: 'Culture & Fika',
-    title: 'Fika: The Unspken Rule Behind a Swedish Coffee Break',
+    title: 'Fika: The Unspken Rule',
     excerpt:
       'Why "Ska vi ta en kaffe?" is an invitation to sit down and connect—and how to say yes even if you skip caffeine.',
     imageSrc: '/images/living-sweden/do-not-say-no-to-coffee.jpg',
@@ -64,7 +64,7 @@ export const LIVING_SWEDEN_ARTICLES: LivingSwedenArticle[] = [
     slug: 'the-last-piece',
     channel: 'oh-thats-swedish',
     category: 'Office & Table Etiquette',
-    title: 'The Sacred Physics of the Sista Biten',
+    title: 'The Sista Biten',
     excerpt:
       'How Jantelagen, lagom, and recycling guilt turn the final slice of cake or cinnamon bun into a multi-hour slicing ritual.',
     imageSrc: '/images/living-sweden/the-last-piece.jpg',
@@ -98,7 +98,7 @@ export const LIVING_SWEDEN_ARTICLES: LivingSwedenArticle[] = [
     slug: 'the-pepparkakor-ritual',
     channel: 'oh-thats-swedish',
     category: 'Winter Traditions',
-    title: 'The Pepparkakor Ritual (Wishes, Blue Cheese, and Being “Kind”)',
+    title: 'The Pepparkakor Ritual',
     excerpt:
       'From tapping a wish in your palm to pairing ginger snaps with ädelost, raw dough confessions, and smashing the gingerbread house.',
     imageSrc: '/images/living-sweden/pepparkakor-ritual.jpg',
@@ -132,7 +132,7 @@ export const LIVING_SWEDEN_ARTICLES: LivingSwedenArticle[] = [
     slug: 'why-every-window-glows',
     channel: 'oh-thats-swedish',
     category: 'Seasons & Home',
-    title: 'Why Every Window Glows (and the Law of Tjugondag Knut)',
+    title: 'Why Every Window Glows!',
     excerpt:
       'How adventsljusstakar and paper stars turn Swedish windows outward in winter—and why January 13 is the hard takedown deadline.',
     imageSrc: '/images/living-sweden/why-every-window-glows.jpg',
@@ -166,7 +166,7 @@ export const LIVING_SWEDEN_ARTICLES: LivingSwedenArticle[] = [
     slug: 'why-the-swedish-calendar-is-ruled-by-pastries',
     channel: 'oh-thats-swedish',
     category: 'Calendar & Fika',
-    title: 'Why We Give Entire Calendar Days to Pastries',
+    title: 'Days of Pastries',
     excerpt:
       'A newcomer guide to Fettisdagen semlor, Våffeldagen, Kanelbullens dag, and the rest of Sweden’s baked-goods calendar.',
     imageSrc: '/images/living-sweden/pastries-calendar.jpg',
@@ -202,7 +202,7 @@ export const LIVING_SWEDEN_ARTICLES: LivingSwedenArticle[] = [
     slug: 'plate-model-tallriksmodellen',
     channel: 'swedish-foodie',
     category: 'Nutrition & Meals',
-    title: 'The Swedish Plate Model (Tallriksmodellen): Everything You Should Know',
+    title: 'The Swedish Plate Model',
     excerpt:
       'How this visual meal guide balances vegetables, grains, and protein across activity levels plus red-meat limits, sauces, and Matcirkeln.',
     imageSrc: '/images/living-sweden/plate-model.jpg',
@@ -246,7 +246,7 @@ export const LIVING_SWEDEN_ARTICLES: LivingSwedenArticle[] = [
     slug: 'pasta-rice-grains',
     channel: 'swedish-foodie',
     category: 'Pantry Staples',
-    title: 'Pasta, Rice & Grains in Sweden: Fullkorn, Bönpasta & Nordic Alternatives',
+    title: 'Pasta, Rice & Grains in Sweden',
     excerpt:
       'Compare dry-weight fiber, protein, and blood-sugar impact across vit pasta, fullkornspasta, linspasta, havreris, and matvete plus sauce traps.',
     imageSrc: '/images/living-sweden/pasta-rice-grains.jpg',
@@ -290,7 +290,7 @@ export const LIVING_SWEDEN_ARTICLES: LivingSwedenArticle[] = [
     slug: 'keyhole-sign-nyckelhålet',
     channel: 'swedish-foodie',
     category: 'Labels',
-    title: 'What Does the Green Keyhole Symbol (Nyckelhålet) on Swedish Bread Mean?',
+    title: 'What Does the Green Keyhole Symbol Mean?',
     excerpt:
       'How to spot healthier loaves, knäckebröd, and wraps in ICA, Coop, Hemköp, or Willys and what Nyckelhålet does not guarantee.',
     imageSrc: '/images/living-sweden/keyhole-food.jpg',
@@ -318,7 +318,7 @@ export const LIVING_SWEDEN_ARTICLES: LivingSwedenArticle[] = [
     slug: 'decoding-dairy-in-sweden',
     channel: 'swedish-foodie',
     category: 'Dairy Aisle',
-    title: 'Decoding Dairy in Sweden: Lättmjölk, Mellanmjölk, Lantmjölk, Filmjölk & Kvarg',
+    title: 'Decoding Dairy in Sweden',
     excerpt:
       'Decode milk fat tiers, Vitamin D fortification, filmjölk vs. yoghurt cultures, kvarg tubs, and laktosfri vs. mjölkfri labels.',
     imageSrc: '/images/living-sweden/decoding-dairy.jpg',
@@ -355,7 +355,7 @@ export const LIVING_SWEDEN_ARTICLES: LivingSwedenArticle[] = [
     slug: 'butter-spreads-oils-sweden',
     channel: 'swedish-foodie',
     category: 'Fats & Oils',
-    title: 'Picking the Right Cooking Fat in Sweden: Smör, Bregott, Rapsolja & Margarine',
+    title: 'Picking the Right Cooking Fat in Sweden',
     excerpt:
       'Color-coded wrappers, saturated vs. unsaturated fats, cold-pressed vs. refined rapsolja, and shelf-edge kr/kg comparisons.',
     imageSrc: '/images/living-sweden/butter-spreads-oils.jpg',
