@@ -30,7 +30,7 @@ export const LIVING_SWEDEN_ARTICLES: LivingSwedenArticle[] = [
     slug: 'do-not-say-no-to-coffee',
     channel: 'oh-thats-swedish',
     category: 'Culture & Fika',
-    title: 'If a Swede Asks If You Want Coffee, Do Not Say No',
+    title: 'Fika: The Unspken Rule Behind a Swedish Coffee Break',
     excerpt:
       'Why "Ska vi ta en kaffe?" is an invitation to sit down and connect—and how to say yes even if you skip caffeine.',
     imageSrc: '/images/living-sweden/do-not-say-no-to-coffee.jpg',
