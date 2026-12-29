@@ -226,21 +226,6 @@ export function BeforeYouMoveClient() {
                 Sweden relies heavily on physical registered mail for your <em>personnummer</em> confirmation and initial bank credentials before you get Mobile BankID. Make sure your name is on the mailbox or listed as a <em>c/o</em> recipient.
               </p>
             </div>
-
-            <div className="bg-white rounded-3xl border border-slate-200 p-7 space-y-4">
-              <div className="flex items-center gap-2 font-bold text-slate-900">
-                <FileText size={18} className="text-blue-700" /> Next up in your journey
-              </div>
-              <p className="text-sm text-slate-600 leading-relaxed">
-                Once you have your arrival folder ready, explore how housing contracts and population registration work in your first 30 days.
-              </p>
-              <Link
-                href="/topics/housing"
-                className="inline-flex items-center gap-2 bg-[#1558a6] text-white rounded-full px-5 py-2.5 text-sm font-semibold hover:bg-blue-800 transition"
-              >
-                Explore housing guide <ArrowRight size={16} />
-              </Link>
-            </div>
           </div>
         </div>
       </CollapsibleSection>
