@@ -30,7 +30,7 @@ export const LIVING_SWEDEN_ARTICLES: LivingSwedenArticle[] = [
     slug: 'do-not-say-no-to-coffee',
     channel: 'oh-thats-swedish',
     category: 'Culture & Fika',
-    title: 'Fika: The Unspken Rule',
+    title: 'Fika: The Unspoken Rule',
     excerpt:
       'Why "Ska vi ta en kaffe?" is an invitation to sit down and connect—and how to say yes even if you skip caffeine.',
     imageSrc: '/images/living-sweden/do-not-say-no-to-coffee.jpg',
