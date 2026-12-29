@@ -421,6 +421,7 @@ export function TaxesIskAkassaClient() {
         <div className="grid lg:grid-cols-5 gap-8 items-start">
           <div className="lg:col-span-3">
             <ProgressChecklist
+              storageKey="taxes-isk-akassa-readiness"
               heading="Taxes, ISK & A-kassa checklist"
               subtitle="Check off each item as you verify your setup."
               items={readinessChecklist}

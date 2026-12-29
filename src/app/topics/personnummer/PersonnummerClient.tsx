@@ -309,6 +309,7 @@ export function PersonnummerClient() {
         <div className="grid lg:grid-cols-5 gap-8 items-start">
           <div className="lg:col-span-3 space-y-6">
             <ProgressChecklist
+              storageKey="personnummer-id-setup"
               heading="Personnummer & ID checklist"
               subtitle="Progress is saved automatically in your browser."
               items={personnummerChecklist}

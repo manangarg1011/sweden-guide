@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Check, RotateCcw } from 'lucide-react';
 
 export interface ChecklistItem {
@@ -12,10 +12,34 @@ export interface ChecklistItem {
 export interface ProgressChecklistProps {
   items: ChecklistItem[];
   storageKey?: string;
-  defaultCheckedIds?: string[];
+  defaultCheckedIds?: readonly string[];
   eyebrow?: string;
   heading?: string;
   subtitle?: string;
+}
+
+const STORAGE_PREFIX = 'nowyouknow:checklist:v1:';
+
+function readStoredIds(namespacedKey: string): string[] | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const raw = window.localStorage.getItem(namespacedKey);
+    if (raw === null) return null;
+    const parsed: unknown = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return null;
+    return Array.from(new Set(parsed.filter((v): v is string => typeof v === 'string')));
+  } catch {
+    return null;
+  }
+}
+
+function writeStoredIds(namespacedKey: string, ids: readonly string[]): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(namespacedKey, JSON.stringify(ids));
+  } catch {
+    // Ignore storage quota or private-mode write errors
+  }
 }
 
 export default function ProgressChecklist({
@@ -26,61 +50,62 @@ export default function ProgressChecklist({
   heading = 'Readiness checklist',
   subtitle,
 }: ProgressChecklistProps) {
-  const [checkedIds, setCheckedIds] = useState<string[]>([]);
-  const [hydrated, setHydrated] = useState(false);
-  const initializedRef = useRef(false);
+  const namespacedKey = storageKey ? `${STORAGE_PREFIX}${storageKey}` : null;
+  const validIds = useMemo(() => new Set(items.map((item) => item.id)), [items]);
+
+  const defaultCheckedRef = useRef(defaultCheckedIds);
+  defaultCheckedRef.current = defaultCheckedIds;
+
+  const [checkedIds, setCheckedIds] = useState<string[]>(() =>
+    Array.from(new Set(defaultCheckedRef.current.filter((id) => validIds.has(id))))
+  );
+  const [hydratedKey, setHydratedKey] = useState<string | null>(null);
 
   useEffect(() => {
-    if (initializedRef.current) return;
-    initializedRef.current = true;
-
-    if (typeof window === 'undefined') {
-      setHydrated(true);
+    if (!namespacedKey) {
+      setCheckedIds(Array.from(new Set(defaultCheckedRef.current.filter((id) => validIds.has(id)))));
+      setHydratedKey(null);
       return;
     }
 
-    try {
-      if (storageKey) {
-        const raw = window.localStorage.getItem(storageKey);
-        if (raw !== null) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed)) {
-            setCheckedIds(parsed.filter((v): v is string => typeof v === 'string'));
-          }
-        } else if (defaultCheckedIds.length > 0) {
-          setCheckedIds(defaultCheckedIds);
-        }
-      } else if (defaultCheckedIds.length > 0) {
-        setCheckedIds(defaultCheckedIds);
-      }
-    } catch {
-      // Ignore storage read errors in restricted or private contexts
-    } finally {
-      setHydrated(true);
+    const stored = readStoredIds(namespacedKey);
+    if (stored !== null) {
+      setCheckedIds(stored.filter((id) => validIds.has(id)));
+    } else {
+      setCheckedIds(Array.from(new Set(defaultCheckedRef.current.filter((id) => validIds.has(id)))));
     }
-  }, [storageKey, defaultCheckedIds]);
+    setHydratedKey(namespacedKey);
+
+    const onStorage = (e: StorageEvent) => {
+      if (e.key !== namespacedKey) return;
+      const next = readStoredIds(namespacedKey);
+      setCheckedIds(next ? next.filter((id) => validIds.has(id)) : []);
+    };
+
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
+  }, [namespacedKey, validIds]);
 
   useEffect(() => {
-    if (!hydrated || !storageKey || typeof window === 'undefined') return;
+    if (!namespacedKey || hydratedKey !== namespacedKey) return;
+    writeStoredIds(namespacedKey, checkedIds);
+  }, [checkedIds, hydratedKey, namespacedKey]);
 
-    try {
-      window.localStorage.setItem(storageKey, JSON.stringify(checkedIds));
-    } catch {
-      // Ignore storage write errors (e.g., quota exceeded)
-    }
-  }, [checkedIds, hydrated, storageKey]);
-
-  const toggleItem = (id: string) => {
+  const toggleItem = useCallback((id: string) => {
     setCheckedIds((prev) =>
       prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
     );
-  };
+  }, []);
 
-  const resetAll = () => {
+  const resetAll = useCallback(() => {
     setCheckedIds([]);
-  };
+    if (namespacedKey) {
+      writeStoredIds(namespacedKey, []);
+    }
+  }, [namespacedKey]);
 
-  const completedCount = items.filter((item) => checkedIds.includes(item.id)).length;
+  const checkedSet = useMemo(() => new Set(checkedIds), [checkedIds]);
+  const completedCount = items.filter((item) => checkedSet.has(item.id)).length;
   const totalCount = items.length;
   const percentage = totalCount > 0 ? Math.round((completedCount / totalCount) * 100) : 0;
 
@@ -112,7 +137,6 @@ export default function ProgressChecklist({
         </div>
       </div>
 
-      {/* Progress bar */}
       <div className="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
         <div
           className="h-full bg-blue-700 transition-all duration-300"
@@ -122,7 +146,7 @@ export default function ProgressChecklist({
 
       <ul className="space-y-3">
         {items.map((item) => {
-          const isChecked = checkedIds.includes(item.id);
+          const isChecked = checkedSet.has(item.id);
           return (
             <li key={item.id}>
               <button

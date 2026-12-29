@@ -208,6 +208,7 @@ export function BeforeYouMoveClient() {
         <div className="grid lg:grid-cols-5 gap-8 items-start">
           <div className="lg:col-span-3">
             <ProgressChecklist
+              storageKey="before-you-move-documents"
               heading="Pre-departure document bag"
               subtitle="Click items as you pack them in your carry-on folder."
               items={preDepartureChecklist}

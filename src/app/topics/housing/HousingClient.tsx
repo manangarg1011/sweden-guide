@@ -7,6 +7,7 @@ import {
   ArrowLeft,
   Briefcase,
   Building2,
+  CalendarClock,
   ExternalLink,
   FileCheck2,
   GraduationCap,
@@ -14,6 +15,7 @@ import {
   Home,
   KeyRound,
   Landmark,
+  Scale,
   Search,
   ShieldCheck,
   Users,
@@ -37,6 +39,7 @@ interface PlatformLink {
   note: string;
   imageSrc?: string;
   imageAlt?: string;
+  extraLinks?: { label: string; url: string }[];
 }
 
 interface EnlargedImage {
@@ -81,12 +84,12 @@ const tracks: Record<
     summary:
       'Offers strong tenant protections and long-term stability, though popular areas often require years of queue points (köpoäng) or meeting specific income and selection rules.',
     points: [
-      'Register early on platforms like HomeQ, Boplats Väst, or Bostadsförmedlingen Stockholm—even before arriving in Sweden.',
+      'Register early on platforms like HomeQ, Boplats Väst (SEK 200 annual queue fee per City of Gothenburg info), or Bostadsförmedlingen Stockholm—even before arriving in Sweden.',
       'Check how each landlord selects tenants (queue points, application date, income, or random selection) and whether points reset after signing.',
       'Review rent inclusions (heating, water, electricity, internet), notice periods, and move-in condition notes before signing.',
     ],
     platformsHint:
-      'Key platforms: HomeQ, Boplats Väst, Bostadsförmedlingen Stockholm, and municipal/private landlords.',
+      'Key platforms: HomeQ, Boplats Väst, Bostadsförmedlingen Stockholm, and direct landlords (Poseidon, Bostadsbolaget, Familjebostäder, Wallenstam, Willhem, Ivar Kjellberg, HSB Göteborg).',
     watchOut:
       'Queue times vary sharply by city and district; combine housing queues with second-hand or private options while building points.',
     authorityLabel: 'HomeQ — How applying works',
@@ -107,7 +110,7 @@ const tracks: Record<
       'Verify the property and landlord before sending any money—never transfer a deposit before viewing and confirming ownership/permission.',
     ],
     platformsHint:
-      'Common channels: Qasa, Samtrygg, BostadsPortal, HousingAnywhere, and verified landlord listings.',
+      'Common channels: Qasa, Samtrygg, BostadsPortal, HousingAnywhere, Facebook groups/Marketplace, and verified landlord listings.',
     watchOut:
       'Rules on rent limits, notice periods, and tenure security differ between rental flats, bostadsrätter, and private homes (including July 2026 private rental updates).',
     authorityLabel: 'Hyresgästföreningen — Tenant advice',
@@ -123,8 +126,8 @@ const tracks: Record<
       'Practical options when moving solo, starting university studies, or bridging your first weeks while searching for a permanent home.',
     points: [
       'Inneboende: you rent a private bedroom while sharing kitchen, bathroom, and common spaces with a resident owner or main tenant—always get a written agreement.',
-      'Studentbostad: register with university student housing providers (such as SGS Studentbostäder or Chalmers Studentbostäder in Gothenburg) and check study-credit rules.',
-      'Temporary stays (aparthotels, hostels, serviced apartments, or short-term contracts) give you a base for viewings upon arrival.',
+      'Studentbostad: register with university student housing providers (such as SGS Studentbostäder—free queue, 1 point/day—or Chalmers Studentbostäder in Gothenburg) and check study-credit rules.',
+      'Temporary stays (hotels, aparthotels, hostels, serviced apartments, or short-term contracts / korttidskontrakt) give you a base for viewings upon arrival.',
     ],
     platformsHint:
       'Check SGS Studentbostäder, Chalmers Studentbostäder, university housing pages, and Qasa.',
@@ -157,6 +160,104 @@ const tracks: Record<
     imageCaption: 'Compact apartment / studio layout',
   },
 };
+
+const queuePointsTable: { duration: string; points: string }[] = [
+  { duration: '1 month', points: '~30' },
+  { duration: '6 months', points: '~180' },
+  { duration: '1 year', points: '~365' },
+  { duration: '2 years', points: '~730' },
+  { duration: '3 years', points: '~1,095' },
+];
+
+const landlordDocumentsTable: { document: string; purpose: string }[] = [
+  { document: 'Passport or valid ID', purpose: 'Identity verification' },
+  { document: 'Personnummer or samordningsnummer', purpose: 'Identification and registration' },
+  { document: 'Employment contract', purpose: 'Proof of employment' },
+  { document: 'Recent payslips', purpose: 'Proof of income' },
+  { document: 'Employer certificate', purpose: 'Confirmation of employment' },
+  { document: 'Admission letter', purpose: 'For students' },
+  { document: 'Study certificate', purpose: 'To qualify for student accommodation' },
+  { document: 'Residence permit', purpose: 'Where relevant' },
+  { document: 'Bank statements', purpose: 'If requested to verify finances' },
+  { document: 'Previous landlord reference', purpose: 'Rental history' },
+];
+
+const roomCountTable: { swedish: string; meaning: string }[] = [
+  { swedish: '1 rum och kök (1 rok)', meaning: 'One room plus kitchen, usually a studio' },
+  { swedish: '2 rum och kök (2 rok)', meaning: 'One bedroom, one living room and kitchen' },
+  { swedish: '3 rum och kök (3 rok)', meaning: 'Two bedrooms/living areas and kitchen' },
+  { swedish: '4 rum och kök (4 rok)', meaning: 'Three bedrooms/living areas and kitchen' },
+];
+
+const monthlyBudgetTable: { expense: string; check: string }[] = [
+  { expense: 'Monthly rent', check: 'Basic rent' },
+  { expense: 'Electricity', check: 'Included or separate?' },
+  { expense: 'Heating', check: 'Included or separate?' },
+  { expense: 'Water', check: 'Included or separate?' },
+  { expense: 'Internet', check: 'Included or separate?' },
+  { expense: 'Parking', check: 'Additional cost?' },
+  { expense: 'Home insurance', check: 'Usually your responsibility' },
+  { expense: 'Deposit', check: 'If required by the agreement' },
+];
+
+const ownershipTypesTable: { type: string; meaning: string }[] = [
+  { type: 'Hyresrätt', meaning: 'Rental apartment' },
+  { type: 'Bostadsrätt', meaning: 'Apartment owned through membership in a housing association' },
+  { type: 'Villa', meaning: 'Detached house' },
+  { type: 'Ägarlägenhet', meaning: 'Individually owned apartment' },
+  { type: 'Studentbostad', meaning: 'Student accommodation' },
+];
+
+const searchStrategyWeeks: { week: string; actions: string }[] = [
+  { week: 'Week 1', actions: 'Register on HomeQ and Boplats; prepare documents' },
+  { week: 'Week 1', actions: 'Contact private landlords and search Qasa' },
+  { week: 'Week 2', actions: 'Expand the search to Mölndal, Partille and Kungälv' },
+  { week: 'Week 2–3', actions: 'Arrange viewings and compare contracts' },
+  { week: 'Week 3–4', actions: 'Verify the landlord, sign an agreement and arrange your move' },
+];
+
+const officialResourcesTable: { org: string; scope: string; href: string }[] = [
+  {
+    org: 'Migrationsverket',
+    scope: 'Residence permits and family immigration',
+    href: 'https://www.migrationsverket.se/en.html',
+  },
+  {
+    org: 'Skatteverket',
+    scope: 'Population registration and address changes',
+    href: 'https://www.skatteverket.se/servicelankar/otherlanguages/englishengelska.4.12815e4f14a62bc048f4edc.html',
+  },
+  {
+    org: 'Swedish Courts',
+    scope: 'Rental law and disputes',
+    href: 'https://www.domstol.se/',
+  },
+  {
+    org: 'Konsumentverket',
+    scope: 'Consumer and rental guidance',
+    href: 'https://www.konsumentverket.se/en/engelska/',
+  },
+  {
+    org: 'Boverket',
+    scope: 'Housing market information',
+    href: 'https://www.boverket.se/en/start/',
+  },
+  {
+    org: 'Försäkringskassan',
+    scope: 'Housing allowance',
+    href: 'https://www.forsakringskassan.se/english',
+  },
+  {
+    org: 'Hyresgästföreningen',
+    scope: 'Tenant rights and advice',
+    href: 'https://www.hyresgastforeningen.se/',
+  },
+  {
+    org: 'Gothenburg Municipality',
+    scope: 'Local housing information',
+    href: 'https://goteborg.se/wps/portal?uri=gbglnk%3A20221017142247575',
+  },
+];
 
 const qasaTerms2026: { label: string; detail: string }[] = [
   {
@@ -325,7 +426,7 @@ const householdScenarios: Record<
     summary:
       'Two-room (2 rok) and three-room (3 rok) apartments are standard for couples, and Swedish law has specific rules for unmarried partners living together (sambo).',
     highlights: [
-      'Understand Swedish room counts: 1 rok is a studio (1 room + kitchen), 2 rok is 1 bedroom + living room + kitchen, and 3 rok is 2 bedrooms + living room + kitchen.',
+      'Understand Swedish room counts: 1 rok is a studio (1 room + kitchen), 2 rok is 1 bedroom + living room + kitchen, and 3 rok is 2 bedrooms + living room + kitchen (the kitchen is not counted as a room).',
       'Check whether you can apply jointly so landlords consider combined household income, and ask how both names are listed on the contract.',
       'Under the Cohabitees Act (Sambolagen), a home acquired for joint use can be subject to division rules if you separate—clarify contract obligations before signing.',
     ],
@@ -353,12 +454,29 @@ const firstHandPlatforms: PlatformLink[] = [
     note: 'Collect queue points and apply to private landlords; apartments allocate via points, application date, or random selection.',
     imageSrc: '/images/housing/homeq-logo.png',
     imageAlt: 'HomeQ logo',
+    extraLinks: [
+      { label: 'What is HomeQ', url: 'https://help.homeq.se/en/articles/65918-what-is-homeq' },
+      {
+        label: 'How applying works',
+        url: 'https://help.homeq.se/en/articles/92983-how-do-i-apply-for-apartments-and-how-does-the-process-work',
+      },
+    ],
   },
   {
     name: 'Boplats Väst',
     url: 'https://boplats.se/',
-    tag: 'Gothenburg region · Annual fee',
-    note: 'Municipal housing agency for Gothenburg and nearby areas; register early to start accumulating queue days.',
+    tag: 'Gothenburg · SEK 200/yr',
+    note: 'Municipal housing agency for Gothenburg and surrounding areas; SEK 200 annual queue fee per City of Gothenburg guidance.',
+    extraLinks: [
+      {
+        label: 'City of Gothenburg housing info',
+        url: 'https://goteborg.se/wps/portal/start/bygga-bo-och-leva-hallbart/bostader-och-lokaler/soka-bostad/bostadsformedling',
+      },
+      {
+        label: 'How to find a home (PDF)',
+        url: 'https://goteborg.se/wps/wcm/connect/ed9c0192-a9e1-4adc-9a7b-5417837c20a5/250516-002-B725+S%C3%A5+s%C3%B6ker+du+bostad%2C+broschyr+ENGELSKA_2025.pdf?MOD=AJPERES',
+      },
+    ],
   },
   {
     name: 'Bostadsförmedlingen Stockholm',
@@ -375,12 +493,23 @@ const firstHandPlatforms: PlatformLink[] = [
     note: 'Major student housing provider offering rooms and apartments with 1 queue point per day for eligible students.',
     imageSrc: '/images/housing/sgs-helmutsrogatan.jpg',
     imageAlt: 'SGS Studentbostäder sign at Helmutsrogatan in Gothenburg',
+    extraLinks: [{ label: 'Our properties', url: 'https://sgs.se/en/our-properties' }],
   },
   {
     name: 'Chalmers Studentbostäder',
     url: 'https://www.chalmersstudentbostader.se/en/',
     tag: 'Chalmers / GU students',
     note: 'Student accommodation in Gothenburg for eligible Chalmers and University of Gothenburg students.',
+    extraLinks: [
+      {
+        label: 'GU student housing',
+        url: 'https://www.gu.se/en/welcome-services/academic-housing/student-housing',
+      },
+      {
+        label: 'Chalmers housing',
+        url: 'https://www.chalmers.se/en/education/study-at-chalmers/living-in-sweden/housing/',
+      },
+    ],
   },
 ];
 
@@ -417,23 +546,50 @@ const secondHandPlatforms: PlatformLink[] = [
   },
 ];
 
+const directGothenburgLandlords = [
+  'Poseidon',
+  'Bostadsbolaget',
+  'Familjebostäder',
+  'Wallenstam',
+  'Willhem',
+  'Ivar Kjellberg',
+  'HSB Göteborg',
+];
+
+const contractChecklistItems: ChecklistItem[] = [
+  { id: 'c-id', label: "Confirm the landlord's identity" },
+  { id: 'c-perm', label: 'Confirm the landlord owns the property or has permission to rent it out' },
+  { id: 'c-view', label: 'Visit the apartment or arrange a reliable live video viewing' },
+  { id: 'c-addr', label: 'Check the full address and apartment number' },
+  { id: 'c-furn', label: 'Check whether the apartment is furnished (and request an inventory list)' },
+  { id: 'c-rent', label: 'Confirm the monthly rent and additional charges' },
+  { id: 'c-dep', label: 'Check the deposit and refund conditions' },
+  { id: 'c-dates', label: 'Check the contract start and end dates' },
+  { id: 'c-notice', label: 'Understand the notice period (uppsägningstid)' },
+  { id: 'c-util', label: 'Confirm who pays electricity, heating, water and internet' },
+  { id: 'c-pets', label: 'Check whether pets are allowed, if relevant' },
+  { id: 'c-reg', label: 'Ask whether you can register your address there' },
+  { id: 'c-photo', label: 'Photograph existing damage before moving in' },
+  { id: 'c-sign', label: 'Make sure both parties have signed the agreement' },
+];
+
 const timelinePhases: TimelinePhase[] = [
   {
     phase: 'Before Arrival',
     title: 'Queues, Documents & Temporary Base',
     items: [
       'Join HomeQ, Boplats Väst, or Bostadsförmedlingen Stockholm early to build queue points.',
-      'Prepare ID/passport, employment contract or admission letter, payslips, and bank statements.',
-      'Book temporary accommodation if moving with family or arriving without a signed lease.',
+      'Prepare ID/passport, employment contract or admission letter, payslips, employer certificate, and bank statements.',
+      'Book temporary accommodation (hotels, aparthotels, hostels, serviced apartments) if moving with family or arriving without a signed lease.',
     ],
   },
   {
     phase: 'First 2–4 Weeks',
     title: 'Search, Viewings & Written Contract',
     items: [
-      'Search across platforms, direct landlords (e.g., Poseidon, Wallenstam, Willhem, Familjebostäder), and nearby suburbs.',
+      'Search across platforms, direct landlords (Poseidon, Bostadsbolaget, Familjebostäder, Wallenstam, Willhem, Ivar Kjellberg, HSB Göteborg), and nearby suburbs (Mölndal, Partille, Kungälv).',
       'Attend an in-person or reliable live video viewing and confirm landlord/BRF permission to sublet.',
-      'Sign a clear written agreement stating rent, included utilities, deposit refund rules, and notice period.',
+      'Sign a clear written agreement stating rent, included utilities, deposit refund rules, notice period, and maintenance duties.',
     ],
   },
   {
@@ -441,7 +597,7 @@ const timelinePhases: TimelinePhase[] = [
     title: 'Insurance, Utilities & Folkbokföring',
     items: [
       'Set up home insurance (hemförsäkring), electricity (elnätsavtal + elhandelsavtal), and broadband if separate.',
-      'Take timestamped move-in photos and register your address (folkbokföring) with Skatteverket.',
+      'Take timestamped move-in photos and register your address (folkbokföring) with Skatteverket if staying 1+ year.',
       'Put your name on the door/mailbox (or c/o) and learn building routines for tvättstuga and waste sorting.',
     ],
   },
@@ -476,18 +632,35 @@ const housingChecklist: ChecklistItem[] = [
 ];
 
 const scamRedFlags = [
-  'Landlord claims to be abroad and cannot show the flat, yet asks for a transfer to reserve it.',
-  'Rent is unrealistically cheap for a popular neighbourhood or demands upfront payment before viewing and signing.',
-  'Subletter cannot show written owner/BRF permission or asks for payment via anonymous channels.',
+  'Landlord is abroad: claims they cannot show the flat yet asks for a transfer to secure it.',
+  'Unusually cheap rent: an apartment in a popular area is advertised at an unrealistically low price.',
+  'Payment before viewing: demands money to reserve a home before you verify ID, viewing, and a written contract (Swedish Police advice).',
+  'No sublet permission: claims to sublet from a housing company but cannot show written owner/BRF/Hyresnämnden approval.',
+  'Anonymous payments: requests transfers via untraceable/anonymous services instead of documented channels.',
 ];
 
 const glossaryTerms: [string, string][] = [
-  ['Förstahand / Andrahand', 'First-hand contract vs. second-hand sublease'],
+  ['Bostad', 'Home / housing'],
+  ['Lägenhet', 'Apartment'],
+  ['Hyresvärd', 'Landlord'],
+  ['Hyresgäst', 'Tenant'],
+  ['Hyra', 'Rent'],
+  ['Förstahand / Andrahand', 'First-hand rental vs. second-hand sublease'],
   ['Inneboende', 'Lodger renting a bedroom while the resident owner/tenant lives there'],
-  ['Bostadsrätt', 'Apartment owned via membership in a housing association (BRF)'],
-  ['1 rok / 2 rok / 3 rok', '1, 2, or 3 rooms plus kitchen (living room counts as a room)'],
+  ['Bostadskö', 'Housing queue'],
   ['Köpoäng / Kötid', 'Queue points / accumulated waiting time in a housing queue'],
+  ['Ledig lägenhet', 'Available apartment'],
+  ['Intresseanmälan', 'Expression of interest'],
+  ['Visning', 'Apartment viewing'],
+  ['Hyreskontrakt', 'Rental agreement'],
+  ['Deposition', 'Deposit'],
   ['Uppsägningstid', 'Notice period required to end a rental contract'],
+  ['Möblerad / Omöblerad', 'Furnished / unfurnished'],
+  ['El / Värme / Vatten', 'Electricity / heating / water'],
+  ['1 rok / 2 rok / 3 rok / 4 rok', '1, 2, 3, or 4 rooms plus kitchen (living room counts as a room)'],
+  ['Bostadsrätt', 'Apartment owned via membership in a housing association (BRF)'],
+  ['Hyresrätt', 'Rental apartment'],
+  ['Villa / Radhus', 'Detached house / townhouse'],
   ['Hemförsäkring', 'Home insurance covering belongings, liability, and legal protection'],
   ['Folkbokföring', 'Population & residential address registration with Skatteverket'],
   ['Tvättstuga', 'Shared apartment laundry room booked by time slot'],
@@ -505,31 +678,51 @@ const glossaryTerms: [string, string][] = [
 
 function PlatformCard({ site, badgeClass }: { site: PlatformLink; badgeClass: string }) {
   return (
-    <a
-      href={site.url}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="block rounded-2xl border border-slate-200 p-4 hover:border-blue-300 hover:bg-blue-50/30 transition group"
-    >
-      <div className="flex items-start justify-between gap-3">
-        <div className="flex items-center gap-3 min-w-0">
-          {site.imageSrc && (
-            <img
-              src={site.imageSrc}
-              alt={site.imageAlt ?? site.name}
-              className="w-11 h-11 rounded-xl object-contain bg-white border border-slate-100 p-1 shrink-0 select-none pointer-events-none"
-            />
-          )}
-          <span className="font-bold text-slate-900 group-hover:text-blue-700 inline-flex items-center gap-1.5">
-            {site.name} <ExternalLink size={14} />
+    <div className="rounded-2xl border border-slate-200 p-4 hover:border-blue-300 hover:bg-blue-50/30 transition group space-y-2.5">
+      <a
+        href={site.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="block"
+      >
+        <div className="flex items-start justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            {site.imageSrc && (
+              <img
+                src={site.imageSrc}
+                alt={site.imageAlt ?? site.name}
+                className="w-11 h-11 rounded-xl object-contain bg-white border border-slate-100 p-1 shrink-0 select-none pointer-events-none"
+              />
+            )}
+            <span className="font-bold text-slate-900 group-hover:text-blue-700 inline-flex items-center gap-1.5">
+              {site.name} <ExternalLink size={14} />
+            </span>
+          </div>
+          <span
+            className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-full shrink-0 ${badgeClass}`}
+          >
+            {site.tag}
           </span>
         </div>
-        <span className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-full shrink-0 ${badgeClass}`}>
-          {site.tag}
-        </span>
-      </div>
-      <p className="text-xs text-slate-600 mt-2 leading-relaxed">{site.note}</p>
-    </a>
+        <p className="text-xs text-slate-600 mt-2 leading-relaxed">{site.note}</p>
+      </a>
+
+      {site.extraLinks && site.extraLinks.length > 0 && (
+        <div className="flex flex-wrap gap-x-4 gap-y-1 pt-1 border-t border-slate-100">
+          {site.extraLinks.map((link) => (
+            <a
+              key={link.url}
+              href={link.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-[11px] font-medium text-blue-700 hover:underline"
+            >
+              {link.label} <ExternalLink size={11} />
+            </a>
+          ))}
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -576,17 +769,23 @@ export function HousingClient() {
       />
 
       <main className="max-w-6xl mx-auto px-5 py-14 space-y-6">
-      <Link
-          href="/"
-          className="inline-flex items-center gap-2 text-sm font-semibold text-blue-700 hover:underline"
-        >
-          <ArrowLeft size={16} /> Back to home
-        </Link>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-blue-700 hover:underline"
+          >
+            <ArrowLeft size={16} /> Back to home
+          </Link>
+          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 bg-white border border-slate-200 rounded-full px-3 py-1">
+            <CalendarClock size={13} className="text-blue-700" />
+            Verified against official info as of 15 December 2026
+          </span>
+        </div>
 
         <CollapsibleSection
           eyebrow="Housing models"
           title="1. Compare how housing works in Sweden"
-          summary="First-hand, second-hand, room & student, and bostadsrätt or house."
+          summary="First-hand, second-hand, room & student, ownership types, and bostadsrätt or house."
           defaultOpen
         >
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-6 border-b border-slate-100">
@@ -668,12 +867,36 @@ export function HousingClient() {
               </figure>
             </div>
           </div>
+
+          <div className="mt-8 pt-6 border-t border-slate-100 space-y-3">
+            <h4 className="font-bold text-slate-900 text-sm">
+              Housing ownership types in Sweden
+            </h4>
+            <div className="overflow-x-auto rounded-xl border border-slate-200">
+              <table className="w-full text-left text-xs">
+                <thead className="bg-slate-50 text-slate-700 border-b border-slate-200">
+                  <tr>
+                    <th className="py-2.5 px-4 font-semibold">Type</th>
+                    <th className="py-2.5 px-4 font-semibold">Meaning</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100 bg-white">
+                  {ownershipTypesTable.map((row) => (
+                    <tr key={row.type}>
+                      <td className="py-2.5 px-4 font-semibold text-slate-900">{row.type}</td>
+                      <td className="py-2.5 px-4 text-slate-600">{row.meaning}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
         </CollapsibleSection>
 
         <CollapsibleSection
           eyebrow="Tailored guidance"
-          title="2. Housing tips by household situation"
-          summary="Students, professionals, couples & sambo, and families."
+          title="2. Housing tips by household situation & documents"
+          summary="Students, professionals, couples & sambo, families, room counts, and landlord documents."
         >
           <TabSwitcher
             ariaLabel="Household housing scenarios"
@@ -726,12 +949,73 @@ export function HousingClient() {
               </figure>
             )}
           </div>
+
+          <div className="mt-8 pt-6 border-t border-slate-100 grid lg:grid-cols-2 gap-6">
+            <div className="space-y-3">
+              <h4 className="font-bold text-slate-900 text-sm">
+                What &ldquo;rok&rdquo; means (room counts)
+              </h4>
+              <div className="overflow-x-auto rounded-xl border border-slate-200">
+                <table className="w-full text-left text-xs">
+                  <thead className="bg-slate-50 text-slate-700 border-b border-slate-200">
+                    <tr>
+                      <th className="py-2.5 px-4 font-semibold">Swedish term</th>
+                      <th className="py-2.5 px-4 font-semibold">Meaning</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100 bg-white">
+                    {roomCountTable.map((row) => (
+                      <tr key={row.swedish}>
+                        <td className="py-2.5 px-4 font-semibold text-slate-900">{row.swedish}</td>
+                        <td className="py-2.5 px-4 text-slate-600">{row.meaning}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="text-[11px] text-slate-500">
+                If you are joining family on a residence permit, verify Migrationsverket&apos;s current
+                maintenance and housing requirements.
+              </p>
+            </div>
+
+            <div className="space-y-3">
+              <h4 className="font-bold text-slate-900 text-sm">
+                Documents landlords commonly ask for
+              </h4>
+              <div className="overflow-x-auto rounded-xl border border-slate-200">
+                <table className="w-full text-left text-xs">
+                  <thead className="bg-slate-50 text-slate-700 border-b border-slate-200">
+                    <tr>
+                      <th className="py-2.5 px-4 font-semibold">Document</th>
+                      <th className="py-2.5 px-4 font-semibold">Why it may be needed</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100 bg-white">
+                    {landlordDocumentsTable.map((row) => (
+                      <tr key={row.document}>
+                        <td className="py-2.5 px-4 font-semibold text-slate-900">
+                          {row.document}
+                        </td>
+                        <td className="py-2.5 px-4 text-slate-600">{row.purpose}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="text-[11px] text-slate-500">
+                No personnummer yet? Ask private/second-hand landlords if a passport,
+                samordningsnummer, and employment contract are accepted. Unemployed applicants should
+                check each landlord&apos;s income, savings, or guarantor rules.
+              </p>
+            </div>
+          </div>
         </CollapsibleSection>
 
         <CollapsibleSection
           eyebrow="Where to search"
-          title="3. Housing queues & rental platforms"
-          summary="First-hand queues and second-hand marketplaces."
+          title="3. Housing queues, direct landlords & rental platforms"
+          summary="First-hand queues, illustrative queue points, direct landlords, and Qasa 2026 terms."
         >
           <div className="grid lg:grid-cols-2 gap-6">
             <div className="space-y-3">
@@ -753,28 +1037,138 @@ export function HousingClient() {
                   badgeClass="bg-emerald-50 text-emerald-700"
                 />
               ))}
+              <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 space-y-2">
+                <h4 className="font-bold text-slate-900 text-sm">
+                  Facebook groups &amp; Marketplace
+                </h4>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  Useful for rooms and private offers (e.g., <em>Apartments for rent in Gothenburg</em>,{' '}
+                  <em>Housing in Stockholm</em>, <em>Expats in Sweden</em>, <em>Accommodation in Malmö</em>),
+                  but scam risk is high—verify every listing.
+                </p>
+              </div>
+              <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-2">
+                <h4 className="font-bold text-slate-900 text-sm">
+                  Direct Gothenburg housing companies (examples)
+                </h4>
+                <p className="text-[11px] text-slate-500">
+                  Not an exhaustive list—many municipal and private landlords also advertise directly.
+                </p>
+                <div className="flex flex-wrap gap-1.5">
+                  {directGothenburgLandlords.map((company) => (
+                    <span
+                      key={company}
+                      className="text-xs font-medium text-slate-700 bg-slate-100 rounded-full px-2.5 py-1"
+                    >
+                      {company}
+                    </span>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
 
-          <div className="mt-6 rounded-2xl border border-slate-200 bg-slate-50/70 p-5 space-y-3">
-            <h4 className="font-bold text-slate-900 text-sm">Qasa 2026 terms to keep in mind</h4>
-            <dl className="grid sm:grid-cols-2 gap-3 text-xs text-slate-600">
-              {qasaTerms2026.map((t) => (
-                <div key={t.label} className="rounded-xl bg-white border border-slate-200 p-3">
-                  <dt className="font-bold text-slate-900">{t.label}</dt>
-                  <dd className="mt-1 leading-relaxed">{t.detail}</dd>
-                </div>
-              ))}
-            </dl>
+          <div className="mt-6 grid lg:grid-cols-3 gap-6 items-start">
+            <div className="rounded-2xl border border-slate-200 bg-white p-5 space-y-3">
+              <h4 className="font-bold text-slate-900 text-sm">
+                Illustrative queue points (1 pt/day)
+              </h4>
+              <div className="overflow-x-auto rounded-xl border border-slate-200">
+                <table className="w-full text-left text-xs">
+                  <thead className="bg-slate-50 text-slate-700 border-b border-slate-200">
+                    <tr>
+                      <th className="py-2 px-3 font-semibold">Time in queue</th>
+                      <th className="py-2 px-3 font-semibold">Points (approx.)</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100">
+                    {queuePointsTable.map((r) => (
+                      <tr key={r.duration}>
+                        <td className="py-2 px-3 text-slate-700">{r.duration}</td>
+                        <td className="py-2 px-3 font-semibold text-slate-900">{r.points}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="text-[11px] text-slate-500 leading-relaxed">
+                Selection can also depend on application date, income, or random draw. Queue points
+                often reset after signing a regular first-hand contract (provider rules vary).
+              </p>
+            </div>
+
+            <div className="lg:col-span-2 rounded-2xl border border-slate-200 bg-slate-50/70 p-5 space-y-3">
+              <h4 className="font-bold text-slate-900 text-sm">Qasa 2026 terms to keep in mind</h4>
+              <dl className="grid sm:grid-cols-2 gap-3 text-xs text-slate-600">
+                {qasaTerms2026.map((t) => (
+                  <div key={t.label} className="rounded-xl bg-white border border-slate-200 p-3">
+                    <dt className="font-bold text-slate-900">{t.label}</dt>
+                    <dd className="mt-1 leading-relaxed">{t.detail}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
           </div>
         </CollapsibleSection>
 
         <CollapsibleSection
-          eyebrow="Rules & buying"
-          title="4. Private Rental Act (2026), houses & buying a home"
-          summary="Privatuthyrningslagen rules, house upkeep, and the 5-step buying flow."
+          eyebrow="Costs, rules & buying"
+          title="4. Monthly budget, Private Rental Act (2026), disputes & buying"
+          summary="Budget checklist, Privatuthyrningslagen, Hyresnämnden/bostadsbidrag, and buying steps."
         >
           <div className="space-y-6">
+            <div className="grid lg:grid-cols-2 gap-6">
+              <div className="rounded-2xl border border-slate-200 bg-white p-5 space-y-3">
+                <h3 className="font-bold text-slate-900 text-sm">Monthly rent &amp; budget check</h3>
+                <div className="overflow-x-auto rounded-xl border border-slate-200">
+                  <table className="w-full text-left text-xs">
+                    <thead className="bg-slate-50 text-slate-700 border-b border-slate-200">
+                      <tr>
+                        <th className="py-2 px-3 font-semibold">Expense</th>
+                        <th className="py-2 px-3 font-semibold">What to check</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100">
+                      {monthlyBudgetTable.map((row) => (
+                        <tr key={row.expense}>
+                          <td className="py-2 px-3 font-semibold text-slate-900">{row.expense}</td>
+                          <td className="py-2 px-3 text-slate-600">{row.check}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                <p className="text-[11px] text-slate-500 leading-relaxed">
+                  Deposits (deposition) are often 1–2 months&apos; rent in second-hand deals—never
+                  confuse a deposit with advance rent, and keep traceable receipts.
+                </p>
+              </div>
+
+              <div className="rounded-2xl border border-slate-200 bg-white p-5 space-y-3">
+                <div className="flex items-center gap-2 text-slate-900 font-bold text-sm">
+                  <Scale size={17} className="text-blue-700" />
+                  Disputes &amp; when rent is hard to afford
+                </div>
+                <div className="space-y-2.5 text-xs text-slate-600 leading-relaxed">
+                  <p>
+                    <strong className="text-slate-900">Hyresnämnden (Rent Tribunal):</strong> Handles
+                    certain rental disputes, including subletting permissions, rent levels, and
+                    tenancy rights.
+                  </p>
+                  <p>
+                    <strong className="text-slate-900">Hyresgästföreningen:</strong> Tenant advice
+                    and support on agreements, repairs, and disputes. Do not stop paying rent
+                    unilaterally during a dispute—get advice first.
+                  </p>
+                  <p>
+                    <strong className="text-slate-900">Bostadsbidrag &amp; ekonomiskt bistånd:</strong>{' '}
+                    Means-tested housing allowance via Försäkringskassan (age, income, housing
+                    costs, children) or municipal social services assistance.
+                  </p>
+                </div>
+              </div>
+            </div>
+
             <div className="grid md:grid-cols-2 gap-4">
               {privatuthyrningslagenRules.map((rule) => (
                 <div key={rule.title} className="rounded-2xl border border-slate-200 p-5 space-y-2">
@@ -801,7 +1195,10 @@ export function HousingClient() {
               <h3 className="font-bold text-slate-900">Property types when buying</h3>
               <div className="grid md:grid-cols-3 gap-4">
                 {buyingPropertyTypes.map((prop) => (
-                  <div key={prop.type} className="rounded-2xl border border-slate-200 p-5 space-y-2">
+                  <div
+                    key={prop.type}
+                    className="rounded-2xl border border-slate-200 p-5 space-y-2"
+                  >
                     <div className="font-bold text-slate-900 text-sm">{prop.type}</div>
                     <p className="text-xs text-slate-600 leading-relaxed">{prop.summary}</p>
                     {prop.extraNote && (
@@ -816,7 +1213,10 @@ export function HousingClient() {
 
             <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
               {buyingSteps.map((s) => (
-                <div key={s.step} className="rounded-2xl border border-slate-200 bg-white p-4 space-y-1.5">
+                <div
+                  key={s.step}
+                  className="rounded-2xl border border-slate-200 bg-white p-4 space-y-1.5"
+                >
                   <span className="text-[11px] font-bold uppercase text-blue-700">{s.step}</span>
                   <h4 className="font-bold text-slate-900 text-sm">{s.title}</h4>
                   <p className="text-xs text-slate-600 leading-relaxed">{s.description}</p>
@@ -827,19 +1227,54 @@ export function HousingClient() {
         </CollapsibleSection>
 
         <CollapsibleSection
-          eyebrow="Timeline & safety"
-          title="5. Move-in timeline, checklist & scam watch-outs"
-          summary="Phased timeline, action checklist, anti-scam flags, and Swedish glossary."
+          eyebrow="Timeline, contracts & safety"
+          title="5. Move-in timeline, 14-point contract check, scams & glossary"
+          summary="4-week Gothenburg strategy, contract checklist, anti-scam flags, official links, and glossary."
         >
           <div className="space-y-8">
             <StageTimeline phases={timelinePhases} />
 
+            <div className="rounded-2xl border border-slate-200 bg-white p-5 space-y-3">
+              <h3 className="font-bold text-slate-900 text-sm">
+                Sample 4-week search strategy (Gothenburg)
+              </h3>
+              <div className="overflow-x-auto rounded-xl border border-slate-200">
+                <table className="w-full text-left text-xs">
+                  <thead className="bg-slate-50 text-slate-700 border-b border-slate-200">
+                    <tr>
+                      <th className="py-2 px-4 font-semibold w-32">Week</th>
+                      <th className="py-2 px-4 font-semibold">What to do</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100">
+                    {searchStrategyWeeks.map((item, idx) => (
+                      <tr key={`${item.week}-${idx}`}>
+                        <td className="py-2 px-4 font-semibold text-slate-900">{item.week}</td>
+                        <td className="py-2 px-4 text-slate-600">{item.actions}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="text-[11px] text-slate-500">
+                Illustrative plan only—not a guarantee of securing a lease within four weeks.
+              </p>
+            </div>
+
             <div className="grid lg:grid-cols-5 gap-8 items-start">
-              <div className="lg:col-span-3">
+              <div className="lg:col-span-3 space-y-6">
                 <ProgressChecklist
+                  storageKey="housing-setup"
                   heading="Housing setup checklist"
                   subtitle="Track your housing and registration steps."
                   items={housingChecklist}
+                />
+
+                <ProgressChecklist
+                  storageKey="housing-contract-14"
+                  heading="Before signing your rental contract (14 checks)"
+                  subtitle="Verify identity, ownership, terms, and move-in condition before signing."
+                  items={contractChecklistItems}
                 />
               </div>
 
@@ -853,6 +1288,10 @@ export function HousingClient() {
                       <li key={flag}>• {flag}</li>
                     ))}
                   </ul>
+                  <p className="text-[11px] text-amber-900 pt-1">
+                    If fraud is suspected: stop contact, avoid sharing extra ID/money, alert your
+                    bank immediately, and report to the Swedish Police (Polisen).
+                  </p>
                 </div>
 
                 <div className="rounded-3xl bg-white border border-slate-200 p-6 space-y-2">
@@ -860,9 +1299,43 @@ export function HousingClient() {
                     <ShieldCheck size={17} className="text-blue-700" /> Document Everything
                   </div>
                   <p className="text-xs text-slate-600 leading-relaxed">
-                    Keep written sublet approvals, inventory lists, and timestamped move-in photos to protect your deposit.
+                    Keep written sublet approvals, inventory lists, and timestamped move-in photos to
+                    protect your deposit. After move-in, arrange <em>hemförsäkring</em>, electricity
+                    (<em>elnätsavtal</em> + <em>elhandelsavtal</em>), broadband, <em>tvättstuga</em>{' '}
+                    booking, waste sorting, and Skatteverket <em>folkbokföring</em>.
                   </p>
                 </div>
+              </div>
+            </div>
+
+            <div className="space-y-3 pt-4 border-t border-slate-100">
+              <h3 className="font-bold text-slate-900 text-sm">Official resources</h3>
+              <div className="overflow-x-auto rounded-xl border border-slate-200">
+                <table className="w-full text-left text-xs">
+                  <thead className="bg-slate-50 text-slate-700 border-b border-slate-200">
+                    <tr>
+                      <th className="py-2.5 px-4 font-semibold">Organisation</th>
+                      <th className="py-2.5 px-4 font-semibold">What to find there</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100 bg-white">
+                    {officialResourcesTable.map((row) => (
+                      <tr key={row.org}>
+                        <td className="py-2.5 px-4 font-semibold text-slate-900">
+                          <a
+                            href={row.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 text-blue-700 hover:underline"
+                          >
+                            {row.org} <ExternalLink size={12} />
+                          </a>
+                        </td>
+                        <td className="py-2.5 px-4 text-slate-600">{row.scope}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
               </div>
             </div>
 
@@ -883,7 +1356,10 @@ export function HousingClient() {
 
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
                 {filteredGlossary.map(([term, def]) => (
-                  <div key={term} className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
+                  <div
+                    key={term}
+                    className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4"
+                  >
                     <div className="font-bold text-sm text-slate-900">{term}</div>
                     <p className="text-xs text-slate-600 mt-1">{def}</p>
                   </div>

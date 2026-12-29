@@ -377,6 +377,7 @@ export default function BankingBankIdSwishClient() {
         <div className="grid lg:grid-cols-5 gap-8 items-start">
           <div className="lg:col-span-3">
             <ProgressChecklist
+              storageKey="banking-bankid-swish-setup"
               heading="BankID & Swish setup checklist"
               subtitle="Tick off each step as you complete it in Sweden."
               items={bankingChecklist}
