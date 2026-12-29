@@ -93,7 +93,7 @@ export default async function LivingSwedenChannelPage({ params }: ChannelPagePro
           breadcrumbLabel={info.title}
           breadcrumbs={breadcrumbs}
           badgeIcon={badgeIcon}
-          badgeText={`LivingSweden · ${info.title}`}
+          badgeText={`${info.title}`}
           title={info.title}
           description={info.description}
         />
